@@ -1,0 +1,1296 @@
+/* ========================================
+   CRM Analytics Dashboard Styles
+   Light Theme with csspreport Prefix
+======================================== */
+
+/* CSS Variables */
+:root {
+    --csspreport-bg-primary: #f8fafc;
+    --csspreport-bg-secondary: #ffffff;
+    --csspreport-bg-tertiary: #f1f5f9;
+    --csspreport-bg-card: #ffffff;
+    --csspreport-bg-card-hover: #f8fafc;
+    
+    --csspreport-border-color: #e2e8f0;
+    --csspreport-border-light: #cbd5e1;
+    
+    --csspreport-text-primary: #0f172a;
+    --csspreport-text-secondary: #334155;
+    --csspreport-text-muted: #64748b;
+    --csspreport-text-dim: #94a3b8;
+    
+    --csspreport-accent-primary: #0d9488; /* Teal */
+    --csspreport-accent-secondary: #6366f1; /* Indigo */
+    --csspreport-accent-tertiary: #f59e0b; /* Amber */
+    --csspreport-accent-danger: #ef4444; /* Red */
+    --csspreport-accent-success: #10b981; /* Emerald */
+    --csspreport-accent-info: #3b82f6; /* Blue */
+    --csspreport-accent-purple: #8b5cf6; /* Violet */
+    --csspreport-accent-pink: #ec4899; /* Pink */
+    --csspreport-accent-cyan: #06b6d4; /* Cyan */
+    --csspreport-accent-lime: #84cc16; /* Lime */
+    
+    --csspreport-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --csspreport-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --csspreport-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --csspreport-shadow-glow: 0 10px 40px -10px rgba(13, 148, 136, 0.15);
+    
+    --csspreport-radius-sm: 6px;
+    --csspreport-radius-md: 10px;
+    --csspreport-radius-lg: 16px;
+    --csspreport-radius-xl: 24px;
+    
+    --csspreport-transition-fast: 150ms ease;
+    --csspreport-transition-normal: 250ms ease;
+    --csspreport-transition-slow: 400ms ease;
+}
+
+/* Base Styles */
+.csspreport-analytics-dashboard {
+    min-height: 100vh;
+    /* background: var(--csspreport-bg-primary); */
+    color: var(--csspreport-text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    padding: 0;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Background Pattern for Light Theme */
+.csspreport-analytics-dashboard::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(ellipse 80% 50% at 20% -20%, rgba(13, 148, 136, 0.05) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 80% 100%, rgba(99, 102, 241, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.csspreport-analytics-dashboard > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ========================================
+   Header Styles
+======================================== */
+.csspreport-dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 32px;
+    background: var(--csspreport-bg-secondary);
+    border-bottom: 1px solid var(--csspreport-border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--csspreport-shadow-sm);
+}
+
+.csspreport-header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.csspreport-dashboard-title {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--csspreport-text-primary);
+    margin: 0;
+}
+
+.csspreport-dashboard-subtitle {
+    font-size: 14px;
+    color: var(--csspreport-text-muted);
+    margin: 0;
+}
+
+.csspreport-header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.csspreport-header-right .el-button {
+    border-radius: var(--csspreport-radius-sm);
+    font-weight: 500;
+}
+
+.csspreport-header-right .el-button--primary {
+    background: var(--csspreport-accent-primary);
+    border-color: var(--csspreport-accent-primary);
+    transition: var(--csspreport-transition-normal);
+    color: #fff;
+}
+
+.csspreport-header-right .el-button--primary:hover {
+    background: #0f766e;
+    border-color: #0f766e;
+    transform: translateY(-1px);
+    box-shadow: var(--csspreport-shadow-md);
+}
+
+/* ========================================
+   Summary Section
+======================================== */
+.csspreport-summary-section {
+    padding: 24px 32px;
+}
+
+.csspreport-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+/* Summary Card */
+.csspreport-summary-card {
+    background: var(--csspreport-bg-card);
+    border: 1px solid var(--csspreport-border-color);
+    border-radius: var(--csspreport-radius-lg);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: var(--csspreport-transition-normal);
+    cursor: pointer;
+}
+
+.csspreport-summary-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--card-color), transparent);
+    opacity: 0;
+    transition: var(--csspreport-transition-normal);
+}
+
+.csspreport-summary-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--csspreport-border-light);
+    box-shadow: var(--csspreport-shadow-lg);
+}
+
+.csspreport-summary-card:hover::before {
+    opacity: 1;
+}
+
+.csspreport-card-glow {
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, var(--card-color) 0%, transparent 70%);
+    opacity: 0.05;
+    pointer-events: none;
+}
+
+.csspreport-card-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    position: relative;
+    z-index: 1;
+}
+
+.csspreport-card-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(241,245,249,1) 100%);
+    border: 1px solid var(--csspreport-border-color);
+    border-radius: var(--csspreport-radius-md);
+    font-size: 20px;
+    color: var(--card-color);
+    flex-shrink: 0;
+}
+
+.csspreport-card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.csspreport-card-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--csspreport-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.csspreport-card-value {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.csspreport-card-value .prefix,
+.csspreport-card-value .suffix {
+    font-size: 16px;
+    color: var(--csspreport-text-secondary);
+}
+
+.csspreport-card-value .value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--csspreport-text-primary);
+    line-height: 1;
+}
+
+.csspreport-card-change {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.csspreport-card-change.trend-up {
+    color: var(--csspreport-accent-success);
+}
+
+.csspreport-card-change.trend-down {
+    color: var(--csspreport-accent-danger);
+}
+
+.csspreport-card-change i {
+    font-size: 10px;
+}
+
+.csspreport-card-change .change-label {
+    color: var(--csspreport-text-dim);
+    font-weight: 400;
+}
+
+.csspreport-card-sparkline {
+    position: absolute;
+    bottom: 10px;
+    left: 250px;
+    right: 0;
+    height: 60px;
+    opacity: 0.6;
+}
+
+.csspreport-card-sparkline canvas {
+    width: 100%;
+    height: 100%;
+}
+
+/* ========================================
+   Charts Section
+======================================== */
+.csspreport-charts-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 0 32px 24px;
+}
+
+@media (max-width: 1400px) {
+    .csspreport-charts-row {
+        /* grid-template-columns: 1fr; */
+    }
+}
+
+/* Chart Card */
+.csspreport-chart-card {
+    background: var(--csspreport-bg-card);
+    border: 1px solid var(--csspreport-border-color);
+    border-radius: var(--csspreport-radius-lg);
+    overflow: hidden;
+    transition: var(--csspreport-transition-normal);
+}
+
+.csspreport-chart-card:hover {
+    border-color: var(--csspreport-border-light);
+    box-shadow: var(--csspreport-shadow-md);
+}
+
+.csspreport-chart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--csspreport-border-color);
+    background: var(--csspreport-bg-secondary);
+}
+
+.csspreport-chart-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--csspreport-text-primary);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.csspreport-chart-title-icon {
+    color: var(--csspreport-accent-primary);
+    font-size: 14px;
+}
+
+.csspreport-chart-actions .el-date-editor {
+    width: 240px;
+}
+
+.csspreport-chart-body {
+    padding: 16px;
+    min-height: 300px;
+}
+
+.csspreport-chart-container {
+    width: 100%;
+    height: 300px;
+}
+
+.csspreport-chart-footer {
+    padding: 12px 20px;
+    border-top: 1px solid var(--csspreport-border-color);
+    background: var(--csspreport-bg-tertiary);
+}
+
+.csspreport-chart-legend {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.csspreport-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--csspreport-text-muted);
+}
+
+.csspreport-legend-item i {
+    font-size: 8px;
+}
+
+/* ========================================
+   Activity Log Section
+======================================== */
+.csspreport-activity-section {
+    padding: 0 32px 24px;
+}
+
+.csspreport-activity-card {
+    background: var(--csspreport-bg-card);
+    border: 1px solid var(--csspreport-border-color);
+    border-radius: var(--csspreport-radius-lg);
+    overflow: hidden;
+}
+
+.csspreport-activity-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--csspreport-border-color);
+    background: var(--csspreport-bg-secondary);
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.csspreport-activity-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--csspreport-text-primary);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.csspreport-activity-title i {
+    color: var(--csspreport-accent-secondary);
+}
+
+.csspreport-activity-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.csspreport-search-input {
+    width: 200px;
+}
+
+.csspreport-filter-select {
+    width: 140px;
+}
+
+/* Activity Table */
+.csspreport-activity-card .el-table {
+    --el-table-bg-color: transparent;
+    --el-table-tr-bg-color: transparent;
+    --el-table-header-bg-color: var(--csspreport-bg-tertiary);
+    --el-table-row-hover-bg-color: var(--csspreport-bg-tertiary);
+    --el-table-border-color: var(--csspreport-border-color);
+    --el-table-text-color: var(--csspreport-text-primary);
+    --el-table-header-text-color: var(--csspreport-text-muted);
+}
+
+.csspreport-activity-card .el-table th.el-table__cell {
+    background: var(--csspreport-bg-tertiary);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.csspreport-activity-card .el-table td.el-table__cell {
+    padding: 12px 0;
+}
+
+.csspreport-activity-card .el-table--enable-row-hover .el-table__body tr:hover > td.el-table__cell {
+    background-color: var(--csspreport-bg-tertiary) !important;
+}
+
+/* Type Badge */
+.csspreport-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: var(--csspreport-radius-sm);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.csspreport-type-badge.type-email {
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--csspreport-accent-info);
+}
+
+.csspreport-type-badge.type-email_event {
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--csspreport-accent-secondary);
+}
+
+.csspreport-type-badge.type-subscriber_event {
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--csspreport-accent-tertiary);
+}
+
+.csspreport-type-badge.type-campaign_event {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--csspreport-accent-success);
+}
+.csspreport-type-badge.type-system_event {
+    background: rgba(100, 116, 139, 0.1);
+    color: var(--csspreport-text-muted);
+}
+
+.csspreport-type-badge.type-subscriber {
+    background: rgba(13, 148, 136, 0.1);
+    color: var(--csspreport-accent-primary);
+}
+
+.csspreport-type-badge.type-campaign {
+    background: rgba(139, 92, 246, 0.1);
+    color: var(--csspreport-accent-purple);
+}
+
+.csspreport-type-badge.type-system {
+    background: rgba(100, 116, 139, 0.1);
+    color: var(--csspreport-text-muted);
+}
+/* System Event */
+.csspreport-type-badge.type-system_event {
+    background: rgba(100, 116, 139, 0.10);
+    color: var(--csspreport-text-muted);
+}
+
+/* Segment Action */
+.csspreport-type-badge.type-segment_action {
+    background: rgba(14, 165, 233, 0.10);
+    color: #0284c7;
+}
+
+/* Verification Action */
+.csspreport-type-badge.type-verification_action {
+    background: rgba(34, 197, 94, 0.10);
+    color: #16a34a;
+}
+
+/* Settings Action */
+.csspreport-type-badge.type-settings_action {
+    background: rgba(168, 85, 247, 0.10);
+    color: #9333ea;
+}
+
+/* Campaign Action */
+.csspreport-type-badge.type-campaign_action {
+    background: rgba(249, 115, 22, 0.10);
+    color: #ea580c;
+}
+
+/* Subscriber Action */
+.csspreport-type-badge.type-subscriber_action {
+    background: rgba(13, 148, 136, 0.10);
+    color: var(--csspreport-accent-primary);
+}
+
+/* Admin Action */
+.csspreport-type-badge.type-admin_action {
+    background: rgba(220, 38, 38, 0.10);
+    color: #dc2626;
+}
+
+/* List Action */
+.csspreport-type-badge.type-list_action {
+    background: rgba(59, 130, 246, 0.10);
+    color: var(--csspreport-accent-info);
+}
+
+/* Sequence Action */
+.csspreport-type-badge.type-sequence_action {
+    background: rgba(139, 92, 246, 0.10);
+    color: var(--csspreport-accent-purple);
+}
+
+/* Email Event */
+.csspreport-type-badge.type-email_event {
+    background: rgba(99, 102, 241, 0.10);
+    color: var(--csspreport-accent-secondary);
+}
+
+/* Email Action */
+.csspreport-type-badge.type-email_action {
+    background: rgba(37, 99, 235, 0.10);
+    color: #2563eb;
+}
+
+/* Webhook Action */
+.csspreport-type-badge.type-webhook_action {
+    background: rgba(236, 72, 153, 0.10);
+    color: #db2777;
+}
+
+/* API Event */
+.csspreport-type-badge.type-api_event {
+    background: rgba(245, 158, 11, 0.10);
+    color: var(--csspreport-accent-tertiary);
+}
+
+/* Webhook Event */
+.csspreport-type-badge.type-webhook_event {
+    background: rgba(6, 182, 212, 0.10);
+    color: #0891b2;
+}
+
+
+
+/* User Cell */
+.csspreport-user-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.csspreport-user-avatar {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--csspreport-accent-secondary) 0%, var(--csspreport-accent-purple) 100%);
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 600;
+    color: white;
+}
+
+/* Timestamp Cell */
+.csspreport-timestamp-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--csspreport-text-muted);
+    font-size: 13px;
+}
+
+.csspreport-timestamp-cell i {
+    color: var(--csspreport-text-dim);
+}
+
+/* Status Tags */
+.csspreport-activity-card .el-tag--success {
+    --el-tag-bg-color: rgba(16, 185, 129, 0.1);
+    --el-tag-border-color: transparent;
+    --el-tag-text-color: var(--csspreport-accent-success);
+}
+
+.csspreport-activity-card .el-tag--warning {
+    --el-tag-bg-color: rgba(245, 158, 11, 0.1);
+    --el-tag-border-color: transparent;
+    --el-tag-text-color: var(--csspreport-accent-tertiary);
+}
+
+.csspreport-activity-card .el-tag--danger {
+    --el-tag-bg-color: rgba(239, 68, 68, 0.1);
+    --el-tag-border-color: transparent;
+    --el-tag-text-color: var(--csspreport-accent-danger);
+}
+
+.csspreport-activity-card .el-tag--info {
+    --el-tag-bg-color: rgba(59, 130, 246, 0.1);
+    --el-tag-border-color: transparent;
+    --el-tag-text-color: var(--csspreport-accent-info);
+}
+
+/* Activity Footer */
+.csspreport-activity-footer {
+    padding: 16px 20px;
+    border-top: 1px solid var(--csspreport-border-color);
+    display: flex;
+    justify-content: flex-end;
+    background: var(--csspreport-bg-tertiary);
+}
+
+.csspreport-activity-footer .el-pagination {
+    --el-pagination-bg-color: var(--csspreport-bg-secondary);
+    --el-pagination-text-color: var(--csspreport-text-muted);
+    --el-pagination-button-bg-color: var(--csspreport-bg-secondary);
+    --el-pagination-button-color: var(--csspreport-text-primary);
+    --el-pagination-hover-color: var(--csspreport-accent-primary);
+}
+
+/* ========================================
+   Database Section
+======================================== */
+.csspreport-db-table-card {
+    background: var(--csspreport-bg-card);
+    border: 1px solid var(--csspreport-border-color);
+    border-radius: var(--csspreport-radius-lg);
+    overflow: hidden;
+}
+
+.csspreport-db-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--csspreport-border-color);
+    background: var(--csspreport-bg-secondary);
+}
+
+.csspreport-db-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--csspreport-text-primary);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.csspreport-db-title i {
+    color: var(--csspreport-accent-tertiary);
+}
+
+/* DB Table Styles */
+.csspreport-db-table-card .el-table {
+    --el-table-bg-color: transparent;
+    --el-table-tr-bg-color: transparent;
+    --el-table-header-bg-color: var(--csspreport-bg-tertiary);
+    --el-table-row-hover-bg-color: var(--csspreport-bg-tertiary);
+    --el-table-border-color: var(--csspreport-border-color);
+    --el-table-text-color: var(--csspreport-text-primary);
+    --el-table-header-text-color: var(--csspreport-text-muted);
+}
+
+.csspreport-table-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+}
+
+.csspreport-table-name i {
+    color: var(--csspreport-accent-tertiary);
+    font-size: 12px;
+}
+
+.csspreport-growth-value.positive {
+    color: var(--csspreport-accent-success);
+}
+
+.csspreport-growth-value.negative {
+    color: var(--csspreport-accent-danger);
+}
+
+.csspreport-health-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+.csspreport-health-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.csspreport-health-indicator.healthy .csspreport-health-dot {
+    background: var(--csspreport-accent-success);
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+}
+
+.csspreport-health-indicator.warning .csspreport-health-dot {
+    background: var(--csspreport-accent-tertiary);
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+}
+
+.csspreport-health-indicator.critical .csspreport-health-dot {
+    background: var(--csspreport-accent-danger);
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.5);
+}
+
+/* ========================================
+   Footer
+======================================== */
+.csspreport-dashboard-footer {
+    padding: 24px 32px;
+    text-align: center;
+    border-top: 1px solid var(--csspreport-border-color);
+    color: var(--csspreport-text-dim);
+    font-size: 13px;
+    background: var(--csspreport-bg-secondary);
+}
+
+/* ========================================
+   Element Plus Overrides (Light Theme)
+======================================== */
+.csspreport-analytics-dashboard .el-input__wrapper {
+    background: var(--csspreport-bg-secondary);
+    border: 1px solid var(--csspreport-border-color);
+    box-shadow: none;
+    border-radius: var(--csspreport-radius-sm);
+}
+
+.csspreport-analytics-dashboard .el-input__wrapper:hover {
+    border-color: var(--csspreport-border-light);
+}
+
+.csspreport-analytics-dashboard .el-input__wrapper.is-focus {
+    border-color: var(--csspreport-accent-primary);
+    box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.1);
+}
+
+.csspreport-analytics-dashboard .el-input__inner {
+    color: var(--csspreport-text-primary);
+}
+
+.csspreport-analytics-dashboard .el-input__inner::placeholder {
+    color: var(--csspreport-text-dim);
+}
+
+.csspreport-analytics-dashboard .el-select .el-input__wrapper {
+    background: var(--csspreport-bg-secondary);
+}
+
+.csspreport-analytics-dashboard .el-button {
+    --el-button-bg-color: var(--csspreport-bg-secondary);
+    --el-button-border-color: var(--csspreport-border-color);
+    --el-button-text-color: var(--csspreport-text-secondary);
+    --el-button-hover-bg-color: var(--csspreport-bg-tertiary);
+    --el-button-hover-border-color: var(--csspreport-border-light);
+    --el-button-hover-text-color: var(--csspreport-text-primary);
+}
+
+.csspreport-analytics-dashboard .el-button-group .el-button {
+    border-radius: 0;
+}
+
+.csspreport-analytics-dashboard .el-button-group .el-button:first-child {
+    border-radius: var(--csspreport-radius-sm) 0 0 var(--csspreport-radius-sm);
+}
+
+.csspreport-analytics-dashboard .el-button-group .el-button:last-child {
+    border-radius: 0 var(--csspreport-radius-sm) var(--csspreport-radius-sm) 0;
+}
+
+.csspreport-analytics-dashboard .el-loading-mask {
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+.csspreport-analytics-dashboard .el-loading-spinner .circular {
+    stroke: var(--csspreport-accent-primary);
+}
+
+/* Date Picker */
+.el-picker-panel {
+    background: var(--csspreport-bg-secondary) !important;
+    border: 1px solid var(--csspreport-border-color) !important;
+    box-shadow: var(--csspreport-shadow-lg) !important;
+}
+
+.el-date-picker__header-label,
+.el-date-table th {
+    color: var(--csspreport-text-muted) !important;
+}
+
+.el-date-table td.available .el-date-table-cell__text {
+    color: var(--csspreport-text-secondary);
+}
+
+.el-date-table td.today .el-date-table-cell__text {
+    color: var(--csspreport-accent-primary);
+}
+
+.el-date-table td.current .el-date-table-cell__text {
+    background: var(--csspreport-accent-primary) !important;
+    color: white !important;
+}
+
+.el-date-table td:hover .el-date-table-cell__text {
+    color: var(--csspreport-accent-primary);
+}
+
+/* ========================================
+   Animations
+======================================== */
+@keyframes csspreport-fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.csspreport-summary-card {
+    animation: csspreport-fadeInUp 0.5s ease-out;
+    animation-fill-mode: both;
+}
+
+.csspreport-summary-card:nth-child(1) { animation-delay: 0.1s; }
+.csspreport-summary-card:nth-child(2) { animation-delay: 0.15s; }
+.csspreport-summary-card:nth-child(3) { animation-delay: 0.2s; }
+.csspreport-summary-card:nth-child(4) { animation-delay: 0.25s; }
+.csspreport-summary-card:nth-child(5) { animation-delay: 0.3s; }
+.csspreport-summary-card:nth-child(6) { animation-delay: 0.35s; }
+
+.csspreport-chart-card,
+.csspreport-activity-card,
+.csspreport-db-table-card {
+    animation: csspreport-fadeInUp 0.6s ease-out;
+    animation-fill-mode: both;
+}
+
+/* ========================================
+   Responsive Design
+======================================== */
+@media (max-width: 1200px) {
+    .csspreport-dashboard-header {
+        flex-direction: column;
+        gap: 16px;
+        align-items: flex-start;
+    }
+    
+    .csspreport-header-right {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 768px) {
+    .csspreport-dashboard-header {
+        padding: 16px;
+    }
+    
+    .csspreport-summary-section,
+    .csspreport-charts-row,
+    .csspreport-activity-section {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+    
+    .csspreport-summary-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .csspreport-activity-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .csspreport-activity-toolbar {
+        width: 100%;
+    }
+    
+    .csspreport-search-input,
+    .csspreport-filter-select {
+        width: 100%;
+    }
+    
+    .csspreport-chart-actions .el-date-editor {
+        width: 100%;
+    }
+    
+    .csspreport-chart-header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+    
+    .csspreport-dashboard-title {
+        font-size: 22px;
+    }
+    
+    .csspreport-card-value .value {
+        font-size: 24px;
+    }
+}
+
+
+
+
+
+/* Metadata Popover Styling */
+.metadata-popover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 
+                0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+    border-radius: 8px !important;
+    border: 1px solid #e2e8f0 !important;
+    padding: 1rem !important;
+    background: #ffffff !important;
+    width: 600px !important;
+}
+
+.metadata-popover .popper__arrow {
+    border-right-color: #e2e8f0 !important;
+}
+
+.metadata-popover[x-placement^="left"] .popper__arrow {
+    border-left-color: #0d9488 !important;
+}
+
+/* Smooth icon transitions */
+.metadata-info-icon {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.metadata-info-icon:hover {
+    transform: scale(1.3) rotate(10deg);
+    color: #06b6d4;
+}
+
+
+/* Database Stats Popover */
+.db-stats-popover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 
+                0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+    border-radius: 8px !important;
+    border: 1px solid #e2e8f0 !important;
+    background: #ffffff !important;
+}
+
+.db-stats-popover .popper__arrow {
+    border-left-color: #0d9488 !important;
+}
+
+
+
+/* new geo chart  */
+
+.csspreport-charts-row-wide {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    /* gap: 24px;
+    margin-bottom: 24px; */
+}
+
+.csspreport-chart-card-twothird {
+    grid-column: span 1;
+    min-height: 400px;
+    max-height: 500px;
+}
+
+.csspreport-geo-container {
+    width: 100%;
+    height: 450px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.csspreport-device-container {
+    width: 100%;
+    height: 420px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.csspreport-geo-legend {
+    display: flex;
+    gap: 24px;
+    /* padding: 12px 0; */
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.csspreport-geo-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.csspreport-geo-dot {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+}
+
+.csspreport-geo-metric-select,
+.csspreport-device-filter-select {
+    min-width: 140px;
+}
+
+@media (max-width: 1400px) {
+    .csspreport-charts-row-wide {
+        /* grid-template-columns: 1fr; */
+    }
+    
+    .csspreport-geo-container,
+    .csspreport-device-container {
+        /* min-height: 400px; */
+    }
+}
+
+
+
+/* new styles for the geo chart new  */
+
+/* Geo Chart Enhancements */
+.csspreport-geo-status-select,
+.csspreport-geo-days-select,
+.csspreport-device-metric-select,
+.csspreport-device-days-select {
+    min-width: 130px;
+}
+
+.view-toggle-btn {
+    border-radius: 4px;
+}
+
+.csspreport-chart-actions .el-button--primary {
+    background: var(--csspreport-accent-primary) !important;
+  
+    color: #fff !important;
+   
+}
+
+
+.view-toggle-btn i {
+    margin-right: 6px;
+}
+
+.reset-map-btn {
+    border-radius: 4px;
+}
+
+.reset-map-btn i {
+    margin-right: 6px;
+}
+
+.csspreport-bar-container {
+    width: 100%;
+    height: 400px;
+    border-radius: 8px;
+}
+
+/* Device Chart Stats Footer */
+.csspreport-device-stats {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--csspreport-text-muted);
+}
+
+.stat-item i {
+    color: var(--csspreport-accent-primary);
+    font-size: 12px;
+}
+
+.stat-item strong {
+    color: var(--csspreport-text-primary);
+    font-weight: 600;
+}
+
+/* Improve legend spacing in geo chart */
+.csspreport-geo-legend {
+    gap: 32px;
+    justify-content: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .csspreport-charts-row-wide {
+        grid-template-columns: 1fr;
+    }
+
+    .csspreport-chart-actions {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .csspreport-geo-status-select,
+    .csspreport-geo-days-select,
+    .csspreport-device-metric-select,
+    .csspreport-device-days-select {
+        min-width: 110px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .csspreport-geo-container,
+    .csspreport-bar-container,
+    .csspreport-device-container {
+        height: 300px;
+    }
+
+    .csspreport-geo-legend {
+        gap: 16px;
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+
+
+/* Interaction Charts Styling */
+
+.csspreport-charts-row-wide-alt{
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+}
+
+
+.csspreport-interaction-chart-card,
+.csspreport-geo-interaction-card {
+    background: var(--csspreport-bg-card);
+    border: 1px solid var(--csspreport-border-color);
+    border-radius: var(--csspreport-radius-lg);
+    overflow: hidden;
+    transition: var(--csspreport-transition-normal);
+}
+
+.csspreport-interaction-chart-card:hover,
+.csspreport-geo-interaction-card:hover {
+    border-color: var(--csspreport-border-light);
+    box-shadow: var(--csspreport-shadow-md);
+}
+
+.csspreport-device-interaction-container,
+.csspreport-geo-interaction-container {
+    width: 100%;
+    height: 420px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.csspreport-interaction-metric-select,
+.csspreport-interaction-days-select {
+    min-width: 130px;
+    font-size: 12px;
+}
+
+.csspreport-interaction-legend {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 12px 0;
+}
+
+.csspreport-geo-interaction-legend {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 12px 0;
+}
+
+@media (max-width: 1024px) {
+    .csspreport-device-interaction-container,
+    .csspreport-geo-interaction-container {
+        height: 350px;
+    }
+
+    .csspreport-interaction-metric-select,
+    .csspreport-interaction-days-select {
+        min-width: 110px;
+    }
+}
+
+@media (max-width: 768px) {
+    .csspreport-device-interaction-container,
+    .csspreport-geo-interaction-container {
+        height: 300px;
+    }
+
+    .csspreport-interaction-legend,
+    .csspreport-geo-interaction-legend {
+        gap: 16px;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .csspreport-chart-actions {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}
+
+
+
+.csspreport-activity-refresh-btn {
+    border-radius: var(--csspreport-radius-sm);
+    font-weight: 500;
+}
+
+.csspreport-activity-refresh-btn i {
+    margin-right: 6px;
+    transition: transform 0.3s ease;
+}
+
+.csspreport-activity-refresh-btn:hover i {
+    transform: rotate(180deg);
+}

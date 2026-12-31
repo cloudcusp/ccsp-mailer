@@ -1,0 +1,363 @@
+/* ── CCSP Form 5 – Horizontal Adaptive ── */
+
+.ccsp_form5_wrapper {
+    width: 100%;
+    padding: 16px 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.ccsp_form5_container {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 32px 36px;
+    box-shadow:
+        0 1px 2px rgba(0,0,0,0.04),
+        0 4px 16px rgba(0,0,0,0.06);
+    border: 1px solid rgba(0,0,0,0.06);
+    transition: box-shadow 0.3s ease;
+}
+
+.ccsp_form5_container:hover {
+    box-shadow:
+        0 1px 2px rgba(0,0,0,0.04),
+        0 8px 28px rgba(0,0,0,0.09);
+}
+
+/* ── Header ── */
+.ccsp_form5_header {
+    margin-bottom: 20px;
+}
+
+.ccsp_form5_title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 6px 0;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+}
+
+.ccsp_form5_subtitle {
+    font-size: 14px;
+    color: #6b7280;
+    margin: 0;
+    line-height: 1.55;
+}
+
+/* ── Messages ── */
+.ccsp_form5_form_messages {
+    margin-bottom: 16px;
+    min-height: 0;
+}
+
+.ccsp_form5_form_messages.error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #ef4444;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #dc2626;
+    min-height: auto;
+}
+
+.ccsp_form5_form_messages.success {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-left: 4px solid #22c55e;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #16a34a;
+    min-height: auto;
+}
+
+/* ── Horizontal Fields Row ── */
+.ccsp_form5_fields_row {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+}
+
+.ccsp_form5_field_group {
+    flex: 1 1 0%;
+    min-width: 0;
+}
+
+/* Name fields get less flex */
+.ccsp_form5_field_name {
+    flex: 0.85 1 0%;
+}
+
+/* Email gets more space */
+.ccsp_form5_field_email {
+    flex: 1.3 1 0%;
+}
+
+/* Button column doesn't grow as much */
+.ccsp_form5_field_btn {
+    flex: 0 0 auto;
+}
+
+/* ── Inputs ── */
+.ccsp_form5_input {
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    border: 1.5px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #111827;
+    background: #f9fafb;
+    transition: all 0.25s ease;
+    box-sizing: border-box;
+}
+
+.ccsp_form5_input:hover {
+    border-color: #9ca3af;
+    background: #ffffff;
+}
+
+.ccsp_form5_input:focus {
+    outline: none;
+    border-color: #6366f1;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.ccsp_form5_input::placeholder {
+    color: #9ca3af;
+    font-size: 13.5px;
+}
+
+.ccsp_form5_input.error {
+    border-color: #ef4444;
+    background: #fef2f2;
+}
+
+/* ── Button ── */
+.ccsp_form5_btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 28px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    color: #ffffff;
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.ccsp_form5_btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.ccsp_form5_btn:hover {
+    background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
+    transform: translateY(-1px);
+}
+
+.ccsp_form5_btn:hover::before {
+    opacity: 1;
+}
+
+.ccsp_form5_btn:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 4px rgba(99, 102, 241, 0.3);
+}
+
+.ccsp_form5_btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ── Spinner ── */
+.ccsp_form5_spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: ccsp_form5_spin 0.6s linear infinite;
+}
+
+@keyframes ccsp_form5_spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ── GDPR Row ── */
+.ccsp_form5_gdpr_row {
+    margin-top: 14px;
+    padding-left: 2px;
+}
+
+.ccsp_form5_checkbox_label {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.ccsp_form5_checkbox {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.ccsp_form5_checkbox_custom {
+    position: relative;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    border: 1.5px solid #d1d5db;
+    border-radius: 5px;
+    background: #f9fafb;
+    transition: all 0.2s ease;
+}
+
+.ccsp_form5_checkbox_custom::after {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 1.5px;
+    width: 5px;
+    height: 9px;
+    border: solid #ffffff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) scale(0);
+    transition: transform 0.2s ease;
+}
+
+.ccsp_form5_checkbox:checked + .ccsp_form5_checkbox_custom {
+    background: #6366f1;
+    border-color: #6366f1;
+    box-shadow: 0 1px 4px rgba(99, 102, 241, 0.3);
+}
+
+.ccsp_form5_checkbox:checked + .ccsp_form5_checkbox_custom::after {
+    transform: rotate(45deg) scale(1);
+}
+
+.ccsp_form5_checkbox:focus-visible + .ccsp_form5_checkbox_custom {
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.ccsp_form5_checkbox_text {
+    font-size: 12.5px;
+    color: #6b7280;
+    line-height: 1.55;
+}
+
+.ccsp_form5_checkbox_text a {
+    color: #6366f1;
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease;
+}
+
+.ccsp_form5_checkbox_text a:hover {
+    border-bottom-color: #6366f1;
+}
+
+/* ── Responsive Breakpoints ── */
+
+/* Tablet: still horizontal but tighter */
+@media (max-width: 860px) {
+    .ccsp_form5_container {
+        padding: 24px 24px;
+    }
+
+    .ccsp_form5_fields_row {
+        flex-wrap: wrap;
+    }
+
+    .ccsp_form5_field_name {
+        flex: 1 1 calc(50% - 5px);
+        min-width: 140px;
+    }
+
+    .ccsp_form5_field_email {
+        flex: 1 1 calc(50% - 5px);
+        min-width: 180px;
+    }
+
+    .ccsp_form5_field_btn {
+        flex: 1 1 100%;
+    }
+
+    .ccsp_form5_btn {
+        width: 100%;
+    }
+}
+
+/* Mobile: full stack */
+@media (max-width: 520px) {
+    .ccsp_form5_wrapper {
+        padding: 8px 0;
+    }
+
+    .ccsp_form5_container {
+        padding: 20px 16px;
+        border-radius: 12px;
+    }
+
+    .ccsp_form5_title {
+        font-size: 19px;
+    }
+
+    .ccsp_form5_subtitle {
+        font-size: 13px;
+    }
+
+    .ccsp_form5_fields_row {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .ccsp_form5_field_name,
+    .ccsp_form5_field_email,
+    .ccsp_form5_field_btn {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .ccsp_form5_input {
+        height: 46px;
+        font-size: 16px; /* Prevent iOS zoom */
+    }
+
+    .ccsp_form5_btn {
+        height: 46px;
+        font-size: 15px;
+    }
+
+    .ccsp_form5_gdpr_row {
+        margin-top: 12px;
+    }
+}

@@ -1,0 +1,39 @@
+
+            .ccsp-mailer-unsubscribe {
+                max-width: 600px;
+                margin: 80px auto;
+                padding: 30px;
+                border-radius: 12px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+                text-align: center;
+                background-color: rgba(220, 53, 69, 0.1);
+                border: 1px solid rgba(220, 53, 69, 0.3);
+            }
+            .ccsp-mailer-unsubscribe h1 {
+                color: #dc3545;
+                margin-bottom: 15px;
+            }
+            .ccsp-mailer-unsubscribe p {
+                color: inherit;
+                line-height: 1.6;
+            }
+            .ccsp-mailer-unsubscribe a {
+                display: inline-block;
+                margin-top: 15px;
+                padding: 10px 18px;
+                background-color: #dc3545;
+                color: #fff !important;
+                border-radius: 8px;
+                text-decoration: none;
+                transition: background-color 0.2s ease;
+            }
+            .ccsp-mailer-unsubscribe a:hover {
+                background-color: #b02a37;
+            }
+            @media (prefers-color-scheme: dark) {
+                .ccsp-mailer-unsubscribe {
+                    background-color: rgba(220, 53, 69, 0.15);
+                    border-color: rgba(220, 53, 69, 0.4);
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+                }
+            }

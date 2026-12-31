@@ -1,0 +1,878 @@
+/* ==================== CSS VARIABLES (LIGHT & DARK MODE) ==================== */
+:root {
+    --cpcnr-bg: #f5f7fa;
+    --cpcnr-surface: #ffffff;
+    --cpcnr-surface-secondary: #f8f9fb;
+    --cpcnr-surface-hover: #fafbfc;
+    --cpcnr-border: #e4e7ed;
+    --cpcnr-border-light: #f0f2f5;
+    --cpcnr-primary: #409eff;
+    --cpcnr-primary-hover: #66b1ff;
+    --cpcnr-primary-light: rgba(64, 158, 255, 0.1);
+    --cpcnr-success: #67c23a;
+    --cpcnr-success-light: rgba(103, 194, 58, 0.1);
+    --cpcnr-warning: #e6a23c;
+    --cpcnr-warning-light: rgba(230, 162, 60, 0.1);
+    --cpcnr-danger: #f56c6c;
+    --cpcnr-danger-light: rgba(245, 108, 108, 0.1);
+    --cpcnr-info: #909399;
+    --cpcnr-text-primary: #303133;
+    --cpcnr-text-secondary: #606266;
+    --cpcnr-text-muted: #909399;
+    --cpcnr-text-inverse: #ffffff;
+    --cpcnr-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --cpcnr-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --cpcnr-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --cpcnr-active-bg: var(--cpcnr-primary-light);
+    --cpcnr-active-border: var(--cpcnr-primary);
+}
+
+[data-theme="dark"] {
+    --cpcnr-bg: #0f1117;
+    --cpcnr-surface: #1a1d2e;
+    --cpcnr-surface-secondary: #222538;
+    --cpcnr-surface-hover: #262940;
+    --cpcnr-border: #2d3148;
+    --cpcnr-border-light: #252840;
+    --cpcnr-primary: #409eff;
+    --cpcnr-primary-hover: #66b1ff;
+    --cpcnr-primary-light: rgba(64, 158, 255, 0.2);
+    --cpcnr-success: #67c23a;
+    --cpcnr-success-light: rgba(103, 194, 58, 0.15);
+    --cpcnr-warning: #e6a23c;
+    --cpcnr-warning-light: rgba(230, 162, 60, 0.15);
+    --cpcnr-danger: #f56c6c;
+    --cpcnr-danger-light: rgba(245, 108, 108, 0.15);
+    --cpcnr-info: #909399;
+    --cpcnr-text-primary: #e4e6f0;
+    --cpcnr-text-secondary: #a0a3b5;
+    --cpcnr-text-muted: #6b6e82;
+    --cpcnr-text-inverse: #ffffff;
+    --cpcnr-shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
+    --cpcnr-shadow-md: 0 4px 12px rgba(0,0,0,0.3);
+    --cpcnr-shadow-lg: 0 8px 28px rgba(0,0,0,0.4);
+    --cpcnr-active-bg: var(--cpcnr-primary-light);
+    --cpcnr-active-border: var(--cpcnr-primary);
+}
+
+/* ==================== ROOT CONTAINER ==================== */
+.cpcnr_center {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  background-color: var(--cpcnr-bg);
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  color: var(--cpcnr-text-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ==================== MOBILE TOGGLE & OVERLAY ==================== */
+.cpcnr_mobile-toggle {
+  display: none;
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1001;
+  background-color: var(--cpcnr-primary) !important;
+  border-color: var(--cpcnr-primary) !important;
+}
+
+.cpcnr_overlay {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+/* ==================== SIDEBAR ==================== */
+.cpcnr_sidebar {
+  background-color: var(--cpcnr-surface);
+  border-right: 1px solid var(--cpcnr-border);
+  display: flex;
+  flex-direction: column;
+  transition: width 0.25s ease-in-out;
+  box-shadow: var(--cpcnr-shadow-sm);
+  z-index: 1000;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.cpcnr_sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid var(--cpcnr-border);
+  /* min-height: 60px; */
+}
+
+.cpcnr_sidebar-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--cpcnr-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.cpcnr_sidebar-title i {
+  color: var(--cpcnr-primary);
+}
+
+.cpcnr_collapse-btn {
+  padding: 0 !important;
+  min-height: auto !important;
+  color: var(--cpcnr-text-secondary) !important;
+}
+
+.cpcnr_collapse-btn:hover {
+  color: var(--cpcnr-primary) !important;
+}
+
+.cpcnr_search-wrapper {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--cpcnr-border-light);
+}
+
+.cpcnr_nav-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 8px 0;
+}
+
+.cpcnr_nav-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.cpcnr_nav-scroll::-webkit-scrollbar-thumb {
+  background: var(--cpcnr-text-muted);
+  border-radius: 3px;
+}
+.cpcnr_nav-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ==================== GROUP TITLES ==================== */
+.cpcnr_nav-group {
+  margin-bottom: 8px;
+}
+
+.cpcnr_group-title {
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cpcnr-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cpcnr_group-title:hover {
+  background-color: var(--cpcnr-surface-hover);
+}
+
+.cpcnr_group-title-fav {
+  color: var(--cpcnr-warning);
+  text-transform: none;
+  font-size: 0.9rem;
+}
+
+.cpcnr_group-title-fav i {
+  margin-right: 8px;
+}
+
+/* Expand/collapse arrow */
+.cpcnr_expand-arrow {
+  margin-right: 8px;
+  font-size: 0.7rem;
+  color: var(--cpcnr-text-muted);
+  transition: transform 0.2s ease-in-out;
+  width: 10px;
+  text-align: center;
+}
+
+.cpcnr_collapsed-arrow {
+  transform: rotate(-90deg);
+}
+
+.cpcnr_group-counter {
+  margin-left: auto;
+  background: var(--cpcnr-bg);
+  color: var(--cpcnr-text-muted);
+  font-size: 0.7rem;
+  padding: 1px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--cpcnr-border);
+}
+
+/* ==================== NAV ITEMS ==================== */
+.cpcnr_nav-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px 10px 32px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--cpcnr-text-regular, var(--cpcnr-text-secondary));
+  border-left: 3px solid transparent;
+  transition: all 0.2s ease-in-out;
+  position: relative;
+}
+
+.cpcnr_nav-item:hover {
+  background-color: var(--cpcnr-surface-hover);
+  color: var(--cpcnr-primary);
+}
+
+.cpcnr_nav-item.active {
+  background-color: var(--cpcnr-active-bg);
+  color: var(--cpcnr-active-border);
+  border-left-color: var(--cpcnr-active-border);
+  font-weight: 600;
+}
+
+.cpcnr_nav-icon {
+  width: 18px;
+  text-align: center;
+  margin-right: 10px;
+  font-size: 0.95rem;
+}
+
+.cpcnr_nav-text {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cpcnr_badge {
+  margin-left: 6px;
+  margin-right: 6px;
+}
+
+.cpcnr_fav-icon {
+  font-size: 0.75rem;
+  color: var(--cpcnr-text-muted);
+  cursor: pointer;
+  padding: 4px;
+  transition: color 0.2s;
+}
+
+.cpcnr_fav-icon:hover {
+  color: var(--cpcnr-warning);
+}
+
+.cpcnr_fav-icon.active {
+  color: var(--cpcnr-warning);
+}
+
+/* Favorites section uses less indent */
+.cpcnr_nav-group > .cpcnr_nav-item {
+  padding-left: 16px;
+}
+
+/* ==================== COLLAPSED STATE ==================== */
+.cpcnr_collapsed .cpcnr_nav-item {
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.cpcnr_collapsed .cpcnr_nav-icon {
+  margin-right: 0;
+  font-size: 1.1rem;
+}
+
+.cpcnr_collapsed .cpcnr_sidebar-header {
+  justify-content: center;
+}
+
+/* ==================== NO RESULTS ==================== */
+.cpcnr_no-results {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--cpcnr-text-secondary);
+}
+
+.cpcnr_no-results i {
+  font-size: 2rem;
+  color: var(--cpcnr-text-muted);
+  margin-bottom: 8px;
+}
+
+.cpcnr_no-results p {
+  font-size: 0.85rem;
+  margin: 8px 0 0;
+}
+
+/* ==================== MAIN CONTENT ==================== */
+.cpcnr_content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+  background-color: var(--cpcnr-bg);
+}
+
+.cpcnr_content-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: var(--cpcnr-surface);
+  border-bottom: 1px solid var(--cpcnr-border);
+  box-shadow: var(--cpcnr-shadow-sm);
+  /* min-height: 60px; */
+  flex-shrink: 0;
+}
+
+.cpcnr_header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cpcnr_header-left h1 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--cpcnr-text-primary);
+}
+
+.cpcnr_header-right {
+  display: flex;
+  gap: 8px;
+}
+
+.cpcnr_content-body {
+  flex: 1;
+  overflow-y: auto;
+  /* padding: 24px; */
+}
+
+/* ==================== STATES ==================== */
+.cpcnr_error-state,
+.cpcnr_empty-state {
+  text-align: center;
+  padding: 64px 16px;
+  color: var(--cpcnr-text-secondary);
+}
+
+.cpcnr_error-state i,
+.cpcnr_empty-state i {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.cpcnr_error-state i {
+  color: var(--cpcnr-danger);
+}
+
+.cpcnr_empty-state i {
+  color: var(--cpcnr-primary);
+}
+
+.cpcnr_error-state h3,
+.cpcnr_empty-state h3 {
+  margin: 0 0 8px;
+  color: var(--cpcnr-text-primary);
+}
+
+.cpcnr_error-state p,
+.cpcnr_empty-state p {
+  margin: 0 0 16px;
+  font-size: 0.95rem;
+}
+
+.cpcnr_skeleton {
+  padding: 24px;
+  background: var(--cpcnr-surface);
+  border-radius: 8px;
+  box-shadow: var(--cpcnr-shadow-sm);
+}
+
+/* ==================== ASYNC PLACEHOLDERS ==================== */
+.cpcnr_loading-placeholder,
+.cpcnr_error-placeholder {
+  padding: 48px;
+  text-align: center;
+  color: var(--cpcnr-text-secondary);
+  font-size: 0.95rem;
+}
+
+.cpcnr_loading-placeholder i {
+  margin-right: 8px;
+  color: var(--cpcnr-primary);
+}
+
+.cpcnr_error-placeholder {
+  color: var(--cpcnr-danger);
+}
+
+/* ==================== RESPONSIVE: TABLET ==================== */
+@media (max-width: 1024px) {
+  .cpcnr_sidebar {
+    width: 220px !important; /* Slightly narrower on tablets */
+  }
+  .cpcnr_content-header {
+    padding: 12px 16px;
+  }
+  .cpcnr_content-body {
+    padding: 16px;
+  }
+}
+
+/* ==================== RESPONSIVE: MOBILE ==================== */
+@media (max-width: 768px) {
+  .cpcnr_mobile-toggle {
+    display: inline-flex;
+  }
+
+  .cpcnr_overlay {
+    display: block;
+  }
+
+  .cpcnr_sidebar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+    width: 280px !important;
+    box-shadow: var(--cpcnr-shadow-lg);
+  }
+
+  .cpcnr_mobile-open .cpcnr_sidebar {
+    transform: translateX(0);
+  }
+
+  .cpcnr_content {
+    width: 100%;
+    padding-top: 0;
+  }
+
+  .cpcnr_content-body {
+    padding: 16px;
+  }
+
+  .cpcnr_header-left h1 {
+    font-size: 1.1rem;
+  }
+
+  .cpcnr_header-right .el-button span {
+    display: none; /* Hide text on mobile, show only icons */
+  }
+
+  .cpcnr_header-right .el-button i {
+    margin-right: 0;
+  }
+}
+
+
+.cpcal_header_right button  {
+        background-color: inherit;
+    border-color: inherit;
+}
+.cpcrnp_header_right div button  {
+        background-color: inherit;
+    border-color: inherit;
+}
+.ncabt_header_right button  {
+        background-color: inherit;
+    border-color: inherit;
+}
+.nctemp_header_right button  {
+        background-color: inherit;
+    border-color: inherit;
+}
+.ncrp_header_right button  {
+        background-color: inherit;
+    border-color: inherit;
+}
+
+/* .cpcal_header_right button .el-button--primary  {
+        background-color: inherit !important;
+    border-color: inherit !important;
+}
+
+.cpcal_header_right button .el-button--danger{
+  background-color: inherit !important;
+    border-color: inherit !important;
+} */
+
+
+/* ================================================================
+ * v8.3 FREE/PRO GATING — NAV LOCK INDICATOR  (Normal Campaign Reports)
+ * ----------------------------------------------------------------
+ * Mirrors the Settings Center's .cpset_nav-item.is-gated, the Reports
+ * Center's .ccsprpt_nav-item.is-gated, the Task Center's
+ * .cptsk_nav-item.is-gated, the Inbox Center's .cpibx_nav-item.is-gated,
+ * the Push Notify Center's .cppn_nav-item.is-gated, and the WhatsApp
+ * Center's .cpwa_nav-item.is-gated affordance (and the SPA's
+ * .ccsp-sidebar__item.is-gated): gated (Pro-only on a Free build, or
+ * Pro-only with no valid license) report modules stay visible &
+ * clickable in the nav — they navigate to the fallback card — but get
+ * a lock glyph and a muted icon so the gating is obvious. In collapsed
+ * mode a small corner dot replaces the lock. All tokens are the Normal
+ * Campaign Reports Center's own --cpcnr-* vars, so light/dark is
+ * automatic.
+ * ================================================================ */
+
+/* Muted icon on gated nav items */
+.cpcnr_nav-item.is-gated .cpcnr_nav-icon {
+    color: var(--cpcnr-text-muted);
+    opacity: 0.75;
+}
+
+/* The lock glyph (shown only when the sidebar is expanded) */
+.cpcnr_nav-lock {
+    flex: 0 0 auto;
+    margin-left: 8px;
+    margin-right: 6px;
+    color: var(--cpcnr-text-muted);
+    font-size: 11px;
+    opacity: 0.75;
+    transition: color 0.2s, opacity 0.2s;
+}
+
+.cpcnr_nav-item.is-gated:hover .cpcnr_nav-lock {
+    color: var(--cpcnr-warning);
+    opacity: 1;
+}
+
+/* Active gated item keeps the lock visible but tinted to the primary */
+.cpcnr_nav-item.is-gated.active .cpcnr_nav-lock {
+    color: var(--cpcnr-primary);
+    opacity: 1;
+}
+
+/* Hide the lock glyph when the sidebar is collapsed (corner dot below
+   takes over). Matches the existing .cpcnr_collapsed selector pattern
+   used by the rules above so the existing collapsed styles are not
+   disturbed. */
+.cpcnr_collapsed .cpcnr_nav-lock {
+    display: none;
+}
+
+/* Collapsed sidebar: subtle corner dot on gated items */
+.cpcnr_collapsed .cpcnr_nav-item.is-gated::after {
+    content: '';
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--cpcnr-warning);
+    opacity: 0.85;
+    pointer-events: none;
+    z-index: 2;
+}
+
+
+/* ================================================================
+ * v8.3 FREE/PRO GATING — FALLBACK UPGRADE CARD  (Normal Campaign Reports)
+ * ----------------------------------------------------------------
+ * The full-page "Pro only" upgrade card rendered in place of a gated
+ * report module's real component (mirrors the Settings Center's
+ * .cpset-freepro-fallback, the Reports Center's
+ * .ccsprpt-freepro-fallback, the Task Center's .cptsk-freepro-fallback,
+ * the Inbox Center's .cpibx-freepro-fallback, the Push Notify Center's
+ * .cppn-freepro-fallback, and the WhatsApp Center's
+ * .cpwa-freepro-fallback, plus the SPA's .ccsp-freepro-fallback). It
+ * must look intentional and beautiful, not like an error.
+ *
+ * The signature "premium" gradient is indigo → purple
+ * (linear-gradient(135deg, #6366f1 → #a855f7)), carried by the top
+ * ring, the hero icon ring, the badge, the bullet checks and the
+ * CTA. It is defined locally on .cpcnr-freepro-fallback so it never
+ * depends on the SPA's --color-* tokens being present, and never
+ * collides with the Settings Center's --cpset-fp-* tokens, the Reports
+ * Center's --ccsprpt-fp-* tokens, the Task Center's --cptsk-fp-*
+ * tokens, the Inbox Center's --cpibx-fp-* tokens, the Push Notify
+ * Center's --cppn-fp-* tokens, or the WhatsApp Center's --cpwa-fp-*
+ * tokens.
+ * ================================================================ */
+
+.cpcnr-freepro-fallback {
+    --cpcnr-fp-primary: #6366f1;
+    --cpcnr-fp-accent: #a855f7;
+    --cpcnr-fp-success: #10b981;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100%;
+    width: 100%;
+    padding: 48px 16px;
+    overflow: hidden;
+    box-sizing: border-box;
+    isolation: isolate; /* keep the ambient glow behind the card */
+}
+
+/* Ambient glow behind the card — soft indigo/purple radial blobs */
+.cpcnr-freepro-fallback__glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 640px;
+    height: 640px;
+    transform: translate(-50%, -50%);
+    border-radius: 9999px;
+    background:
+        radial-gradient(circle at 40% 40%, rgba(99, 102, 241, 0.16) 0%, rgba(99, 102, 241, 0) 60%),
+        radial-gradient(circle at 62% 62%, rgba(168, 85, 247, 0.16) 0%, rgba(168, 85, 247, 0) 60%);
+    filter: blur(8px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.cpcnr-freepro-fallback__card {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    background: var(--cpcnr-surface);
+    border: 1px solid var(--cpcnr-border);
+    border-radius: 18px;
+    box-shadow: var(--cpcnr-shadow-lg);
+    text-align: center;
+    padding: 36px 28px 28px;
+    overflow: hidden;
+    box-sizing: border-box;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    animation: cpcnrFpFadeUp 0.5s ease both;
+}
+
+.cpcnr-freepro-fallback__card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px -8px rgba(99, 102, 241, 0.30), var(--cpcnr-shadow-lg);
+}
+
+/* Premium gradient ring across the top of the card */
+.cpcnr-freepro-fallback__card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg,
+        var(--cpcnr-fp-primary) 0%,
+        var(--cpcnr-fp-accent) 50%,
+        var(--cpcnr-fp-primary) 100%);
+}
+
+@keyframes cpcnrFpFadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.cpcnr-freepro-fallback__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+/* Hero icon: gradient outer disc + soft inner tint + colored glyph,
+   with a glow. The ::after solid inner disc leaves a ~3px gradient
+   ring around the glyph. */
+.cpcnr-freepro-fallback__icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, var(--cpcnr-fp-primary) 0%, var(--cpcnr-fp-accent) 100%);
+    /* color: var(--cpcnr-fp-primary); */
+    color: white;
+    font-size: 30px;
+    box-shadow: 0 8px 22px rgba(99, 102, 241, 0.35);
+}
+
+.cpcnr-freepro-fallback__icon::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg,
+        rgba(99, 102, 241, 0.12) 0%,
+        rgba(168, 85, 247, 0.12) 100%);
+    z-index: 0;
+}
+
+.cpcnr-freepro-fallback__icon i {
+    position: relative;
+    z-index: 1;
+}
+
+.cpcnr-freepro-fallback__badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 12px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, var(--cpcnr-fp-primary) 0%, var(--cpcnr-fp-accent) 100%);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.30);
+}
+
+.cpcnr-freepro-fallback__module {
+    color: var(--cpcnr-text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.cpcnr-freepro-fallback__headline {
+    margin: 0 0 12px;
+    font-size: clamp(18px, 4vw, 24px);
+    font-weight: 700;
+    color: var(--cpcnr-text-primary);
+    line-height: 1.25;
+}
+
+.cpcnr-freepro-fallback__desc {
+    margin: 0 auto 26px;
+    color: var(--cpcnr-text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 440px;
+}
+
+.cpcnr-freepro-fallback__bullets {
+    list-style: none;
+    margin: 0 auto 26px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+    max-width: 400px;
+}
+
+.cpcnr-freepro-fallback__bullet {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--cpcnr-text-secondary);
+    font-size: 14px;
+}
+
+/* Bullet check = gradient circle with a white check glyph */
+.cpcnr-freepro-fallback__bullet-icon {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, var(--cpcnr-fp-primary) 0%, var(--cpcnr-fp-accent) 100%);
+    color: #fff;
+    font-size: 11px;
+    box-shadow: 0 2px 6px rgba(99, 102, 241, 0.28);
+}
+
+.cpcnr-freepro-fallback__bullet-text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.cpcnr-freepro-fallback__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+/* Primary CTA — full premium gradient */
+.cpcnr-freepro-fallback__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 24px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--cpcnr-fp-primary) 0%, var(--cpcnr-fp-accent) 100%);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
+}
+
+.cpcnr-freepro-fallback__cta:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow: 0 9px 22px rgba(99, 102, 241, 0.45);
+}
+
+.cpcnr-freepro-fallback__cta:active {
+    transform: translateY(0);
+}
+
+/* Secondary "Back to Dashboard" — ghost button */
+.cpcnr-freepro-fallback__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border: 1px solid var(--cpcnr-border);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--cpcnr-text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.cpcnr-freepro-fallback__back:hover {
+    background: var(--cpcnr-surface-hover);
+    color: var(--cpcnr-text-primary);
+    border-color: var(--cpcnr-primary);
+    transform: translateY(-1px);
+}
+
+.cpcnr-freepro-fallback__back:active {
+    transform: translateY(0);
+}
+
+.cpcnr-freepro-fallback__footnote {
+    margin: 0;
+    color: var(--cpcnr-text-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Responsive — stack the buttons full-width on narrow screens */
+@media (max-width: 640px) {
+    .cpcnr-freepro-fallback { padding: 24px 12px; }
+    .cpcnr-freepro-fallback__card { padding: 28px 18px 22px; }
+    .cpcnr-freepro-fallback__icon { width: 60px; height: 60px; font-size: 26px; }
+    .cpcnr-freepro-fallback__actions { flex-direction: column; align-items: stretch; }
+    .cpcnr-freepro-fallback__cta,
+    .cpcnr-freepro-fallback__back { width: 100%; justify-content: center; }
+}

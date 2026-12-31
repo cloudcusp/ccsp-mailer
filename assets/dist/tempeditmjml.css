@@ -1,0 +1,712 @@
+/* ════════════════════════════════════════════════════════════════════════
+   MjmlTemplateEditor — scoped styles
+   ---------------------------------------------------------------------
+   • Every class and id is prefixed with `mjml_` so it cannot collide with
+     other components on the page.
+   • All colors come from the host app's `--cprtdb-*` CSS variables
+     (defined by the example component). Both light and dark themes are
+     handled automatically because those variables are redefined under
+     [data-theme="dark"].
+   • Layout: header on top, body split 25% (sidebar) / 75% (editor).
+     Sidebar = form (Name|Version row, Category|Status row, Description) +
+     minimap + footer buttons.
+   ════════════════════════════════════════════════════════════════════════ */
+
+.mjml_editor_root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--cprtdb-bg);
+    color: var(--cprtdb-text-primary);
+    font-family: var(--cprtdb-font);
+    transition: background var(--cprtdb-transition), color var(--cprtdb-transition);
+}
+
+.mjml_editor_root--loading {
+    opacity: 0.85;
+}
+
+/* ════════════════════════════════════ HEADER ════════════════════════════════════ */
+.mjml_editor_header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, var(--cprtdb-surface) 0%, var(--cprtdb-surface-secondary) 100%);
+    border-bottom: 1px solid var(--cprtdb-border);
+    box-shadow: var(--cprtdb-shadow-sm);
+    flex-wrap: wrap;
+}
+
+.mjml_editor_title_block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1 1 auto;
+    min-width: 220px;
+}
+
+.mjml_editor_title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--cprtdb-text-primary);
+    letter-spacing: -0.01em;
+}
+
+.mjml_editor_title i {
+    color: var(--cprtdb-primary);
+    font-size: 1.2rem;
+}
+
+.mjml_editor_subtitle {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--cprtdb-text-muted);
+}
+
+.mjml_editor_template_badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    margin-top: 6px;
+    padding: 4px 10px;
+    background: var(--cprtdb-primary-light);
+    color: var(--cprtdb-primary);
+    border: 1px solid var(--cprtdb-primary);
+    border-radius: 9999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    max-width: 320px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mjml_editor_template_badge i {
+    font-size: 0.7rem;
+}
+
+.mjml_editor_actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.mjml_editor_action_btn,
+.mjml_editor_back_btn {
+    border-color: var(--cprtdb-border) !important;
+    color: var(--cprtdb-text-secondary) !important;
+    background: var(--cprtdb-surface) !important;
+    transition: all 0.2s ease !important;
+}
+
+.mjml_editor_action_btn:hover,
+.mjml_editor_back_btn:hover {
+    border-color: var(--cprtdb-primary) !important;
+    color: var(--cprtdb-primary) !important;
+    background: var(--cprtdb-primary-light) !important;
+}
+
+/* ════════════════════════════════════ BODY ════════════════════════════════════ */
+.mjml_editor_body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 25% 1fr;   /* sidebar 25% · editor 75% */
+    gap: 0;
+    min-height: 0;
+    height: calc(100vh - 92px);       /* header height */
+}
+
+/* ════════════════════════════════════ SIDEBAR (LEFT 25%) ════════════════════════════════════ */
+.mjml_editor_sidebar {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--cprtdb-surface);
+    border-right: 1px solid var(--cprtdb-border);
+    overflow: hidden;
+}
+
+.mjml_editor_form {
+    padding: 16px;
+    overflow-y: auto;
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: min-content;
+}
+
+.mjml_form_section_title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--cprtdb-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.mjml_form_section_title i {
+    color: var(--cprtdb-primary);
+}
+
+.mjml_field {
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.mjml_field_row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+/* Name + Version row: Name grows, Version stays narrow */
+.mjml_field_row .mjml_field--grow {
+    grid-column: 1;
+}
+
+.mjml_field_row .mjml_field--narrow {
+    grid-column: 2;
+    min-width: 0;
+}
+
+/* Override the row template for the Name+Version row so Version is compact */
+.mjml_field_row:has(.mjml_field--narrow) {
+    grid-template-columns: 1fr 110px;
+}
+
+.mjml_field_label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--cprtdb-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.mjml_req {
+    color: var(--cprtdb-danger);
+    margin-left: 2px;
+}
+
+.mjml_slug {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: -6px 0 14px;
+    font-size: 0.75rem;
+    color: var(--cprtdb-text-muted);
+}
+
+.mjml_slug_key {
+    font-weight: 600;
+    color: var(--cprtdb-text-secondary);
+}
+
+.mjml_slug_val {
+    font-family: 'Courier New', Courier, monospace;
+    background: var(--cprtdb-surface-hover);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--cprtdb-primary);
+    word-break: break-all;
+}
+
+/* ════════════════════════════════════ MINIMAP PREVIEW ════════════════════════════════════ */
+.mjml_minimap {
+    flex: 0 0 auto;
+    border-top: 1px solid var(--cprtdb-border);
+    background: var(--cprtdb-surface-secondary);
+    display: flex;
+    flex-direction: column;
+    /* occupies roughly the bottom half of the sidebar area */
+    height: 42%;
+    min-height: 220px;
+}
+
+.mjml_minimap_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: var(--cprtdb-surface);
+    border-bottom: 1px solid var(--cprtdb-border);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--cprtdb-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.mjml_minimap_title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.mjml_minimap_title i {
+    color: var(--cprtdb-primary);
+}
+
+.mjml_minimap_status {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--cprtdb-text-muted);
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.mjml_minimap_viewport {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background:
+        repeating-linear-gradient(
+            45deg,
+            var(--cprtdb-surface) 0,
+            var(--cprtdb-surface) 10px,
+            var(--cprtdb-surface-secondary) 10px,
+            var(--cprtdb-surface-secondary) 20px
+        );
+}
+
+.mjml_minimap_placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    color: var(--cprtdb-text-muted);
+    padding: 16px;
+}
+
+.mjml_minimap_placeholder i {
+    font-size: 1.6rem;
+    color: var(--cprtdb-text-muted);
+    opacity: 0.6;
+}
+
+.mjml_minimap_placeholder p {
+    margin: 0;
+    font-size: 0.78rem;
+    max-width: 220px;
+    line-height: 1.4;
+}
+
+/*
+   The scaled wrapper. The compiled HTML is an actual 600px-wide email, so we
+   render it inside an iframe that is itself 600px wide, then CSS-scale the
+   whole wrapper down to fit the sidebar width — like a real code minimap.
+*/
+.mjml_minimap_scaled {
+    position: absolute;
+    top: 0;
+    left: 25%;
+    width: 600px;
+    transform-origin: top left;
+    /* default scale; JS will refine if needed */
+    transform: scale(0.32);
+    pointer-events: none;
+}
+
+.mjml_minimap_iframe {
+    width: 600px;
+    height: 1200px;       /* tall enough to show the whole email */
+    border: none;
+    background: #ffffff;
+    display: block;
+}
+
+/* ════════════════════════════════════ SIDEBAR ACTION BUTTONS (above minimap) ════════════════════════════════════ */
+.mjml_sidebar_actions {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--cprtdb-surface);
+    border-top: 1px solid var(--cprtdb-border);
+    border-bottom: 1px solid var(--cprtdb-border);
+    flex: 0 0 auto;
+}
+
+.mjml_btn_cancel {
+    flex: 1;
+    border-color: var(--cprtdb-border) !important;
+    color: var(--cprtdb-text-secondary) !important;
+    background: var(--cprtdb-surface) !important;
+    transition: all 0.2s ease !important;
+}
+
+.mjml_btn_cancel:hover {
+    border-color: var(--cprtdb-danger) !important;
+    color: var(--cprtdb-danger) !important;
+    background: var(--cprtdb-danger-light) !important;
+}
+
+.mjml_btn_save {
+    flex: 1.4;
+    background: var(--cprtdb-primary) !important;
+    border-color: var(--cprtdb-primary) !important;
+    color: var(--cprtdb-text-inverse) !important;
+    transition: all 0.2s ease !important;
+}
+
+.mjml_btn_save:hover {
+    background: var(--cprtdb-primary-hover) !important;
+    border-color: var(--cprtdb-primary-hover) !important;
+    box-shadow: 0 2px 10px var(--cprtdb-primary-light) !important;
+}
+
+/* ════════════════════════════════════ MAIN EDITOR (RIGHT 75%) ════════════════════════════════════ */
+.mjml_editor_main {
+    position: relative;
+    min-width: 0;
+    background: var(--cprtdb-surface);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Force vue-email-editor to fill the 75% column. */
+.mjml_editor_main > div,
+.mjml_editor_main .email-editor,
+.mjml_editor_main [class*="email-editor"],
+.mjml_editor_main :deep(.email-editor),
+.mjml_editor_main :deep([class*="email-editor"]) {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 500px;
+}
+
+/* ════════════════════════════════════ POPOVER SURFACE (theme override) ════════════════════════════════════ */
+.mjml_popover_surface.el-popover.el-popper {
+    background: var(--cprtdb-surface) !important;
+    color: var(--cprtdb-text-primary) !important;
+    border: 1px solid var(--cprtdb-border) !important;
+    box-shadow: var(--cprtdb-shadow-lg) !important;
+    padding: 0 !important;
+}
+
+.mjml_popover_surface .el-popper__arrow::before {
+    background: var(--cprtdb-surface) !important;
+    border-color: var(--cprtdb-border) !important;
+}
+
+/* ════════════════════════════════════ SHORTCODE POPOVER ════════════════════════════════════ */
+.mjml_shortcode_popover {
+    display: flex;
+    height: 360px;
+    background: var(--cprtdb-surface);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.mjml_shortcode_groups {
+    width: 38%;
+    border-right: 1px solid var(--cprtdb-border);
+    display: flex;
+    flex-direction: column;
+    background: var(--cprtdb-surface-secondary);
+    overflow-y: auto;
+}
+
+.mjml_group_label {
+    padding: 12px 15px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--cprtdb-text-secondary);
+    transition: all 0.2s ease;
+    border-left: 3px solid transparent;
+    white-space: nowrap;
+    /* overflow: hidden; */
+    text-overflow: ellipsis;
+}
+
+.mjml_group_label:hover {
+    background: var(--cprtdb-surface-hover);
+    color: var(--cprtdb-primary);
+}
+
+.mjml_group_label--active {
+    background: var(--cprtdb-primary-light);
+    color: var(--cprtdb-primary);
+    font-weight: 600;
+    border-left-color: var(--cprtdb-primary);
+}
+
+.mjml_group_learn_more {
+    margin-top: auto;
+    padding: 10px 15px;
+    border-top: 1px solid var(--cprtdb-border);
+    text-align: center;
+}
+
+.mjml_shortcode_items {
+    width: 62%;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    background: var(--cprtdb-surface);
+}
+
+.mjml_shortcode_search {
+    margin-bottom: 12px;
+}
+
+.mjml_items_list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.mjml_items_list::-webkit-scrollbar,
+.mjml_shortcode_groups::-webkit-scrollbar {
+    width: 6px;
+}
+.mjml_items_list::-webkit-scrollbar-track,
+.mjml_shortcode_groups::-webkit-scrollbar-track {
+    background: var(--cprtdb-surface-secondary);
+    border-radius: 3px;
+}
+.mjml_items_list::-webkit-scrollbar-thumb,
+.mjml_shortcode_groups::-webkit-scrollbar-thumb {
+    background: var(--cprtdb-border);
+    border-radius: 3px;
+}
+.mjml_items_list::-webkit-scrollbar-thumb:hover,
+.mjml_shortcode_groups::-webkit-scrollbar-thumb:hover {
+    background: var(--cprtdb-text-muted);
+}
+
+.mjml_shortcode_item {
+    padding: 10px 12px;
+    border: 1px solid var(--cprtdb-border);
+    border-radius: 6px;
+    background: var(--cprtdb-surface);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.mjml_shortcode_item:hover {
+    background: var(--cprtdb-primary-light);
+    border-color: var(--cprtdb-primary);
+}
+
+.mjml_shortcode_content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+}
+
+.mjml_shortcode_key {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--cprtdb-text-primary);
+    line-height: 1.2;
+}
+
+.mjml_shortcode_value {
+    font-size: 0.72rem;
+    color: var(--cprtdb-text-secondary);
+    font-family: 'Courier New', Courier, monospace;
+    line-height: 1.3;
+    word-break: break-all;
+    padding: 4px 6px;
+    background: var(--cprtdb-surface-hover);
+    border-radius: 3px;
+}
+
+.mjml_copy_btn {
+    flex-shrink: 0 !important;
+    color: var(--cprtdb-text-inverse) !important;
+    background: var(--cprtdb-primary) !important;
+    border-color: var(--cprtdb-primary) !important;
+    transition: all 0.2s ease !important;
+    opacity: 0.9;
+}
+
+.mjml_copy_btn:hover {
+    background: var(--cprtdb-primary-hover) !important;
+    border-color: var(--cprtdb-primary-hover) !important;
+    opacity: 1;
+    box-shadow: 0 2px 8px var(--cprtdb-primary-light) !important;
+}
+
+.mjml_copy_btn i {
+    font-size: 12px;
+}
+
+.mjml_empty_state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--cprtdb-text-muted);
+}
+
+.mjml_empty_state i {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    opacity: 0.6;
+}
+
+.mjml_empty_state p {
+    margin: 0;
+    font-size: 0.82rem;
+}
+
+/* ════════════════════════════════════ TEST EMAIL POPOVER ════════════════════════════════════ */
+.mjml_test_email {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mjml_test_email_label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--cprtdb-text-secondary);
+}
+
+.mjml_test_email_actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 4px;
+}
+
+/* ════════════════════════════════════ ELEMENT PLUS OVERRIDES (theme aware) ════════════════════════════════════ */
+.mjml_editor_root .el-input__wrapper,
+.mjml_editor_root .el-textarea__inner,
+.mjml_editor_root .el-input-number,
+.mjml_editor_root .el-select .el-input__wrapper {
+    background-color: var(--cprtdb-surface) !important;
+    box-shadow: 0 0 0 1px var(--cprtdb-border) inset !important;
+    transition: box-shadow 0.2s ease !important;
+}
+
+.mjml_editor_root .el-input__wrapper:hover,
+.mjml_editor_root .el-select .el-input__wrapper:hover {
+    box-shadow: 0 0 0 1px var(--cprtdb-primary) inset !important;
+}
+
+.mjml_editor_root .el-input.is-focus .el-input__wrapper,
+.mjml_editor_root .el-select .el-input.is-focus .el-input__wrapper {
+    box-shadow: 0 0 0 1px var(--cprtdb-primary) inset !important;
+}
+
+.mjml_editor_root .el-input__inner,
+.mjml_editor_root .el-textarea__inner {
+    color: var(--cprtdb-text-primary) !important;
+}
+
+.mjml_editor_root .el-input__inner::placeholder,
+.mjml_editor_root .el-textarea__inner::placeholder {
+    color: var(--cprtdb-text-muted) !important;
+}
+
+.mjml_editor_root .el-select-dropdown__item {
+    color: var(--cprtdb-text-primary);
+}
+
+.mjml_editor_root .el-select-dropdown__item.hover,
+.mjml_editor_root .el-select-dropdown__item:hover {
+    background-color: var(--cprtdb-surface-hover);
+}
+
+/* ════════════════════════════════════ RESPONSIVE ════════════════════════════════════ */
+@media (max-width: 1100px) {
+    .mjml_editor_body {
+        grid-template-columns: 30% 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .mjml_editor_body {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    .mjml_editor_sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--cprtdb-border);
+        max-height: none;
+    }
+
+    .mjml_editor_form {
+        max-height: 360px;
+    }
+
+    .mjml_minimap {
+        height: 260px;
+    }
+
+    .mjml_editor_main {
+        min-height: 520px;
+    }
+
+    .mjml_editor_header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .mjml_editor_actions {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 600px) {
+    .mjml_field_row,
+    .mjml_editor_field_row {
+        grid-template-columns: 1fr;
+    }
+
+    /* Keep Name+Version stacked on very narrow screens too */
+    .mjml_field_row:has(.mjml_field--narrow) {
+        grid-template-columns: 1fr;
+    }
+    .mjml_field_row .mjml_field--narrow {
+        grid-column: 1;
+    }
+
+    .mjml_editor_actions .el-button {
+        flex: 1 1 calc(50% - 8px);
+    }
+
+    .mjml_shortcode_popover {
+        flex-direction: column;
+        height: auto;
+        max-height: 460px;
+    }
+
+    .mjml_shortcode_groups,
+    .mjml_shortcode_items {
+        width: 100%;
+    }
+
+    .mjml_shortcode_groups {
+        border-right: none;
+        border-bottom: 1px solid var(--cprtdb-border);
+        max-height: 140px;
+    }
+}

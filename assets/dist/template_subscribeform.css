@@ -1,0 +1,616 @@
+/* ==================== CSS VARIABLES ==================== */
+:root {
+    --cprtdb-bg: #f1f5f9;
+    --cprtdb-surface: #ffffff;
+    --cprtdb-surface-secondary: #f8fafc;
+    --cprtdb-surface-hover: #f0f4ff;
+    --cprtdb-border: #e2e8f0;
+    --cprtdb-border-light: #f1f5f9;
+    --cprtdb-primary: #3b82f6;
+    --cprtdb-primary-hover: #2563eb;
+    --cprtdb-primary-light: rgba(59, 130, 246, 0.1);
+    --cprtdb-success: #10b981;
+    --cprtdb-success-light: rgba(16, 185, 129, 0.1);
+    --cprtdb-warning: #f59e0b;
+    --cprtdb-warning-light: rgba(245, 158, 11, 0.1);
+    --cprtdb-danger: #ef4444;
+    --cprtdb-danger-light: rgba(239, 68, 68, 0.1);
+    --cprtdb-info: #0ea5e9;
+    --cprtdb-purple: #8b5cf6;
+    --cprtdb-purple-hover: #d946ef;
+    --cprtdb-purple-light: rgba(139, 92, 246, 0.1);
+    --cprtdb-text-primary: #1e293b;
+    --cprtdb-text-secondary: #64748b;
+    --cprtdb-text-muted: #94a3b8;
+    --cprtdb-text-inverse: #ffffff;
+    --cprtdb-code-bg: #1e293b;
+    --cprtdb-code-text: #e2e8f0;
+    --cprtdb-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+    --cprtdb-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --cprtdb-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="dark"] {
+    --cprtdb-bg: #0f1117;
+    --cprtdb-surface: #1a1d2e;
+    --cprtdb-surface-secondary: #222538;
+    --cprtdb-surface-hover: rgba(139, 92, 246, 0.15);
+    --cprtdb-border: #2d3148;
+    --cprtdb-border-light: #252840;
+    --cprtdb-primary: #60a5fa;
+    --cprtdb-primary-hover: #409eff;
+    --cprtdb-primary-light: rgba(96, 165, 250, 0.15);
+    --cprtdb-success: #34d399;
+    --cprtdb-success-light: rgba(52, 211, 153, 0.15);
+    --cprtdb-warning: #fbbf24;
+    --cprtdb-warning-light: rgba(251, 191, 36, 0.15);
+    --cprtdb-danger: #f87171;
+    --cprtdb-danger-light: rgba(248, 113, 113, 0.15);
+    --cprtdb-info: #38bdf8;
+    --cprtdb-purple: #a78bfa;
+    --cprtdb-purple-hover: #c084fc;
+    --cprtdb-purple-light: rgba(167, 139, 250, 0.15);
+    --cprtdb-text-primary: #e4e6f0;
+    --cprtdb-text-secondary: #a0a3b5;
+    --cprtdb-text-muted: #6b6e82;
+    --cprtdb-text-inverse: #1a1d2e;
+    --cprtdb-code-bg: #111522;
+    --cprtdb-code-text: #e4e6f0;
+    --cprtdb-shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
+    --cprtdb-shadow-md: 0 4px 12px rgba(0,0,0,0.3);
+    --cprtdb-shadow-lg: 0 8px 28px rgba(0,0,0,0.4);
+}
+/* ==================== END VARIABLES ==================== */
+
+
+/* ===== MAIN CONTAINER ===== */
+.subsform-manager-wrapper {
+    padding: 1rem;
+    color: var(--cprtdb-text-primary);
+}
+
+/* ===== PROFESSIONAL HEADER ===== */
+.subsform-stats-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 28px;
+    padding: 0;
+}
+
+.subsform-stats-header-left {
+    flex: 1;
+}
+
+.subsform-page-title {
+    margin: 0 0 8px 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--cprtdb-text-primary);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    letter-spacing: -0.5px;
+}
+
+.subsform-page-title i {
+    color: var(--cprtdb-purple);
+    font-size: 32px;
+}
+
+.subsform-page-subtitle {
+    margin: 0;
+    font-size: 14px;
+    color: var(--cprtdb-text-secondary);
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* ===== HOW TO USE CARD ===== */
+.subsform-how-to-card {
+    margin-bottom: 32px;
+    box-shadow: var(--cprtdb-shadow-sm);
+    border: 1px solid var(--cprtdb-border);
+    border-radius: 8px;
+    background-color: var(--cprtdb-surface);
+}
+
+.subsform-how-to-card .el-card__header {
+    padding: 20px;
+    border-bottom: 1px solid var(--cprtdb-border);
+    background: linear-gradient(135deg, var(--cprtdb-surface-secondary) 0%, var(--cprtdb-surface) 100%);
+}
+
+.subsform-how-to-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--cprtdb-text-primary);
+}
+
+.subsform-how-to-header i {
+    color: var(--cprtdb-purple);
+    font-size: 20px;
+}
+
+.subsform-how-to-card .el-card__body {
+    padding: 24px;
+    background-color: var(--cprtdb-surface);
+}
+
+/* ===== HOW TO STEPS ===== */
+.subsform-how-to-steps{
+    display: flex;
+   
+}
+.subsform-how-to-steps .el-col {
+    flex: 0 0 48%;
+    margin-bottom: 1rem;
+}
+.subsform-how-to-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px;
+    background: var(--cprtdb-surface-secondary);
+    border-radius: 8px;
+    border: 1px solid var(--cprtdb-border);
+    transition: all 0.3s ease;
+}
+
+.subsform-how-to-step:hover {
+    background: var(--cprtdb-surface-hover);
+    border-color: var(--cprtdb-purple);
+    box-shadow: 0 2px 8px var(--cprtdb-purple-light);
+}
+
+.subsform-step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    background: linear-gradient(135deg, var(--cprtdb-purple) 0%, var(--cprtdb-purple-hover) 100%);
+    color: var(--cprtdb-text-inverse);
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 50%;
+}
+
+.subsform-step-content h4 {
+    margin: 0 0 6px 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--cprtdb-text-primary);
+}
+
+.subsform-step-content p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--cprtdb-text-secondary);
+    line-height: 1.5;
+}
+
+/* ===== SHORTCODE EXAMPLE ===== */
+.subsform-shortcode-example {
+    background: var(--cprtdb-surface-secondary);
+    border-radius: 8px;
+    padding: 20px;
+    border-left: 4px solid var(--cprtdb-purple);
+}
+
+.subsform-shortcode-example h4 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cprtdb-text-primary);
+}
+
+.subsform-code-block-example {
+    background: var(--cprtdb-code-bg);
+    color: var(--cprtdb-code-text);
+    padding: 14px;
+    border-radius: 6px;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 12px;
+    overflow-x: auto;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.subsform-code-block-example code {
+    color: var(--cprtdb-success);
+    word-break: break-all;
+}
+
+/* ===== ATTRIBUTES TABLE ===== */
+.subsform-attributes-table {
+    margin-top: 16px;
+    overflow-x: auto;
+}
+
+.subsform-attributes-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.subsform-attributes-table thead {
+    background: var(--cprtdb-bg);
+    border-bottom: 2px solid var(--cprtdb-border);
+}
+
+.subsform-attributes-table th {
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--cprtdb-text-primary);
+}
+
+.subsform-attributes-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--cprtdb-border);
+    color: var(--cprtdb-text-secondary);
+}
+
+.subsform-attributes-table tbody tr:hover {
+    background: var(--cprtdb-surface-secondary);
+}
+
+.subsform-attributes-table code {
+    background: var(--cprtdb-bg);
+    padding: 3px 6px;
+    border-radius: 4px;
+    color: var(--cprtdb-danger);
+    font-family: monospace;
+    font-size: 11px;
+}
+
+/* ===== TEMPLATES SECTION ===== */
+.subsform-templates-section {
+    margin-top: 40px;
+}
+
+.subsform-templates-title {
+    /* margin: 0 0 24px 0; */
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--cprtdb-text-primary);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1rem !important; 
+}
+
+.subsform-templates-title i {
+    color: var(--cprtdb-purple);
+    font-size: 24px;
+}
+
+.subsform-templates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+}
+
+/* ===== FORM TEMPLATE CARD ===== */
+.subsform-template-card {
+    background: var(--cprtdb-surface);
+    border: 1px solid var(--cprtdb-border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-shadow: var(--cprtdb-shadow-sm);
+}
+
+.subsform-template-card:hover {
+    border-color: var(--cprtdb-purple);
+    box-shadow: 0 8px 24px var(--cprtdb-purple-light);
+    transform: translateY(-4px);
+}
+
+/* ===== TEMPLATE PREVIEW ===== */
+.subsform-template-preview {
+    position: relative;
+    height: 220px;
+    background: linear-gradient(135deg, var(--cprtdb-surface-secondary) 0%, var(--cprtdb-bg) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.subsform-preview-content {
+    text-align: center;
+    z-index: 1;
+    padding: 20px;
+}
+
+.subsform-preview-icon {
+    font-size: 48px;
+    color: var(--cprtdb-purple);
+    margin-bottom: 12px;
+}
+
+.subsform-preview-content h4 {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--cprtdb-text-primary);
+}
+
+.subsform-preview-content p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--cprtdb-text-secondary);
+    line-height: 1.4;
+    max-width: 200px;
+}
+
+.subsform-preview-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 17, 23, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+}
+
+.subsform-template-card:hover .subsform-preview-overlay {
+    opacity: 1;
+}
+
+/* ===== TEMPLATE FOOTER ===== */
+.subsform-template-footer {
+    padding: 16px;
+    display: flex;
+    gap: 1rem;
+    /* justify-content: space-between; */
+    align-items: center;
+    border-bottom: 1px solid var(--cprtdb-border);
+    background-color: var(--cprtdb-surface);
+}
+
+.subsform-template-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.subsform-template-title {
+    font-weight: 600;
+    color: var(--cprtdb-text-primary);
+    font-size: 14px;
+}
+
+.subsform-template-features{
+        align-items: flex-end;
+    display: flex;
+    justify-content: right;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+/* ===== TEMPLATE CODE SECTION ===== */
+.subsform-template-code {
+    padding: 16px;
+    background: var(--cprtdb-surface-secondary);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.subsform-code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.subsform-code-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--cprtdb-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.subsform-copy-btn {
+    color: var(--cprtdb-purple);
+    font-size: 12px;
+    padding: 0 4px;
+}
+
+.subsform-copy-btn:hover {
+    color: var(--cprtdb-purple-hover);
+}
+
+.subsform-code-block {
+    background: var(--cprtdb-code-bg);
+    color: var(--cprtdb-code-text);
+    padding: 12px;
+    border-radius: 6px;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 11px;
+    overflow-x: auto;
+    line-height: 1.5;
+    word-break: break-all;
+}
+
+.subsform-code-block code {
+    color: var(--cprtdb-success);
+}
+
+/* ===== LOADING STATE ===== */
+.subsform-loading-container {
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(135deg, var(--cprtdb-surface-secondary) 0%, var(--cprtdb-bg) 100%);
+    border-radius: 8px;
+    border: 1px solid var(--cprtdb-border);
+}
+
+.subsform-spinner {
+    font-size: 36px;
+    color: var(--cprtdb-purple);
+    margin-bottom: 16px;
+    animation: subsform-spin 1s linear infinite;
+}
+
+@keyframes subsform-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.subsform-loading-container p {
+    color: var(--cprtdb-text-secondary);
+    font-size: 14px;
+    margin: 0;
+}
+
+/* ===== EMPTY STATE ===== */
+.subsform-empty-state {
+    text-align: center;
+    padding: 80px 40px;
+    color: var(--cprtdb-text-secondary);
+    background: linear-gradient(135deg, var(--cprtdb-surface-secondary) 0%, var(--cprtdb-bg) 100%);
+    border-radius: 8px;
+    border: 1px dashed var(--cprtdb-border);
+    margin: 20px 0;
+}
+
+.subsform-empty-state i {
+    font-size: 56px;
+    margin-bottom: 16px;
+    color: var(--cprtdb-text-muted);
+}
+
+.subsform-empty-state h3 {
+    margin: 0 0 12px 0;
+    color: var(--cprtdb-text-primary);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.subsform-empty-state p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--cprtdb-text-muted);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+    .subsform-stats-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .subsform-page-title {
+        font-size: 24px;
+    }
+
+    .subsform-templates-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .subsform-page-title {
+        font-size: 20px;
+        gap: 8px;
+    }
+
+    .subsform-page-title i {
+        font-size: 24px;
+    }
+
+    .subsform-page-subtitle {
+        font-size: 13px;
+    }
+
+    .subsform-templates-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .subsform-how-to-step {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .subsform-step-number {
+        margin: 0 auto;
+    }
+
+    .subsform-step-content {
+        width: 100%;
+    }
+
+    .subsform-code-block-example {
+        font-size: 10px;
+    }
+
+    .subsform-attributes-table {
+        font-size: 12px;
+    }
+
+    .subsform-attributes-table th,
+    .subsform-attributes-table td {
+        padding: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .subsform-page-title {
+        font-size: 18px;
+    }
+
+    .subsform-templates-title {
+        font-size: 18px;
+    }
+
+    .subsform-preview-content h4 {
+        font-size: 14px;
+    }
+
+    .subsform-preview-content p {
+        font-size: 11px;
+    }
+
+    .subsform-preview-icon {
+        font-size: 36px;
+    }
+}
+
+/* ===== UTILITY CLASSES ===== */
+.subsform-text-center {
+    text-align: center;
+}
+
+.subsform-text-muted {
+    color: var(--cprtdb-text-muted);
+}
+
+.subsform-gap-8 {
+    gap: 8px;
+}
+
+.subsform-gap-12 {
+    gap: 12px;
+}
+
+.subsform-gap-16 {
+    gap: 16px;
+}

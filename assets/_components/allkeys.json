@@ -1,0 +1,843 @@
+{
+  "template_type": "all_sections",
+  "company_name": "TechNova",
+  "title": "Welcome to TechNova",
+  "subtitle": "Your journey starts here",
+  "usepadding": 0,
+  "sections": [
+    {
+      "type": "starting",
+      "block_modal_config": {
+        "category": "Greeting",
+        "info": "The introductory greeting section that appears at the very top of the communication, setting a warm and welcoming tone for the reader.",
+        "category_fonta_icon": "fas fa-hand-sparkles",
+        "configurable_items": []
+      },
+      "greeting_word": "Hi",
+      "message_title": "Welcome to Our Site!",
+      "message_description": "We are excited to have you on board. Explore our tools, connect with our community, and start creating amazing things today.",
+      "background_color": "#e6fff2",
+      "text_color": "#004d33"
+    },
+    {
+      "type": "lastly",
+      "block_modal_config": {
+        "category": "Closing",
+        "info": "A pre-closing section placed near the end of the communication, used to reinforce the final message and encourage ongoing engagement before the formal sign-off.",
+        "category_fonta_icon": "fas fa-door-open",
+        "configurable_items": []
+      },
+      "title": "Stay Connected",
+      "subtitle": "Keep in touch with us for the latest updates, stories, and innovations.",
+      "closing_text": "The TechNova Team",
+      "background_color": "#e6f2ff",
+      "text_color": "#003366"
+    },
+    {
+      "type": "welcome",
+      "block_modal_config": {
+        "category": "Onboarding",
+        "info": "A comprehensive welcome section designed for new users, outlining onboarding steps, quick-start actions, and personalized guidance to help them get started with the platform.",
+        "category_fonta_icon": "fas fa-user-check",
+        "configurable_items": ["welcome_steps"]
+      },
+      "welcome_title": "Welcome to Our Amazing Platform!",
+      "welcome_message": "We are excited to have you join our community of innovators and creators.",
+      "user_name": "John Doe",
+      "welcome_steps": [
+        {
+          "title": "Complete Your Profile",
+          "description": "Add your information to get personalized recommendations.",
+          "icon": "👤"
+        },
+        {
+          "title": "Explore Features",
+          "description": "Discover all the powerful tools at your disposal.",
+          "icon": "🔍"
+        },
+        {
+          "title": "Join the Community",
+          "description": "Connect with other users and share your experiences.",
+          "icon": "🤝"
+        }
+      ],
+      "cta_text": "Get Started Now",
+      "cta_link": "https://example.com/onboarding",
+      "welcome_image": "https://example.com/welcome-banner.jpg",
+      "background_color": "#f0f8ff",
+      "text_color": "#2c3e50",
+      "accent_color": "#4a90e2"
+    },
+    {
+      "type": "end",
+      "block_modal_config": {
+        "category": "Footer",
+        "info": "The final footer section of the communication, containing the closing message, team signature, social media links, contact information, and unsubscribe options as required by email regulations.",
+        "category_fonta_icon": "fas fa-flag-checkered",
+        "configurable_items": ["social_links"]
+      },
+      "closing_message": "Thank you for being an amazing part of our community!",
+      "signature_name": "The Development Team",
+      "signature_title": "Building the Future Together",
+      "signature_image": "https://example.com/team-avatar.jpg",
+      "social_links": [
+        {
+          "platform": "Twitter",
+          "link": "https://twitter.com/company",
+          "icon": "🐦"
+        },
+        {
+          "platform": "LinkedIn",
+          "link": "https://linkedin.com/company",
+          "icon": "💼"
+        },
+        {
+          "platform": "Facebook",
+          "link": "https://facebook.com/company",
+          "icon": "📘"
+        }
+      ],
+      "contact_info": "Questions? Reply to this email or visit our help center at help.example.com",
+      "unsubscribe_link": "https://example.com/unsubscribe",
+      "background_color": "#f8f9fa",
+      "text_color": "#2c3e50",
+      "accent_color": "#6c757d"
+    },
+    {
+      "type": "blog",
+      "block_modal_config": {
+        "category": "Content",
+        "info": "A curated content section that showcases the latest blog posts and articles from the company blog, driving traffic to the website and providing readers with valuable educational and industry insights.",
+        "category_fonta_icon": "fas fa-blog",
+        "configurable_items": ["blog_links"]
+      },
+      "section_title": "Latest from Our Blog",
+      "section_subtitle": "Insights, tutorials, and industry news to help you succeed",
+      "blog_links": [
+        "https://yourdomain.com/advanced-email-marketing-strategies/",
+        "https://yourdomain.com/ai-in-business-communications/",
+        "https://yourdomain.com/responsive-email-templates-guide/",
+        "https://yourdomain.com/customer-success-stories-100-businesses/",
+        "https://yourdomain.com/email-automation-workflows-convert/",
+        "https://yourdomain.com/data-driven-email-marketing-analytics/",
+        "https://yourdomain.com/email-personalization-at-scale/"
+      ],
+      "view_all_link": "https://yourdomain.com/blog/",
+      "background_color": "#ffffff",
+      "text_color": "#2c3e50",
+      "accent_color": "#e74c3c"
+    },
+    {
+      "type": "paragraph",
+      "block_modal_config": {
+        "category": "Content",
+        "info": "A flexible text block section for conveying detailed written information such as announcements, updates, or narratives, with full control over text alignment, font size, and line height for optimal readability.",
+        "category_fonta_icon": "fas fa-paragraph",
+        "configurable_items": []
+      },
+      "paragraph_title": "Important Update",
+      "paragraph_content": "We wanted to take a moment to share some exciting news about our platform improvements. Over the past month, we have been working tirelessly to enhance your experience with new features, better performance, and improved security measures.\n\nOur team has implemented advanced analytics capabilities that will give you deeper insights into your campaigns. Additionally, we have streamlined the user interface to make it more intuitive and user-friendly.\n\nThank you for your continued trust and support as we build the future of email marketing together.",
+      "text_align": "left",
+      "font_size": "16px",
+      "line_height": "1.6",
+      "background_color": "#ffffff",
+      "text_color": "#2c3e50",
+      "accent_color": "#6c757d"
+    },
+    {
+      "type": "new_software",
+      "block_modal_config": {
+        "category": "Product",
+        "info": "A product launch section dedicated to announcing and promoting a new software release, highlighting its version, release date, key features, and providing direct links for download and further exploration.",
+        "category_fonta_icon": "fas fa-rocket",
+        "configurable_items": ["key_features"]
+      },
+      "software_name": "EmailCraft Pro 2024",
+      "software_description": "Our most advanced email marketing platform yet, featuring AI-powered content generation and advanced automation workflows.",
+      "version": "v2.0",
+      "release_date": "Available Now",
+      "key_features": [
+        "AI-powered email content generation",
+        "Advanced automation workflows",
+        "Real-time analytics dashboard",
+        "A/B testing capabilities",
+        "Mobile-responsive templates",
+        "Integration with 50+ platforms"
+      ],
+      "software_image": "https://example.com/emailcraft-pro.jpg",
+      "download_link": "https://example.com/download/emailcraft-pro",
+      "learn_more_link": "https://example.com/emailcraft-pro",
+      "background_color": "#f0f8ff",
+      "text_color": "#2c3e50",
+      "accent_color": "#007bff"
+    },
+    {
+      "type": "vote_feature",
+      "block_modal_config": {
+        "category": "Engagement",
+        "info": "An interactive feature voting section that invites users to participate in product roadmap decisions by casting votes on proposed features, fostering a sense of community involvement and product ownership.",
+        "category_fonta_icon": "fas fa-poll",
+        "configurable_items": ["vote_options"]
+      },
+      "vote_title": "Help Us Prioritize: What Should We Build Next?",
+      "vote_description": "Your input shapes our roadmap! Vote for the feature you would most like to see in our next update.",
+      "vote_options": [
+        {
+          "title": "Advanced Email Personalization",
+          "description": "Dynamic content that adapts based on user behavior and preferences",
+          "current_votes": 245,
+          "vote_percentage": 45
+        },
+        {
+          "title": "Social Media Integration",
+          "description": "Seamlessly share email campaigns across social platforms",
+          "current_votes": 178,
+          "vote_percentage": 33
+        },
+        {
+          "title": "Enhanced Analytics Dashboard",
+          "description": "More detailed insights with predictive analytics and recommendations",
+          "current_votes": 119,
+          "vote_percentage": 22
+        }
+      ],
+      "vote_deadline": "December 15, 2024",
+      "vote_link": "https://example.com/feature-vote",
+      "background_color": "#fff8f0",
+      "text_color": "#2c3e50",
+      "accent_color": "#ff6b35"
+    },
+    {
+      "type": "poll_survey",
+      "block_modal_config": {
+        "category": "Engagement",
+        "info": "A survey and poll section designed to collect structured user feedback through various question types such as ratings, multiple choice, yes/no, and scale-based questions, often including time estimates and incentives to boost participation.",
+        "category_fonta_icon": "fas fa-clipboard-list",
+        "configurable_items": ["poll_questions"]
+      },
+      "poll_title": "Quick Survey: Help Us Improve Your Experience",
+      "poll_description": "Your feedback is invaluable in helping us create better products and services for you.",
+      "poll_questions": [
+        {
+          "question": "How satisfied are you with our current features?",
+          "type": "rating"
+        },
+        {
+          "question": "Which feature do you use most frequently?",
+          "type": "multiple_choice"
+        },
+        {
+          "question": "Would you recommend us to a colleague?",
+          "type": "yes_no"
+        },
+        {
+          "question": "How would you rate our customer support?",
+          "type": "scale"
+        }
+      ],
+      "survey_link": "https://example.com/survey/user-experience",
+      "estimated_time": "3 minutes",
+      "incentive": "Complete the survey and get 20% off your next purchase!",
+      "background_color": "#f8f0ff",
+      "text_color": "#2c3e50",
+      "accent_color": "#8b5cf6"
+    },
+    {
+      "type": "marketplace_highlights",
+      "block_modal_config": {
+        "category": "Commerce",
+        "info": "A marketplace showcase section that highlights trending or featured items such as templates, plugins, and services available for purchase, complete with pricing, ratings, seller details, and direct links to each listing.",
+        "category_fonta_icon": "fas fa-store",
+        "configurable_items": ["featured_items"]
+      },
+      "section_title": "Trending in Our Marketplace",
+      "section_subtitle": "Discover popular templates, plugins, and services from our community",
+      "featured_items": [
+        {
+          "name": "Modern Newsletter Template Pack",
+          "description": "5 professionally designed newsletter templates for any industry",
+          "price": "$29",
+          "rating": "4.9",
+          "image": "https://example.com/template-pack.jpg",
+          "link": "https://marketplace.example.com/newsletter-templates",
+          "seller": "DesignStudio Pro",
+          "badge": "Bestseller"
+        },
+        {
+          "name": "Advanced Analytics Plugin",
+          "description": "Get deeper insights with custom tracking and reporting features",
+          "price": "$49",
+          "rating": "4.8",
+          "image": "https://example.com/analytics-plugin.jpg",
+          "link": "https://marketplace.example.com/analytics-plugin",
+          "seller": "DataInsights Inc",
+          "badge": "New"
+        },
+        {
+          "name": "Email Automation Service",
+          "description": "Professional setup and management of your email automation workflows",
+          "price": "$199",
+          "rating": "5.0",
+          "image": "https://example.com/automation-service.jpg",
+          "link": "https://marketplace.example.com/automation-service",
+          "seller": "EmailExperts",
+          "badge": "Premium"
+        }
+      ],
+      "marketplace_link": "https://marketplace.example.com",
+      "background_color": "#fff5f8",
+      "text_color": "#2c3e50",
+      "accent_color": "#e91e63"
+    },
+    {
+      "type": "youtube_video",
+      "block_modal_config": {
+        "category": "Media",
+        "info": "A video embed section that features a YouTube video with a thumbnail preview, title, description, channel details, duration, view count, publish date, and a direct subscribe link to encourage channel growth.",
+        "category_fonta_icon": "fab fa-youtube",
+        "configurable_items": []
+      },
+      "video_title": "Email Marketing Masterclass: From Beginner to Pro",
+      "video_description": "Join our CEO as she shares advanced strategies for creating high-converting email campaigns that drive real results.",
+      "video_thumbnail": "https://example.com/video-thumbnail.jpg",
+      "video_link": "https://youtube.com/watch?v=example123",
+      "channel_name": "EmailCraft Academy",
+      "video_duration": "15:42",
+      "view_count": "12,500",
+      "publish_date": "Nov 10, 2024",
+      "subscribe_link": "https://youtube.com/c/emailcraft?sub_confirmation=1",
+      "background_color": "#fff0f0",
+      "text_color": "#2c3e50",
+      "accent_color": "#ff0000"
+    },
+    {
+      "type": "linkedin_publish",
+      "block_modal_config": {
+        "category": "Social Media",
+        "info": "A social media cross-posting section that repurposes a LinkedIn post within the communication, including the author's details, post content, engagement statistics, and links to the original post and company page for extended reach.",
+        "category_fonta_icon": "fab fa-linkedin",
+        "configurable_items": []
+      },
+      "post_title": "Insights from Our LinkedIn",
+      "post_content": "🚀 Exciting news! We just hit 50,000 active users on our platform! \n\nThis milestone would not have been possible without our amazing community of marketers, entrepreneurs, and businesses who trust us with their email campaigns.\n\nWhat next? We are working on some game-changing features that will revolutionize how you think about email marketing. Stay tuned! 📧✨\n\n#EmailMarketing #Milestone #Community #Innovation",
+      "author_name": "Sarah Johnson",
+      "author_title": "CEO & Founder",
+      "author_image": "https://example.com/ceo-avatar.jpg",
+      "post_link": "https://linkedin.com/posts/company-update-123",
+      "company_page": "https://linkedin.com/company/emailcraft",
+      "post_date": "2 days ago",
+      "engagement_stats": { "likes": 342, "comments": 28, "shares": 15 },
+      "background_color": "#f0f8ff",
+      "text_color": "#2c3e50",
+      "accent_color": "#0077b5"
+    },
+    {
+      "type": "upcoming_event",
+      "block_modal_config": {
+        "category": "Events",
+        "info": "An event promotion section that provides comprehensive details about an upcoming event including date, time, location, event type, speaker profiles, full agenda, pricing, registration link, and a promotional banner image.",
+        "category_fonta_icon": "fas fa-calendar-alt",
+        "configurable_items": ["speakers", "agenda_items"]
+      },
+      "event_title": "EmailCraft Summit 2024",
+      "event_description": "Join industry leaders, marketing experts, and fellow professionals for a day of learning, networking, and discovering the future of email marketing.",
+      "event_date": "March 15, 2024",
+      "event_time": "9:00 AM - 5:00 PM PST",
+      "event_location": "San Francisco Convention Center",
+      "event_type": "Conference",
+      "speakers": [
+        {
+          "name": "Sarah Johnson",
+          "title": "CEO, EmailCraft",
+          "image": "https://example.com/speaker1.jpg"
+        },
+        {
+          "name": "Mike Chen",
+          "title": "VP Marketing, TechCorp",
+          "image": "https://example.com/speaker2.jpg"
+        },
+        {
+          "name": "Lisa Rodriguez",
+          "title": "Email Strategy Expert",
+          "image": "https://example.com/speaker3.jpg"
+        }
+      ],
+      "agenda_items": [
+        { "time": "9:00 AM", "topic": "Registration & Welcome Coffee" },
+        {
+          "time": "10:00 AM",
+          "topic": "Keynote: The Future of Email Marketing"
+        },
+        { "time": "11:30 AM", "topic": "Panel: AI in Email Campaigns" },
+        { "time": "1:00 PM", "topic": "Lunch & Networking" },
+        { "time": "2:30 PM", "topic": "Workshop: Advanced Automation" },
+        { "time": "4:00 PM", "topic": "Q&A and Closing Remarks" }
+      ],
+      "register_link": "https://example.com/events/summit-2024",
+      "event_image": "https://example.com/summit-banner.jpg",
+      "price": "$299 (Early Bird: $199)",
+      "background_color": "#f0fff4",
+      "text_color": "#2c3e50",
+      "accent_color": "#28a745"
+    },
+    {
+      "type": "available_software",
+      "block_modal_config": {
+        "category": "Product",
+        "info": "A software catalog section that lists the complete suite of available tools and products, each with descriptions, categories, version info, pricing, ratings, download counts, and direct links for downloads and demos.",
+        "category_fonta_icon": "fas fa-boxes",
+        "configurable_items": ["software_list"]
+      },
+      "section_title": "Our Complete Software Suite",
+      "section_subtitle": "Powerful tools designed to streamline your workflow",
+      "software_list": [
+        {
+          "name": "EmailCraft Pro",
+          "description": "Advanced email marketing platform with AI-powered features",
+          "category": "Marketing",
+          "version": "v2.0",
+          "price": "$49/month",
+          "download_link": "https://example.com/download/emailcraft-pro",
+          "demo_link": "https://example.com/demo/emailcraft-pro",
+          "icon": "📧",
+          "rating": "4.9",
+          "downloads": "50K+"
+        },
+        {
+          "name": "Analytics Dashboard",
+          "description": "Comprehensive analytics and reporting tool for email campaigns",
+          "category": "Analytics",
+          "version": "v1.5",
+          "price": "$29/month",
+          "download_link": "https://example.com/download/analytics",
+          "demo_link": "https://example.com/demo/analytics",
+          "icon": "📊",
+          "rating": "4.8",
+          "downloads": "25K+"
+        },
+        {
+          "name": "Template Builder",
+          "description": "Drag-and-drop email template designer with responsive layouts",
+          "category": "Design",
+          "version": "v1.2",
+          "price": "Free",
+          "download_link": "https://example.com/download/template-builder",
+          "demo_link": "https://example.com/demo/template-builder",
+          "icon": "🎨",
+          "rating": "4.7",
+          "downloads": "100K+"
+        },
+        {
+          "name": "Automation Engine",
+          "description": "Powerful workflow automation for email sequences and triggers",
+          "category": "Automation",
+          "version": "v2.1",
+          "price": "$79/month",
+          "download_link": "https://example.com/download/automation",
+          "demo_link": "https://example.com/demo/automation",
+          "icon": "⚙️",
+          "rating": "4.9",
+          "downloads": "30K+"
+        }
+      ],
+      "view_all_link": "https://example.com/software",
+      "background_color": "#f8f9fa",
+      "text_color": "#2c3e50",
+      "accent_color": "#6f42c1"
+    },
+    {
+      "type": "feature_highlight",
+      "block_modal_config": {
+        "category": "Product",
+        "info": "A focused feature spotlight section that highlights a specific product capability, outlining its description, key benefits, and providing a call-to-action to encourage users to try or learn more about the featured functionality.",
+        "category_fonta_icon": "fas fa-star",
+        "configurable_items": ["feature_benefits"]
+      },
+      "feature_title": "AI-Powered Analytics",
+      "feature_description": "Get intelligent insights from your data with our new AI analytics engine.",
+      "feature_benefits": [
+        "Real-time data processing",
+        "Predictive analytics",
+        "Custom dashboard creation",
+        "Automated reporting"
+      ],
+      "cta_text": "Try AI Analytics",
+      "cta_link": "https://example.com/ai-analytics",
+      "feature_image": "https://example.com/feature-image.jpg",
+      "background_color": "#f8f9ff",
+      "text_color": "#2c3e50",
+      "accent_color": "#6c5ce7"
+    },
+    {
+      "type": "case_study",
+      "block_modal_config": {
+        "category": "Social Proof",
+        "info": "A customer success story section that presents a real-world case study including the customer's profile, the challenge they faced, the solution provided, quantifiable results, a testimonial quote, and a link to the full case study.",
+        "category_fonta_icon": "fas fa-chart-line",
+        "configurable_items": ["results"]
+      },
+      "customer_name": "Sarah Johnson",
+      "customer_company": "TechCorp Inc.",
+      "customer_image": "https://example.com/customer.jpg",
+      "challenge": "TechCorp was struggling with manual data analysis that took weeks to complete.",
+      "solution": "We implemented our AI analytics platform to automate their entire workflow.",
+      "results": [
+        { "metric": "75%", "description": "Time Saved" },
+        { "metric": "300%", "description": "Productivity Boost" },
+        { "metric": "$50K", "description": "Cost Reduction" }
+      ],
+      "quote": "This solution completely transformed how we handle data analysis.",
+      "cta_text": "Read Full Case Study",
+      "cta_link": "https://example.com/case-study",
+      "background_color": "#ffffff",
+      "text_color": "#2c3e50",
+      "accent_color": "#00b894"
+    },
+    {
+      "type": "tips",
+      "block_modal_config": {
+        "category": "Educational",
+        "info": "An educational tips section that provides actionable advice and best practices on a specific topic, presented as a list of concise tip cards each with a title, description, and icon for quick scanning.",
+        "category_fonta_icon": "fas fa-lightbulb",
+        "configurable_items": ["tips"]
+      },
+      "section_title": "Pro Email Marketing Tips",
+      "section_subtitle": "Boost your open rates with these expert strategies",
+      "tips": [
+        {
+          "title": "Perfect Your Subject Lines",
+          "description": "Keep them under 50 characters and create urgency without being spammy.",
+          "icon": "📧"
+        },
+        {
+          "title": "Segment Your Audience",
+          "description": "Send targeted content based on user behavior and preferences.",
+          "icon": "🎯"
+        },
+        {
+          "title": "Mobile-First Design",
+          "description": "Over 60% of emails are opened on mobile devices.",
+          "icon": "📱"
+        }
+      ],
+      "background_color": "#fff8e1",
+      "text_color": "#2c3e50",
+      "accent_color": "#f39c12"
+    },
+    {
+      "type": "promo",
+      "block_modal_config": {
+        "category": "Promotional",
+        "info": "A promotional offer section designed to drive conversions by showcasing a limited-time discount deal, including the discount percentage, promo code, expiration date, and a strong call-to-action button to claim the offer.",
+        "category_fonta_icon": "fas fa-tag",
+        "configurable_items": []
+      },
+      "promo_title": "Black Friday Special!",
+      "promo_description": "Get our biggest discount of the year on all premium plans",
+      "discount_percentage": "50%",
+      "promo_code": "BLACKFRIDAY50",
+      "expiry_date": "November 30, 2024",
+      "cta_text": "Claim Your Discount",
+      "cta_link": "https://example.com/black-friday",
+      "background_color": "#ff6b6b",
+      "text_color": "#ffffff",
+      "accent_color": "#ffd93d"
+    },
+    {
+      "type": "team_update",
+      "block_modal_config": {
+        "category": "Company",
+        "info": "A company internal news section that shares team growth updates such as new hires and their roles, along with broader company milestones and announcements, helping to humanize the brand and build a personal connection with the audience.",
+        "category_fonta_icon": "fas fa-users",
+        "configurable_items": ["team_members"]
+      },
+      "update_title": "Team Growth & Company News",
+      "update_description": "Exciting updates from our growing team",
+      "team_members": [
+        {
+          "name": "Alex Rodriguez",
+          "position": "Senior Developer",
+          "image": "https://example.com/alex.jpg",
+          "announcement": "Alex joined our engineering team and is leading our new mobile app development."
+        },
+        {
+          "name": "Maria Chen",
+          "position": "UX Designer",
+          "image": "https://example.com/maria.jpg",
+          "announcement": "Maria is redesigning our user interface to make it even more intuitive."
+        }
+      ],
+      "company_news": "We are excited to announce that we have reached 50,000 active users and opened our new office in Austin!",
+      "background_color": "#f0f8ff",
+      "text_color": "#2c3e50",
+      "accent_color": "#74b9ff"
+    },
+    {
+      "type": "industry_news",
+      "block_modal_config": {
+        "category": "News",
+        "info": "An industry news aggregation section that curates relevant external news articles and trends from reputable sources, keeping readers informed about the broader landscape with titles, summaries, source attribution, dates, and topic categories.",
+        "category_fonta_icon": "fas fa-newspaper",
+        "configurable_items": ["news_items"]
+      },
+      "section_title": "This Week in Tech",
+      "section_subtitle": "Stay updated with the latest industry trends",
+      "news_items": [
+        {
+          "title": "AI Revolution in Email Marketing",
+          "summary": "How artificial intelligence is transforming email personalization and automation.",
+          "source": "TechCrunch",
+          "link": "https://techcrunch.com/ai-email-marketing",
+          "date": "Nov 15, 2024",
+          "category": "AI"
+        },
+        {
+          "title": "Privacy-First Marketing Strategies",
+          "summary": "New approaches to marketing in a cookieless world.",
+          "source": "Marketing Land",
+          "link": "https://marketingland.com/privacy-marketing",
+          "date": "Nov 14, 2024",
+          "category": "Privacy"
+        }
+      ],
+      "background_color": "#f8f9fa",
+      "text_color": "#2c3e50",
+      "accent_color": "#17a2b8"
+    },
+    {
+      "type": "faq",
+      "block_modal_config": {
+        "category": "Support",
+        "info": "A frequently asked questions section that addresses common user queries, featuring one prominently highlighted question-answer pair along with additional FAQs, and a call-to-action linking to the full FAQ page for comprehensive self-service support.",
+        "category_fonta_icon": "fas fa-question-circle",
+        "configurable_items": ["additional_faqs"]
+      },
+      "section_title": "Frequently Asked Questions",
+      "featured_question": "How do I integrate your API with my existing system?",
+      "featured_answer": "Our API is RESTful and comes with comprehensive documentation. Most integrations take less than 30 minutes to set up with our step-by-step guide.",
+      "additional_faqs": [
+        {
+          "question": "Is there a free trial available?",
+          "answer": "Yes! We offer a 14-day free trial with full access to all features."
+        },
+        {
+          "question": "Can I cancel anytime?",
+          "answer": "Absolutely. You can cancel your subscription at any time with no penalties."
+        }
+      ],
+      "cta_text": "View All FAQs",
+      "cta_link": "https://example.com/faq",
+      "background_color": "#f1f8ff",
+      "text_color": "#2c3e50",
+      "accent_color": "#0066cc"
+    },
+    {
+      "type": "integration",
+      "block_modal_config": {
+        "category": "Product",
+        "info": "A third-party integration announcement section that introduces a new platform connection, detailing the partner name, logo, integration description, specific benefits of the connection, and a call-to-action to set up the integration.",
+        "category_fonta_icon": "fas fa-plug",
+        "configurable_items": ["benefits"]
+      },
+      "integration_title": "New Slack Integration",
+      "partner_name": "Slack",
+      "partner_logo": "https://example.com/slack-logo.png",
+      "integration_description": "Connect your team communications with our platform for seamless workflow management.",
+      "benefits": [
+        "Real-time notifications in Slack channels",
+        "Create tasks directly from Slack messages",
+        "Share reports and analytics instantly",
+        "Sync team updates automatically"
+      ],
+      "cta_text": "Connect Slack",
+      "cta_link": "https://example.com/integrations/slack",
+      "background_color": "#f0fff4",
+      "text_color": "#2c3e50",
+      "accent_color": "#00b894"
+    },
+    {
+      "type": "resource",
+      "block_modal_config": {
+        "category": "Educational",
+        "info": "A downloadable resource section that promotes a content asset such as an eBook, whitepaper, or guide, highlighting the resource type, description, key features, and providing a direct download link along with a cover image.",
+        "category_fonta_icon": "fas fa-book",
+        "configurable_items": ["resource_features"]
+      },
+      "resource_title": "Complete Email Marketing Guide 2024",
+      "resource_type": "eBook",
+      "resource_description": "Everything you need to know about email marketing in 2024, from strategy to execution.",
+      "resource_features": [
+        "50+ pages of expert insights",
+        "Real campaign examples",
+        "Template library included",
+        "Bonus checklist and worksheets"
+      ],
+      "download_text": "Download Free Guide",
+      "download_link": "https://example.com/download/email-guide-2024",
+      "resource_image": "https://example.com/ebook-cover.jpg",
+      "background_color": "#fff5f5",
+      "text_color": "#2c3e50",
+      "accent_color": "#e74c3c"
+    },
+    {
+      "type": "quote",
+      "block_modal_config": {
+        "category": "Inspiration",
+        "info": "A visually styled inspirational quote section that displays a notable quotation along with its author and thematic category, used to add a thoughtful or motivational element to the communication.",
+        "category_fonta_icon": "fas fa-quote-left",
+        "configurable_items": []
+      },
+      "quote_text": "The best time to plant a tree was 20 years ago. The second best time is now.",
+      "quote_author": "Chinese Proverb",
+      "quote_category": "Motivation",
+      "background_color": "#f8f4ff",
+      "text_color": "#2c3e50",
+      "accent_color": "#9b59b6"
+    },
+    {
+      "type": "job",
+      "block_modal_config": {
+        "category": "Careers",
+        "info": "A job listing section that advertises an open position with full details including job title, department, location, employment type, role description, required qualifications, offered benefits, and a direct link to the application page.",
+        "category_fonta_icon": "fas fa-briefcase",
+        "configurable_items": ["requirements", "benefits"]
+      },
+      "job_title": "Senior Frontend Developer",
+      "department": "Engineering",
+      "location": "Remote / San Francisco",
+      "job_type": "Full-time",
+      "job_description": "Join our engineering team to build the next generation of email marketing tools.",
+      "requirements": [
+        "5+ years React/Vue.js experience",
+        "Strong TypeScript skills",
+        "Experience with modern CSS frameworks",
+        "Knowledge of email rendering engines"
+      ],
+      "benefits": [
+        "Competitive salary + equity",
+        "Flexible remote work",
+        "Health & dental insurance",
+        "Professional development budget"
+      ],
+      "apply_text": "Apply Now",
+      "apply_link": "https://example.com/careers/frontend-developer",
+      "background_color": "#f0fff8",
+      "text_color": "#2c3e50",
+      "accent_color": "#00b894"
+    },
+    {
+      "type": "community",
+      "block_modal_config": {
+        "category": "Engagement",
+        "info": "A community discussion section that highlights active and popular forum topics, showing discussion titles, authors, engagement metrics like replies and likes, topic categories, timestamps, and a link to the full community platform.",
+        "category_fonta_icon": "fas fa-comments",
+        "configurable_items": ["discussions"]
+      },
+      "section_title": "Hot Community Topics",
+      "section_subtitle": "Join the conversation with fellow marketers",
+      "discussions": [
+        {
+          "title": "Best practices for email automation workflows",
+          "author": "MarketingPro",
+          "replies": 23,
+          "likes": 45,
+          "category": "Automation",
+          "link": "https://community.example.com/automation-workflows",
+          "time_ago": "2h ago"
+        },
+        {
+          "title": "How to improve email deliverability rates",
+          "author": "EmailExpert",
+          "replies": 18,
+          "likes": 32,
+          "category": "Deliverability",
+          "link": "https://community.example.com/deliverability-tips",
+          "time_ago": "4h ago"
+        }
+      ],
+      "community_link": "https://community.example.com",
+      "background_color": "#f8f9ff",
+      "text_color": "#2c3e50",
+      "accent_color": "#6c5ce7"
+    },
+    {
+      "type": "comparison",
+      "block_modal_config": {
+        "category": "Pricing",
+        "info": "A pricing comparison section that presents multiple plans or options side by side, each with its name, price, a feature list with inclusion flags, an optional recommended badge, and a dedicated call-to-action link for signup or inquiry.",
+        "category_fonta_icon": "fas fa-balance-scale",
+        "configurable_items": ["comparison_items", "features"]
+      },
+      "section_title": "Choose Your Perfect Plan",
+      "comparison_items": [
+        {
+          "name": "Starter",
+          "price": "$29/month",
+          "features": [
+            { "name": "Up to 10,000 contacts", "included": true },
+            { "name": "Basic templates", "included": true },
+            { "name": "Email support", "included": true },
+            { "name": "Advanced analytics", "included": false },
+            { "name": "API access", "included": false }
+          ],
+          "recommended": false,
+          "cta_text": "Start Free Trial",
+          "cta_link": "https://example.com/signup/starter"
+        },
+        {
+          "name": "Professional",
+          "price": "$79/month",
+          "features": [
+            { "name": "Up to 50,000 contacts", "included": true },
+            { "name": "Premium templates", "included": true },
+            { "name": "Priority support", "included": true },
+            { "name": "Advanced analytics", "included": true },
+            { "name": "API access", "included": true }
+          ],
+          "recommended": true,
+          "cta_text": "Start Free Trial",
+          "cta_link": "https://example.com/signup/professional"
+        },
+        {
+          "name": "Enterprise",
+          "price": "$199/month",
+          "features": [
+            { "name": "Unlimited contacts", "included": true },
+            { "name": "Custom templates", "included": true },
+            { "name": "Dedicated support", "included": true },
+            { "name": "Advanced analytics", "included": true },
+            { "name": "Full API access", "included": true }
+          ],
+          "recommended": false,
+          "cta_text": "Contact Sales",
+          "cta_link": "https://example.com/contact-sales"
+        }
+      ],
+      "background_color": "#ffffff",
+      "text_color": "#2c3e50",
+      "accent_color": "#00b894"
+    },
+    {
+      "type": "milestone",
+      "block_modal_config": {
+        "category": "Achievement",
+        "info": "A company milestone celebration section that showcases a significant achievement with a prominent metric, supporting statistics, and an uplifting celebration message, designed to build trust and share the excitement of growth with the audience.",
+        "category_fonta_icon": "fas fa-trophy",
+        "configurable_items": ["stats"]
+      },
+      "milestone_title": "1 Million Emails Sent!",
+      "milestone_description": "Thanks to our incredible community, we have successfully delivered over 1 million emails this month!",
+      "achievement_number": "1,000,000",
+      "achievement_label": "Emails Delivered",
+      "stats": [
+        { "number": "50K+", "label": "Active Users" },
+        { "number": "99.9%", "label": "Uptime" },
+        { "number": "150+", "label": "Countries" }
+      ],
+      "celebration_message": "This milestone represents the trust you place in our platform every day. Here is to the next million!",
+      "background_color": "#fff8e1",
+      "text_color": "#2c3e50",
+      "accent_color": "#f39c12"
+    }
+  ]
+}

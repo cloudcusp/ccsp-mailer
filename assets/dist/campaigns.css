@@ -1,0 +1,100 @@
+@import './campall.css';
+@import './campnorm.css';
+/* @import './camprecurring.css';
+@import './campsequence.css'; */
+
+.ccsp-campaigns-wrapper {
+    width: 100%;
+    min-width: 0;
+     scrollbar-width: none !important;
+}
+
+.ccsp-campaigns-wrapper .ccspmailer-tabs-wrapper {
+    width: 100%;
+    min-width: 0;
+    /* background: var(--color-surface, #fff); */
+     /* max-width: calc(100dvw - 160px); */
+    
+}
+
+.ccsp-campaigns-wrapper .ccspmailer-tabs-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 4px;
+    width: 100%;
+    min-height: 48px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--color-border, #e2e5f0);
+    background: var(--color-surface, #fff);
+    scrollbar-width: thin;
+}
+
+.ccsp-campaigns-wrapper .ccspmailer-tab-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 7px 13px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-text-secondary, #5b6178);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background 120ms ease,
+        color 120ms ease,
+        border-color 120ms ease;
+}
+
+.ccsp-campaigns-wrapper .ccspmailer-tab-button i {
+    font-size: 12px;
+}
+
+.ccsp-campaigns-wrapper .ccspmailer-tab-button:hover {
+    background: var(--color-surface-hover, #f1f3fb);
+    color: var(--color-text, #1e2233);
+}
+
+.ccsp-campaigns-wrapper .ccspmailer-tab-button.is-active,
+.ccsp-campaigns-wrapper .ccspmailer-tab-button[aria-selected="true"] {
+    border-color: var(--color-primary-soft, rgba(99, 102, 241, 0.12));
+    background: var(--color-primary-soft, rgba(99, 102, 241, 0.12));
+    color: var(--color-primary, #6366f1);
+}
+
+.ccsp-campaigns-wrapper .ccspmailer-tab-panel {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+.ccsp-campaigns-wrapper .el-dialog,
+.ccsp-campaigns-wrapper .el-drawer {
+    z-index: var(--z-modal, 100300);
+}
+
+@media (max-width: 575px) {
+    .ccsp-campaigns-wrapper .ccspmailer-tabs-nav {
+        min-height: 46px;
+        padding: 5px 8px;
+    }
+
+    .ccsp-campaigns-wrapper .ccspmailer-tab-button {
+        min-height: 34px;
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ccsp-campaigns-wrapper .ccspmailer-tab-button {
+        transition: none;
+    }
+}

@@ -1,0 +1,710 @@
+
+    :root {
+    /* Enhanced Color Palette */
+    --ccspmailer_pf_primary: #3b82f6;
+    --ccspmailer_pf_primary_dark: #2563eb;
+    --ccspmailer_pf_secondary: #8b5cf6;
+    --ccspmailer_pf_accent: #06b6d4;
+    --ccspmailer_pf_success: #10b981;
+    --ccspmailer_pf_warning: #f59e0b;
+    --ccspmailer_pf_error: #ef4444;
+    
+    /* Light theme */
+    --ccspmailer_pf_bg: #ffffff;
+    --ccspmailer_pf_bg_secondary: #f8fafc;
+    --ccspmailer_pf_text: #1e293b;
+    --ccspmailer_pf_text_secondary: #64748b;
+    --ccspmailer_pf_text_muted: #94a3b8;
+    --ccspmailer_pf_border: #e2e8f0;
+    --ccspmailer_pf_shadow: rgba(0, 0, 0, 0.1);
+    --ccspmailer_pf_shadow_lg: rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="dark"] {
+    /* Dark theme */
+    --ccspmailer_pf_bg: #0f172a;
+    --ccspmailer_pf_bg_secondary: #1e293b;
+    --ccspmailer_pf_text: #f1f5f9;
+    --ccspmailer_pf_text_secondary: #cbd5e1;
+    --ccspmailer_pf_text_muted: #94a3b8;
+    --ccspmailer_pf_border: #334155;
+    --ccspmailer_pf_shadow: rgba(0, 0, 0, 0.3);
+    --ccspmailer_pf_shadow_lg: rgba(0, 0, 0, 0.4);
+}
+
+/* Main Container */
+.ccspmailer_pf_prefooter {
+    background: transparent;
+    /* background: linear-gradient(135deg, var(--ccspmailer_pf_bg) 0%, var(--ccspmailer_pf_bg_secondary) 100%) !important; */
+    border-top: 1px solid var(--ccspmailer_pf_border) !important;
+    min-height: 400px !important;
+    width: 100% !important;
+    padding: 1rem 1.5rem !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+    overflow: hidden !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif !important;
+}
+
+/* Animated Background Graphics */
+.ccspmailer_pf_bg_graphics {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+}
+
+.ccspmailer_pf_floating_shape {
+    position: absolute !important;
+    border-radius: 50% !important;
+    background: linear-gradient(45deg, var(--ccspmailer_pf_primary), var(--ccspmailer_pf_secondary)) !important;
+    opacity: 0.05 !important;
+}
+
+.ccspmailer_pf_shape_1 {
+    width: 120px !important;
+    height: 120px !important;
+    top: 10% !important;
+    left: 5% !important;
+    animation: ccspmailer_pf_float_1 8s ease-in-out infinite !important;
+}
+
+.ccspmailer_pf_shape_2 {
+    width: 80px !important;
+    height: 80px !important;
+    top: 60% !important;
+    right: 10% !important;
+    animation: ccspmailer_pf_float_2 6s ease-in-out infinite reverse !important;
+}
+
+.ccspmailer_pf_shape_3 {
+    width: 60px !important;
+    height: 60px !important;
+    bottom: 20% !important;
+    left: 15% !important;
+    animation: ccspmailer_pf_float_3 10s ease-in-out infinite !important;
+}
+
+@keyframes ccspmailer_pf_float_1 {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(180deg); }
+}
+
+@keyframes ccspmailer_pf_float_2 {
+    0%, 100% { transform: translateX(0px) rotate(0deg); }
+    50% { transform: translateX(15px) rotate(-180deg); }
+}
+
+@keyframes ccspmailer_pf_float_3 {
+    0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+    33% { transform: translate(10px, -10px) rotate(120deg); }
+    66% { transform: translate(-5px, 5px) rotate(240deg); }
+}
+
+/* Main Container Layout */
+.ccspmailer_pf_container {
+    max-width: 1400px !important;
+    margin: 0 auto !important;
+    display: grid !important;
+    grid-template-columns: 2fr 1fr !important;
+    gap: 4rem !important;
+    align-items: center !important;
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+/* Content Section */
+.ccspmailer_pf_content_section {
+    animation: ccspmailer_pf_slide_in_left 1s ease-out !important;
+}
+
+@keyframes ccspmailer_pf_slide_in_left {
+    0% {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Brand Section */
+.ccspmailer_pf_brand_section {
+    margin-bottom: 2.5rem !important;
+}
+
+.ccspmailer_pf_brand_logo {
+    display: flex !important;
+    align-items: center !important;
+    gap: 1rem !important;
+    margin-bottom: 1rem !important;
+}
+
+.ccspmailer_pf_brand_icon {
+    width: 7rem !important;
+    height: 7rem !important;
+    animation: ccspmailer_pf_brand_pulse 3s ease-in-out infinite !important;
+}
+
+@keyframes ccspmailer_pf_brand_pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.ccspmailer_pf_brand_name {
+    font-size: 3.8rem !important;
+    font-weight: 900 !important;
+    background: linear-gradient(135deg, var(--ccspmailer_pf_primary), var(--ccspmailer_pf_secondary), var(--ccspmailer_pf_accent)) !important;
+    background-clip: text !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    margin: 0 !important;
+    line-height: 1 !important;
+    letter-spacing: -0.02em !important;
+}
+
+.ccspmailer_pf_brand_tagline {
+    font-size: 0.9rem !important;
+    color: var(--ccspmailer_pf_text_secondary) !important;
+    font-weight: 600 !important;
+    margin: 0.25rem 0 0 0 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+}
+
+/* Main Content */
+.ccspmailer_pf_main_content {
+    display: grid !important;
+    gap: 2rem !important;
+}
+
+.ccspmailer_pf_main_title {
+    font-size: 2.5rem !important;
+    font-weight: 800 !important;
+    color: var(--ccspmailer_pf_text) !important;
+    margin: 0 0 1rem 0 !important;
+    line-height: 1.2 !important;
+}
+
+.ccspmailer_pf_highlight {
+    background: linear-gradient(135deg, var(--ccspmailer_pf_primary), var(--ccspmailer_pf_secondary)) !important;
+    background-clip: text !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    position: relative !important;
+}
+
+.ccspmailer_pf_description {
+    font-size: 1.35rem !important;
+    color: var(--ccspmailer_pf_text_secondary) !important;
+    line-height: 1.6 !important;
+    margin: 0 0 1.5rem 0 !important;
+}
+
+/* Features List */
+.ccspmailer_pf_features {
+    display: flex ;
+    /* flex-direction: column ; */
+    gap: 0.75rem ;
+    margin-bottom: 2rem ;
+}
+
+.ccspmailer_pf_feature_item {
+    display: flex ;
+    align-items: center ;
+    gap: 0.75rem ;
+    font-size: 1.2rem ;
+    color: var(--ccspmailer_pf_text_secondary) ;
+    animation: ccspmailer_pf_fade_in_up 0.6s ease-out forwards ;
+    opacity: 1 ;
+}
+
+.ccspmailer_pf_feature_item:nth-child(1) { animation-delay: 0.2s ; }
+.ccspmailer_pf_feature_item:nth-child(2) { animation-delay: 0.4s ; }
+.ccspmailer_pf_feature_item:nth-child(3) { animation-delay: 0.6s ; }
+
+@keyframes ccspmailer_pf_fade_in_up {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ccspmailer_pf_feature_icon {
+    width: 20px !important;
+    height: 20px !important;
+    color: var(--ccspmailer_pf_success) !important;
+    flex-shrink: 0 !important;
+}
+
+/* Feature Cards Gallery - FIXED */
+.ccspmailer_pf_cards_gallery {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1.25rem !important;
+    /* margin-top: 1.5rem !important; */
+}
+
+.ccspmailer_pf_card_item {
+    position: relative !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    background: var(--ccspmailer_pf_bg) !important;
+    border: 2px solid var(--ccspmailer_pf_border) !important;
+    box-shadow: 0 4px 20px var(--ccspmailer_pf_shadow) !important;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    cursor: pointer !important;
+    min-height: 160px !important;
+    opacity: 1 !important;
+    transform: scale(1) translateY(0) !important;
+    display: block !important;
+    visibility: visible !important;
+}
+
+.ccspmailer_pf_card_item:hover {
+    transform: translateY(-8px) scale(1.02) !important;
+    box-shadow: 0 12px 40px var(--ccspmailer_pf_shadow_lg) !important;
+    border-color: var(--ccspmailer_pf_primary) !important;
+}
+
+.ccspmailer_pf_card_content {
+    padding: 1.75rem 1.5rem !important;
+    display: flex !important;
+    /* flex-direction: column !important; */
+    align-items: center !important;
+    text-align: center !important;
+    height: 100% !important;
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+.ccspmailer_pfcard_right{
+    
+   
+    
+        margin-left: 3rem;
+    pointer-events: none !important;
+    transition: background 0.3s ease !important;
+}
+
+.ccspmailer_pf_card_icon {
+    width: 10rem !important;
+    height: 10rem !important;
+    margin-bottom: 1rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: var(--ccspmailer_pf_bg_secondary) !important;
+    border-radius: 12px !important;
+    padding: 0.75rem !important;
+    transition: all 0.3s ease !important;
+    position: relative !important;
+    /* overflow: hidden !important; */
+}
+
+.ccspmailer_pf_card_item:hover .ccspmailer_pf_card_icon {
+    transform: scale(1.1) !important;
+    background: var(--ccspmailer_pf_bg) !important;
+    box-shadow: 0 4px 15px var(--ccspmailer_pf_shadow) !important;
+}
+
+.ccspmailer_pf_card_icon svg {
+    width: 8rem !important;
+    height: 8rem !important;
+    position: relative !important;
+    z-index: 2 !important;
+    transition: transform 0.3s ease !important;
+}
+
+.ccspmailer_pf_card_item:hover .ccspmailer_pf_card_icon svg {
+    transform: scale(1.1) !important;
+}
+
+.ccspmailer_pf_card_title {
+    font-size: 2.1rem !important;
+    font-weight: 700 !important;
+    color: var(--ccspmailer_pf_text) !important;
+    margin: 0 0 0.75rem 0 !important;
+    line-height: 1.3 !important;
+    transition: color 0.3s ease !important;
+}
+
+.ccspmailer_pf_card_item:hover .ccspmailer_pf_card_title {
+    color: var(--ccspmailer_pf_primary) !important;
+}
+
+.ccspmailer_pf_card_description {
+    font-size: 1.35rem !important;
+    color: var(--ccspmailer_pf_text_secondary) !important;
+    line-height: 1.5 !important;
+    
+    flex-grow: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* Form Section */
+.ccspmailer_pf_form_section {
+    animation: ccspmailer_pf_slide_in_right 1s ease-out 0.3s both !important;
+}
+
+@keyframes ccspmailer_pf_slide_in_right {
+    0% {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.ccspmailer_pf_subscription_form {
+    background: var(--ccspmailer_pf_bg) !important;
+    border-radius: 20px !important;
+    padding: 2.5rem !important;
+    box-shadow: 0 20px 60px var(--ccspmailer_pf_shadow_lg) !important;
+    border: 1px solid var(--ccspmailer_pf_border) !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.ccspmailer_pf_subscription_form::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 4px !important;
+    background: linear-gradient(90deg, var(--ccspmailer_pf_primary), var(--ccspmailer_pf_secondary), var(--ccspmailer_pf_accent)) !important;
+}
+
+.ccspmailer_pf_form_header {
+    text-align: center !important;
+    margin-bottom: 2rem !important;
+}
+
+.ccspmailer_pf_form_icon {
+    width: 60px !important;
+    height: 60px !important;
+    background: linear-gradient(135deg, var(--ccspmailer_pf_primary), var(--ccspmailer_pf_secondary)) !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto 1rem !important;
+    animation: ccspmailer_pf_icon_bounce 2s ease-in-out infinite !important;
+}
+
+@keyframes ccspmailer_pf_icon_bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.ccspmailer_pf_form_icon svg {
+    width: 28px !important;
+    height: 28px !important;
+    color: white !important;
+}
+
+.ccspmailer_pf_form_title {
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    color: var(--ccspmailer_pf_text) !important;
+    margin: 0 0 0.5rem 0 !important;
+}
+
+.ccspmailer_pf_form_subtitle {
+    color: var(--ccspmailer_pf_text_secondary) !important;
+    font-size: 1rem !important;
+    margin: 0 !important;
+}
+
+/* Form Styles */
+.ccspmailer_pf_form {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1.5rem !important;
+}
+
+.ccspmailer_pf_custom_title {
+    font-size: 1.25rem !important;
+    font-weight: 600 !important;
+    color: var(--ccspmailer_pf_text) !important;
+    margin: 0 0 1rem 0 !important;
+    text-align: center !important;
+}
+
+.ccspmailer_pf_form_messages {
+    padding: 1rem !important;
+    border-radius: 10px !important;
+    font-size: 1.2rem !important;
+    display: none ;
+    font-weight: 500 !important;
+    animation: ccspmailer_pf_message_slide 0.3s ease-out !important;
+}
+
+@keyframes ccspmailer_pf_message_slide {
+    0% { opacity: 0; transform: translateY(-10px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.ccspmailer_pf_form_messages.success {
+    background: linear-gradient(135deg, #dcfce7, #bbf7d0) !important;
+    color: #166534 !important;
+    border: 1px solid #22c55e !important;
+    display: block ;
+}
+
+.ccspmailer_pf_form_messages.error {
+    background: linear-gradient(135deg, #fef2f2, #fecaca) !important;
+    color: #dc2626 !important;
+    border: 1px solid #ef4444 !important;
+    display: block ;
+}
+
+.ccspmailer_pf_form_row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 1rem !important;
+}
+
+.ccspmailer_pf_form_group {
+    position: relative !important;
+}
+
+.ccspmailer_pf_form_label {
+    display: block !important;
+    margin-bottom: 0.75rem !important;
+    color: var(--ccspmailer_pf_text) !important;
+    font-size: 1.4rem !important;
+    font-weight: 600 !important;
+}
+
+/* Enhanced Input Styles */
+.ccspmailer_pf_form_input {
+    width: 100% !important;
+    padding: 1rem 1.25rem !important;
+    border: 2px solid var(--ccspmailer_pf_border) !important;
+    border-radius: 12px !important;
+    background: var(--ccspmailer_pf_bg_secondary) !important;
+    color: var(--ccspmailer_pf_text) !important;
+    font-size: 1.1rem !important;
+    font-weight: 500 !important;
+    line-height: 1.5 !important;
+    min-height: 3rem !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-sizing: border-box !important;
+    outline: none !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+}
+
+.ccspmailer_pf_form_input:focus {
+    border-color: var(--ccspmailer_pf_primary) !important;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1), 0 8px 25px rgba(0, 0, 0, 0.1) !important;
+    transform: translateY(-2px) !important;
+    background: var(--ccspmailer_pf_bg) !important;
+}
+
+.ccspmailer_pf_form_input::placeholder {
+    color: var(--ccspmailer_pf_text_muted) !important;
+    font-size: 1rem !important;
+}
+
+.ccspmailer_pf_form_input:hover {
+    border-color: var(--ccspmailer_pf_primary) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Checkbox Styles */
+.ccspmailer_pf_form_checkbox {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 0.75rem !important;
+    cursor: pointer !important;
+    font-size: 0.95rem !important;
+    padding: 0.5rem 0 !important;
+}
+
+.ccspmailer_pf_form_checkbox input[type="checkbox"] {
+    margin: 0 !important;
+    width: 20px !important;
+    height: 20px !important;
+    accent-color: var(--ccspmailer_pf_primary) !important;
+    cursor: pointer !important;
+}
+
+.ccspmailer_pf_checkbox_text {
+    color: var(--ccspmailer_pf_text_secondary) !important;
+    line-height: 1.5 !important;
+    font-size: 1rem;
+}
+
+.ccspmailer_pf_checkbox_text a {
+    color: var(--ccspmailer_pf_primary) !important;
+    text-decoration: none !important;
+    font-weight: 600 !important;
+    transition: color 0.2s ease !important;
+}
+
+.ccspmailer_pf_checkbox_text a:hover {
+    color: var(--ccspmailer_pf_primary_dark) !important;
+    text-decoration: underline !important;
+}
+
+/* Enhanced Button */
+.ccspmailer_pf_btn {
+    background: linear-gradient(135deg, var(--ccspmailer_pf_primary), var(--ccspmailer_pf_primary_dark)) !important;
+    color: white !important;
+    border: none !important;
+    padding: 1.25rem 2rem !important;
+    border-radius: 12px !important;
+    font-size: 1.3rem !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    position: relative !important;
+    overflow: hidden !important;
+    width: 100% !important;
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3) !important;
+    text-transform: none !important;
+    letter-spacing: 0.025em !important;
+}
+
+.ccspmailer_pf_btn::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: -100% !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent) !important;
+    transition: left 0.6s ease !important;
+}
+
+.ccspmailer_pf_btn:hover::before {
+    left: 100% !important;
+}
+
+.ccspmailer_pf_btn:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 15px 40px rgba(59, 130, 246, 0.4) !important;
+}
+
+.ccspmailer_pf_btn:active {
+    transform: translateY(-1px) !important;
+}
+
+.ccspmailer_pf_btn_loading {
+    display: none ;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.75rem !important;
+}
+
+.ccspmailer_pf_loading {
+    width: 15px !important;
+    height: 15px !important;
+    border: 2px solid rgba(255, 255, 255, 0.3) !important;
+    border-top: 2px solid white !important;
+    border-radius: 50% !important;
+    animation: ccspmailer_pf_spin 1s linear infinite !important;
+}
+
+@keyframes ccspmailer_pf_spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .ccspmailer_pf_container {
+        grid-template-columns: 1fr !important;
+        gap: 3rem !important;
+    }
+    
+    .ccspmailer_pf_prefooter {
+        min-height: auto !important;
+        padding: 2.5rem 1rem !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .ccspmailer_pf_prefooter {
+        padding: 2rem 1rem !important;
+    }
+    
+    .ccspmailer_pf_container {
+        gap: 2.5rem !important;
+    }
+    
+    .ccspmailer_pf_brand_name {
+        font-size: 2rem !important;
+    }
+    
+    .ccspmailer_pf_main_title {
+        font-size: 1.875rem !important;
+    }
+    
+    .ccspmailer_pf_cards_gallery {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 1rem !important;
+    }
+    
+    .ccspmailer_pf_subscription_form {
+        padding: 2rem !important;
+    }
+    
+    .ccspmailer_pf_form_row {
+        grid-template-columns: 1fr !important;
+        gap: 1.25rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .ccspmailer_pf_prefooter {
+        padding: 1.5rem 0.75rem !important;
+    }
+    
+    .ccspmailer_pf_brand_name {
+        font-size: 1.75rem !important;
+    }
+    
+    .ccspmailer_pf_main_title {
+        font-size: 1.5rem !important;
+    }
+    
+    .ccspmailer_pf_description {
+        font-size: 1rem !important;
+    }
+    
+    .ccspmailer_pf_cards_gallery {
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+    }
+    
+    .ccspmailer_pf_subscription_form {
+        padding: 1.5rem !important;
+    }
+    
+    .ccspmailer_pf_form_input {
+        font-size: 16px !important; /* Prevents zoom on iOS */
+        padding: 0.875rem 1rem !important;
+    }
+    
+    .ccspmailer_pf_btn {
+        padding: 1rem 1.5rem !important;
+        font-size: 1rem !important;
+    }
+}
+
+
+

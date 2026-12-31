@@ -1,0 +1,1128 @@
+/* new css variable added 21- june 2026 need to be at top  */
+
+
+
+/* ==================== CSS VARIABLES ==================== */
+:root {
+    --cprtdb-bg: #f5f7fa;
+    --cprtdb-surface: #ffffff;
+    --cprtdb-surface-secondary: #f8f9fb;
+    --cprtdb-surface-hover: #fafbfc;
+    --cprtdb-border: #e4e7ed;
+    --cprtdb-border-light: #f0f2f5;
+    --cprtdb-primary: #3b82f6;
+    --cprtdb-primary-hover: #2563eb;
+    --cprtdb-primary-light: rgba(59, 130, 246, 0.08);
+    --cprtdb-success: #10b981;
+    --cprtdb-success-light: rgba(16, 185, 129, 0.08);
+    --cprtdb-warning: #f59e0b;
+    --cprtdb-warning-light: rgba(245, 158, 11, 0.08);
+    --cprtdb-danger: #ef4444;
+    --cprtdb-danger-light: rgba(239, 68, 68, 0.08);
+    --cprtdb-info: #0ea5e9;
+    --cprtdb-info-light: rgba(14, 165, 233, 0.08);
+    --cprtdb-purple: #8b5cf6;
+    --cprtdb-text-primary: #1e293b;
+    --cprtdb-text-secondary: #475569;
+    --cprtdb-text-muted: #94a3b8;
+    --cprtdb-text-inverse: #ffffff;
+    --cprtdb-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --cprtdb-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --cprtdb-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --cprtdb-shadow-card: 0 1px 3px rgba(0,0,0,0.04), 0 0 0 1px rgba(0,0,0,0.02);
+    --cprtdb-radius-sm: 6px;
+    --cprtdb-radius-md: 10px;
+    --cprtdb-radius-lg: 16px;
+    --cprtdb-transition: 0.25s cubic-bezier(0.4,0,0.2,1);
+    --cprtdb-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, Oxygen, Ubuntu, sans-serif;
+
+
+    /* scrollbar  */
+    --cprtdb-scrollbar-track: var(--cprtdb-surface-secondary);
+    --cprtdb-scrollbar-thumb: #a0a8b8;
+    --cprtdb-scrollbar-thumb-hover: #7c8698;
+}
+
+[data-theme="dark"] {
+    --cprtdb-bg: #0f1117;
+    --cprtdb-surface: #1a1d2e;
+    --cprtdb-surface-secondary: #222538;
+    --cprtdb-surface-hover: #262940;
+    --cprtdb-border: #2d3148;
+    --cprtdb-border-light: #252840;
+    --cprtdb-primary-light: rgba(59, 130, 246, 0.15);
+    --cprtdb-success-light: rgba(16, 185, 129, 0.15);
+    --cprtdb-warning-light: rgba(245, 158, 11, 0.15);
+    --cprtdb-danger-light: rgba(239, 68, 68, 0.15);
+    --cprtdb-info-light: rgba(14, 165, 233, 0.15);
+    --cprtdb-text-primary: #e4e6f0;
+    --cprtdb-text-secondary: #a0a3b5;
+    --cprtdb-text-muted: #6b6e82;
+    --cprtdb-shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
+    --cprtdb-shadow-md: 0 4px 12px rgba(0,0,0,0.3);
+    --cprtdb-shadow-lg: 0 8px 28px rgba(0,0,0,0.4);
+    --cprtdb-shadow-card: 0 1px 4px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,255,255,0.03);
+
+    /* scrollbar */
+    --cprtdb-scrollbar-track: #1b1e2d;
+    --cprtdb-scrollbar-thumb: #4b5168;
+    --cprtdb-scrollbar-thumb-hover: #6b738d;
+}
+
+
+
+/* new css variables end ADDED 21- JUNE - 2026  */
+
+/* default style unset start  */
+
+
+
+
+
+/* default styles unset ends */
+
+/* WP style adjustment */
+#wpcontent{
+    padding-left: 0 !important;
+        background: var(--cprtdb-bg);
+    color: var(--cprtdb-text-primary);
+    font-family: var(--cprtdb-font);
+
+}
+
+.wp-toolbar{
+    scrollbar-width: none !important;
+}
+
+
+/* vue hotfix for scrollbar width snap start */
+
+body.el-message-box-parent--hidden {
+    width: auto !important;
+}
+body.el-popup-parent--hidden {
+    width: auto !important;
+}
+
+/* vue hotfix for scrollbar width snap end */
+
+/* vue fix for load style start */
+
+
+
+
+.el-select__input-wrapper{
+    border: none !important;
+    background-color: transparent !important;
+}
+
+.el-select__wrapper .is-focused {
+    outline: none !important;
+    border: none !important;
+    background-color: transparent !important;
+}
+
+.el-input__inner{
+    border: none !important;
+    background-color: transparent !important;
+}
+
+.el-input__inner:focus {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+
+input[type=date], input[type=datetime-local], input[type=datetime], input[type=email], input[type=month], input[type=number], input[type=password], input[type=search], input[type=tel], input[type=text], input[type=time], input[type=url], input[type=week] {
+    /* padding: 0; */
+    min-height: 0;
+}
+
+
+input[type=color], input[type=date], input[type=datetime-local], input[type=datetime], input[type=email], input[type=month], input[type=number], input[type=password], input[type=search], input[type=tel], input[type=text], input[type=time], input[type=url], input[type=week], select, textarea {
+    box-shadow: 0 0 0 transparent;
+    border-radius: 2px;
+    border: 1px solid var(--cprtdb-border);
+    background-color: transparent;
+    color: inherit;
+}
+
+
+
+/* Remove WP/admin aggressive focus styles */
+.el-select__input,
+.el-select__input:focus,
+.el-select *:focus {
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+/* Prevent webkit blue tap highlight */
+.el-select * {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* vue fix for load style end */
+
+/* common vue fixes start  */
+
+.el-drawer__body {
+    padding: 0 !important;
+    flex: 1;
+    overflow: auto;
+    scrollbar-width: none !important;
+}
+
+.el-drawer__header{
+    margin-bottom: 0 !important;
+}
+
+#wpbody{
+    /* background:#f1f5f9 !important; */
+        background: var(--cprtdb-bg) !important;
+    color: var(--cprtdb-text-primary) !important;
+    font-family: var(--cprtdb-font) !important;
+}
+
+.el-button>span {
+        gap: .3rem !important;
+}
+
+/* common vue fixes End  */
+
+
+.ccspmailer-tabs-wrapper{
+    /* margin-top: 1rem; */
+}
+
+.ccspmailer-tab-panel{
+    /* margin-top: 1rem; */
+    padding: 1rem;
+    margin-bottom: 4rem; /* Add some spacing at the bottom of the tab panel used inte all emails */
+}
+
+.ccspmailer-tabs-nav {
+    padding: 0 1rem !important;
+}
+
+.ccsppadding1rem{
+    padding: 1rem !important;
+}
+/* WP style adjustment  */
+
+/* will not display any notice on the mailer page  */
+#wpbody-content div.notice{
+    display: none !important;
+}
+
+/* Ensure other plugins' admin notices are hidden on CCSP Mailer dashboard */
+.ccspmailer-admin-wrapper ~ .notice,
+.ccspmailer-admin-wrapper ~ .update-nag,
+.ccspmailer-admin-wrapper ~ .updated {
+    display: none !important;
+}
+
+/* Allow your plugin notices to stay visible if you add this class when printing them */
+.notice.ccspmailer-notice,
+.update-nag.ccspmailer-notice,
+.updated.ccspmailer-notice {
+    display: block !important;
+}
+/* ...existing code... */
+
+
+/* CCSP Mailer Admin Styles */
+.ccspmailer-admin-wrapper {
+    /* margin: 20px 0;
+    padding: 0 1rem 0 0; */
+}
+
+.ccspmailer-admin-wrap-content{
+      /* padding: 1rem; */
+}
+
+
+/* .ccspmailer-header {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    border-left: 4px solid #3b82f6;
+}
+
+.ccspmailer-header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 5px 0;
+}
+
+.ccspmailer-header p {
+    color: #64748b;
+    margin: 0;
+} */
+
+
+/* CloudCusp Admin Footer Styling */
+#wpfooter-left {
+    font-weight: 500;
+}
+
+#wpfooter-left strong {
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+#wpfooter-center,
+#wpfooter-right {
+    font-size: 12px;
+    color: #6c757d;
+}
+
+#wpfooter-center strong,
+#wpfooter-right strong {
+    color: #343a40;
+    font-weight: 600;
+}
+
+
+
+
+
+/* vue new push notification nav styles  start */
+
+/* Push Notifications Tabs Wrapper */
+.ccspmailer-admin-wrap-content {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    top: 4rem;
+}
+
+/* Navigation Wrapper */
+.nav-tab-wrapper.ccsp-mailer-pn-nav-tabs {
+    border-bottom: 2px solid var(--cprtdb-border);
+    background: var(--cprtdb-surface);
+    display: flex;
+    gap: 0;
+    padding: 0 1rem;
+    /* margin: 1rem 0 0 0;; */
+}
+
+/* Tab Links */
+.nav-tab-wrapper.ccsp-mailer-pn-nav-tabs a.nav-tab {
+    flex: 0 1 auto;
+    padding: 14px 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--cprtdb-text-secondary);
+    border-bottom: 3px solid transparent;
+    margin-bottom: 0;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    box-shadow: none;
+}
+
+/* Tab Link Hover */
+.nav-tab-wrapper.ccsp-mailer-pn-nav-tabs a.nav-tab:hover {
+    color: var(--cprtdb-text-primary);
+    background: var(--cprtdb-surface-hover);
+    border-bottom-color: transparent;
+}
+
+/* Active Tab */
+.nav-tab-wrapper.ccsp-mailer-pn-nav-tabs a.nav-tab.nav-tab-active {
+    color: var(--cprtdb-primary);
+    border-bottom-color: var(--cprtdb-primary);
+    background: none;
+}
+
+/* Tab Icon */
+.nav-tab-wrapper.ccsp-mailer-pn-nav-tabs a.nav-tab i {
+    font-size: 16px;
+    width: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Tab Content */
+.ccsp-mailer-pn-tab-content {
+    /* margin-top: 16px; */
+    padding: 0 1rem;
+}
+
+/* WCAG Friendly Color Variables */
+:root {
+    --ccsp-primary: #0ea5e9;
+    --ccsp-primary-dark: #0284c7;
+    --ccsp-success: #10b981;
+    --ccsp-danger: #ef4444;
+    --ccsp-warning: #f59e0b;
+    --ccsp-gray-50: #f9fafb;
+    --ccsp-gray-100: #f3f4f6;
+    --ccsp-gray-200: #e5e7eb;
+    --ccsp-gray-400: #9ca3af;
+    --ccsp-gray-600: #4b5563;
+    --ccsp-gray-700: #374151;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .nav-tab-wrapper.ccsp-mailer-pn-nav-tabs a.nav-tab {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+    
+    .nav-tab-wrapper.ccsp-mailer-pn-nav-tabs a.nav-tab i {
+        font-size: 14px;
+    }
+}
+
+
+/* vue new push notification nav styles  end */
+
+
+/* scrollbar style start  */
+
+/* Firefox */
+.ccspmailer-admin-wrapper,
+.ccspmailer-admin-wrapper * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--cprtdb-scrollbar-thumb)
+                     var(--cprtdb-scrollbar-track);
+}
+
+/* Chrome, Edge, Safari */
+.ccspmailer-admin-wrapper::-webkit-scrollbar,
+.ccspmailer-admin-wrapper *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.ccspmailer-admin-wrapper::-webkit-scrollbar-track,
+.ccspmailer-admin-wrapper *::-webkit-scrollbar-track {
+    background: var(--cprtdb-scrollbar-track);
+}
+
+.ccspmailer-admin-wrapper::-webkit-scrollbar-thumb,
+.ccspmailer-admin-wrapper *::-webkit-scrollbar-thumb {
+    background: var(--cprtdb-scrollbar-thumb);
+    border-radius: 8px;
+}
+
+.ccspmailer-admin-wrapper::-webkit-scrollbar-thumb:hover,
+.ccspmailer-admin-wrapper *::-webkit-scrollbar-thumb:hover {
+    background: var(--cprtdb-scrollbar-thumb-hover);
+}
+
+
+
+
+/* new header css start 21-june 2026  */
+
+/* <!-- ===== NEW: Theme switch & mobile responsive styles ===== --> */
+
+/* ==================== ADMIN WRAPPER ==================== */
+.ccspmailer-admin-wrapper {
+    background: var(--cprtdb-bg);
+    color: var(--cprtdb-text-primary);
+    font-family: var(--cprtdb-font);
+    min-height: 100vh;
+    transition: background-color 20ms ease, color 20ms ease;
+}
+
+/* ==================== HEADER ==================== */
+/* Added explicit targeting to ensure header switches theme */
+.ccspmailer-admin-wrapper .ccspmailer-header-main {
+    background: var(--cprtdb-surface) !important;
+    border-bottom: 1px solid var(--cprtdb-border) !important;
+    box-shadow: var(--cprtdb-shadow-sm) !important;
+    /* position: sticky !important; */
+    position: fixed !important;
+    width: -webkit-fill-available !important;
+    z-index: 9999 !important;
+    padding: 5px;
+    max-height: 56px;
+    transition: background-color 20ms ease, border-color 20ms ease, box-shadow 20ms ease;
+}
+
+.ccsp-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 24px;
+    height: 64px;
+    width:-webkit-fill-available;
+}
+
+/* --- LEFT: Logo + Pro Badge + Breadcrumb --- */
+.ccsp-header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+}
+
+.ccsp-logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ccsp-logo {
+    height: 42px;
+    width: auto;
+    /* max-width: 160px; */
+    object-fit: contain;
+}
+
+.ccsp-pro-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    background: linear-gradient(135deg, var(--cprtdb-warning), #d97706);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: var(--cprtdb-radius-sm);
+    line-height: 1.4;
+    box-shadow: 0 1px 3px rgba(245, 158, 11, 0.3);
+}
+
+.ccsp-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.ccsp-bc-sep {
+    color: var(--cprtdb-text-muted);
+    font-size: 18px;
+    line-height: 1;
+}
+
+.ccsp-current-title h1 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--cprtdb-text-primary);
+    margin: 0;
+    line-height: 1.2;
+}
+
+.ccsp-current-title p {
+    font-size: 12px;
+    color: var(--cprtdb-text-muted);
+    margin: 2px 0 0 0;
+    line-height: 1.2;
+}
+
+/* --- CENTER: Desktop Navigation --- */
+.ccsp-header-nav {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    justify-content: center;
+}
+
+.ccsp-nav-list {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.ccsp-nav-item {
+    position: relative;
+}
+
+.ccsp-nav-link {
+    display: flex;
+    align-items: center;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--cprtdb-text-secondary);
+    text-decoration: none;
+    border-radius: var(--cprtdb-radius-sm);
+    transition: background-color 20ms ease, color 20ms ease;
+    white-space: nowrap;
+}
+
+.ccsp-nav-link:hover {
+    background: var(--cprtdb-surface-hover);
+    color: var(--cprtdb-text-primary);
+}
+
+.ccsp-nav-item.is-active .ccsp-nav-link {
+    background: var(--cprtdb-primary-light);
+    color: var(--cprtdb-primary);
+}
+
+/* More dropdown toggle */
+.ccsp-nav-more > .ccsp-more-toggle {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--cprtdb-text-secondary);
+    background: none;
+    border: none;
+    cursor: pointer;
+    border-radius: var(--cprtdb-radius-sm);
+    transition: background-color 20ms ease, color 20ms ease;
+    font-family: inherit;
+}
+
+.ccsp-nav-more > .ccsp-more-toggle:hover {
+    background: var(--cprtdb-surface-hover);
+    color: var(--cprtdb-text-primary);
+}
+
+/* More dropdown panel */
+.ccsp-more-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 210px;
+    background: var(--cprtdb-surface);
+    border: 1px solid var(--cprtdb-border);
+    border-radius: var(--cprtdb-radius-md);
+    box-shadow: var(--cprtdb-shadow-lg);
+    padding: 6px;
+    list-style: none;
+    margin: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 20ms ease, transform 20ms ease, visibility 20ms ease;
+    z-index: 200;
+    max-height: 420px;
+    overflow-y: auto;
+}
+
+.ccsp-nav-more.is-open .ccsp-more-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.ccsp-dropdown-link {
+    display: block;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--cprtdb-text-secondary);
+    text-decoration: none;
+    border-radius: var(--cprtdb-radius-sm);
+    transition: background-color 20ms ease, color 20ms ease;
+}
+
+.ccsp-dropdown-link:hover {
+    background: var(--cprtdb-surface-hover);
+    color: var(--cprtdb-text-primary);
+}
+
+.ccsp-dropdown-link.is-active {
+    background: var(--cprtdb-primary-light);
+    color: var(--cprtdb-primary);
+}
+
+/* License banner in center (desktop) */
+.ccspmailer-license-banner.ccsp-center-license {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 16px;
+    background: var(--cprtdb-warning-light);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    border-radius: var(--cprtdb-radius-md);
+}
+
+.ccspmailer-license-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ccspmailer-license-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--cprtdb-text-secondary);
+}
+
+.ccspmailer-license-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 14px;
+    background: var(--cprtdb-warning);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: var(--cprtdb-radius-sm);
+    transition: background-color 20ms ease;
+}
+
+.ccspmailer-license-btn:hover {
+    background: #d97706;
+    color: #fff;
+}
+
+/* --- RIGHT: Theme Switcher + Settings + Hamburger --- */
+.ccsp-header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* Theme Switcher trigger — shows ONLY an icon, no text */
+.ccsp-theme-switcher {
+    position: relative;
+}
+
+.ccsp-theme-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background: var(--cprtdb-surface-secondary);
+    border: 1px solid var(--cprtdb-border);
+    border-radius: var(--cprtdb-radius-md);
+    cursor: pointer;
+    color: var(--cprtdb-text-secondary);
+    transition: background-color 20ms ease, border-color 20ms ease, color 20ms ease;
+}
+
+.ccsp-theme-trigger:hover {
+    background: var(--cprtdb-surface-hover);
+    border-color: var(--cprtdb-primary);
+    color: var(--cprtdb-primary);
+}
+
+.ccsp-theme-trigger:focus-visible {
+    outline: 2px solid var(--cprtdb-primary);
+    outline-offset: 2px;
+}
+
+/* Only one icon visible at a time — controlled by data-current */
+.ccsp-theme-icon {
+    display: none;
+}
+
+.ccsp-theme-trigger[data-current="light"] .ccsp-icon-light { display: block; }
+.ccsp-theme-trigger[data-current="dark"] .ccsp-icon-dark { display: block; }
+.ccsp-theme-trigger[data-current="system"] .ccsp-icon-system { display: block; }
+
+/* Theme Dropdown panel — shows icon + text for each option */
+.ccsp-theme-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 210px;
+    background: var(--cprtdb-surface);
+    border: 1px solid var(--cprtdb-border);
+    border-radius: var(--cprtdb-radius-md);
+    box-shadow: var(--cprtdb-shadow-lg);
+    padding: 6px;
+    list-style: none;
+    margin: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 20ms ease, transform 20ms ease, visibility 20ms ease;
+    z-index: 200;
+}
+
+.ccsp-theme-switcher.is-open .ccsp-theme-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.ccsp-theme-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--cprtdb-text-secondary);
+    border-radius: var(--cprtdb-radius-sm);
+    cursor: pointer;
+    transition: background-color 20ms ease, color 20ms ease;
+}
+
+.ccsp-theme-option:hover {
+    background: var(--cprtdb-surface-hover);
+    color: var(--cprtdb-text-primary);
+}
+
+.ccsp-theme-option.is-selected {
+    background: var(--cprtdb-primary-light);
+    color: var(--cprtdb-primary);
+}
+
+.ccsp-theme-option .ccsp-option-icon {
+    flex-shrink: 0;
+}
+
+.ccsp-theme-option em {
+    font-style: normal;
+    font-size: 11px;
+    color: var(--cprtdb-text-muted);
+    margin-left: 4px;
+}
+
+/* Settings Button — icon only */
+.ccsp-settings-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background: var(--cprtdb-surface-secondary);
+    border: 1px solid var(--cprtdb-border);
+    border-radius: var(--cprtdb-radius-md);
+    color: var(--cprtdb-text-secondary);
+    text-decoration: none;
+    transition: background-color 20ms ease, border-color 20ms ease, color 20ms ease;
+}
+
+.ccsp-settings-btn:hover {
+    background: var(--cprtdb-surface-hover);
+    border-color: var(--cprtdb-primary);
+    color: var(--cprtdb-primary);
+}
+
+.ccsp-settings-btn:focus-visible {
+    outline: 2px solid var(--cprtdb-primary);
+    outline-offset: 2px;
+}
+
+/* Hamburger Button — hidden on desktop, visible on tablet/mobile */
+.ccsp-hamburger {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background: var(--cprtdb-surface-secondary);
+    border: 1px solid var(--cprtdb-border);
+    border-radius: var(--cprtdb-radius-md);
+    cursor: pointer;
+    color: var(--cprtdb-text-secondary);
+    transition: background-color 20ms ease, border-color 20ms ease, color 20ms ease;
+}
+
+.ccsp-hamburger:hover {
+    background: var(--cprtdb-surface-hover);
+    border-color: var(--cprtdb-primary);
+    color: var(--cprtdb-primary);
+}
+
+/* --- Off-canvas Menu (tablet / mobile) --- */
+.ccsp-offcanvas-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 300ms ease, visibility 300ms ease;
+    z-index: 999;
+}
+
+.ccsp-offcanvas-overlay.is-active {
+    opacity: 1;
+    visibility: visible;
+    
+}
+
+.ccsp-offcanvas {
+    position: fixed;
+    top: 0;
+    right: -340px;
+    width: 320px;
+    max-width: 85vw;
+    height: 100%;
+    background: var(--cprtdb-surface);
+    border-left: 1px solid var(--cprtdb-border);
+    box-shadow: var(--cprtdb-shadow-lg);
+    z-index: 99999;
+    transition: right 300ms cubic-bezier(0.4, 0, 0.2, 1), background-color 20ms ease, border-color 20ms ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.ccsp-offcanvas.is-active {
+    right: 0;
+}
+
+.ccsp-offcanvas-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--cprtdb-border);
+}
+
+.ccsp-offcanvas-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--cprtdb-text-primary);
+}
+
+.ccsp-offcanvas-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    background: var(--cprtdb-surface-secondary);
+    border: 1px solid var(--cprtdb-border);
+    border-radius: var(--cprtdb-radius-sm);
+    cursor: pointer;
+    color: var(--cprtdb-text-secondary);
+    transition: background-color 20ms ease, color 20ms ease;
+}
+
+.ccsp-offcanvas-close:hover {
+    background: var(--cprtdb-danger-light);
+    color: var(--cprtdb-danger);
+}
+
+.ccsp-offcanvas-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+}
+
+.ccsp-offcanvas-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ccsp-offcanvas-nav-list .ccsp-nav-link {
+    padding: 12px 14px;
+    font-size: 14px;
+    border-radius: var(--cprtdb-radius-md);
+}
+
+.ccsp-offcanvas-license {
+    margin-bottom: 16px;
+    padding: 16px;
+    background: var(--cprtdb-warning-light);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    border-radius: var(--cprtdb-radius-md);
+    text-align: center;
+}
+
+.ccsp-offcanvas-license .ccspmailer-license-text {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.ccsp-offcanvas-license .ccspmailer-license-btn {
+    display: inline-flex;
+    padding: 8px 20px;
+    font-size: 13px;
+}
+
+/* Mobile breadcrumb bar — shown below header on tablet/mobile */
+.ccsp-mobile-breadcrumb {
+    display: none;
+    padding: 10px 16px;
+    background: var(--cprtdb-surface);
+    border-bottom: 1px solid var(--cprtdb-border);
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    transition: background-color 20ms ease, border-color 20ms ease;
+}
+
+.ccsp-mobile-breadcrumb .ccsp-bc-sep {
+    font-size: 16px;
+}
+
+.ccsp-mobile-breadcrumb .ccsp-bc-current {
+    color: var(--cprtdb-text-primary);
+    font-weight: 600;
+}
+
+/* ==================== RESPONSIVE BREAKPOINTS ==================== */
+
+/* Tablet & Mobile: < 1024px — show hamburger + off-canvas, hide center nav */
+@media (max-width: 1023px) {
+    .ccsp-desktop-only {
+        display: none !important;
+    }
+
+    .ccsp-hamburger {
+        display: flex;
+    }
+
+    .ccsp-breadcrumb {
+        display: none;
+    }
+
+    .ccsp-mobile-breadcrumb {
+        display: flex;
+    }
+
+    .ccsp-header-inner {
+        padding: 0 16px;
+        height: 56px;
+    }
+}
+
+/* Mobile: < 768px */
+@media (max-width: 767px) {
+    .ccsp-header-inner {
+        padding: 0 12px;
+    }
+
+    .ccsp-logo {
+        height: 28px;
+        max-width: 120px;
+    }
+
+    .ccsp-pro-badge {
+        font-size: 9px;
+        padding: 2px 6px;
+    }
+}
+
+/* Small mobile: < 480px */
+@media (max-width: 479px) {
+    .ccsp-logo {
+        height: 24px;
+        max-width: 100px;
+    }
+
+    .ccsp-theme-trigger,
+    .ccsp-settings-btn,
+    .ccsp-hamburger {
+        width: 34px;
+        height: 34px;
+    }
+
+    .ccsp-header-right {
+        gap: 6px;
+    }
+}
+
+/* Desktop: ≥ 1024px — hide mobile breadcrumb, show inline breadcrumb */
+@media (min-width: 1024px) {
+    .ccsp-mobile-breadcrumb {
+        display: none !important;
+    }
+}
+
+/* Global 20ms transition for smooth theme switching */
+.ccspmailer-admin-wrapper,
+.ccspmailer-header-main,
+.ccspmailer-header-main *,
+.ccsp-offcanvas,
+.ccsp-offcanvas *,
+.ccsp-mobile-breadcrumb,
+.ccspmailer-tabs-nav,
+.ccspmailer-tab-button {
+    transition-property: background-color, border-color, color;
+    transition-duration: 20ms;
+    transition-timing-function: ease;
+}
+
+/* <!-- ===== END NEW: Theme switch & mobile responsive styles ===== --> */
+
+
+
+
+
+/* Below header tabs css start  */
+
+
+    /* Tabs Wrapper */
+.ccspmailer-tabs-wrapper{
+    display:flex;
+    flex-direction:column;
+}
+
+/* Navigation - Updated with CSS Variables for Theme Support */
+.ccspmailer-tabs-nav{
+    display:flex;
+    border-bottom:2px solid var(--cprtdb-border);
+    background:var(--cprtdb-surface-secondary);
+}
+
+/* Tab Buttons - Updated with CSS Variables for Theme Support */
+.ccspmailer-tab-button{
+    padding:12px 22px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    font-size:14px;
+    font-weight:500;
+    color:var(--cprtdb-text-secondary);
+    border-bottom:3px solid transparent;
+    transition:all .25s ease;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+/* Hover */
+.ccspmailer-tab-button:hover{
+    color:var(--cprtdb-text-primary);
+    background:var(--cprtdb-primary-light);
+}
+
+/* Active Tab */
+.ccspmailer-tab-button.is-active{
+    color:var(--cprtdb-primary);
+    border-bottom-color:var(--cprtdb-primary);
+}
+
+/* Panels */
+.ccspmailer-tab-panel{
+    display:none;
+    /* margin-top:20px; */
+}
+
+.ccspmailer-tab-panel.is-active{
+    display:block;
+}
+
+
+
+
+/* Below header tabs css end  */
+
+/* new header css end 21-june 2026  */

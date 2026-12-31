@@ -1,0 +1,50 @@
+.ccsp-forms-center {
+    width: 100%;
+    /* padding: 1rem !important; */
+}
+
+.ccsp-forms-tabs {
+
+    /* OLD one */
+    /* display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 1rem; */
+
+
+/* New  */
+
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 4px;
+    width: 100%;
+    min-height: 48px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--color-border, #e2e5f0);
+    background: var(--color-surface, #fff);
+    scrollbar-width: thin;
+
+
+}
+
+.ccsp-forms-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+}
+
+.ccsp-forms-tab.is-active {
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    border-color: var(--color-primary-soft);
+    font-weight: 600;
+}

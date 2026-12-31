@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{subject}}</title>
+    <style>
+        /* Reset styles */
+        body, table, td, p, a, li, blockquote {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+        table, td {
+            mso-table-lspace: 0pt;
+            mso-table-rspace: 0pt;
+        }
+        img {
+            -ms-interpolation-mode: bicubic;
+            border: 0;
+            height: auto;
+            line-height: 100%;
+            outline: none;
+            text-decoration: none;
+        }
+        
+        /* Main styles */
+        body {
+            margin: 0 !important;
+            padding: 0 !important;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 60px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '🎉';
+            position: absolute;
+            font-size: 100px;
+            opacity: 0.1;
+            top: 20px;
+            left: 50px;
+            animation: bounce 2s infinite;
+        }
+        
+        .header::after {
+            content: '✨';
+            position: absolute;
+            font-size: 60px;
+            opacity: 0.1;
+            bottom: 30px;
+            right: 60px;
+            animation: bounce 2s infinite 0.5s;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        .welcome-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 36px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .header h1 {
+            color: #ffffff;
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0 0 15px 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .header p {
+            color: #ffffff;
+            font-size: 18px;
+            margin: 0;
+            opacity: 0.95;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .content {
+            padding: 50px 30px;
+        }
+        
+        .greeting {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .greeting h2 {
+            color: #333333;
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0 0 15px 0;
+        }
+        
+        .greeting p {
+            color: #666666;
+            font-size: 18px;
+            line-height: 1.6;
+            margin: 0;
+        }
+        
+        .welcome-message {
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        .welcome-message p {
+            color: #555555;
+            font-size: 16px;
+            line-height: 1.7;
+            margin: 0 0 15px 0;
+        }
+        
+        .welcome-message p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .next-steps {
+            margin: 40px 0;
+        }
+        
+        .next-steps h3 {
+            color: #333333;
+            font-size: 24px;
+            font-weight: 600;
+            margin: 0 0 25px 0;
+            text-align: center;
+        }
+        
+        .steps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .step-item:hover {
+            background-color: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        
+        .step-content h4 {
+            color: #333333;
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0 0 8px 0;
+        }
+        
+        .step-content p {
+            color: #666666;
+            font-size: 15px;
+            line-height: 1.5;
+            margin: 0;
+        }
+        
+        .cta-section {
+            text-align: center;
+            margin: 50px 0;
+            padding: 40px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            color: #ffffff;
+        }
+        
+        .cta-section h3 {
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: 600;
+            margin: 0 0 15px 0;
+        }
+        
+        .cta-section p {
+            color: #ffffff;
+            font-size: 16px;
+            margin: 0 0 25px 0;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: #ffffff;
+            color: #667eea !important;
+            text-decoration: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+        
+        .resources {
+            margin: 40px 0;
+        }
+        
+        .resources h3 {
+            color: #333333;
+            font-size: 22px;
+            font-weight: 600;
+            margin: 0 0 25px 0;
+            text-align: center;
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .resource-item {
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .resource-item:hover {
+            background-color: #e9ecef;
+            transform: translateY(-3px);
+        }
+        
+        .resource-icon {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+        
+        .resource-item h4 {
+            color: #333333;
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0 0 10px 0;
+        }
+        
+        .resource-item p {
+            color: #666666;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0 0 15px 0;
+        }
+        
+        .resource-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .resource-link:hover {
+            text-decoration: underline;
+        }
+        
+        .social-section {
+            background-color: #f8f9fa;
+            padding: 40px 30px;
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .social-section h3 {
+            color: #333333;
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0 0 15px 0;
+        }
+        
+        .social-section p {
+            color: #666666;
+            font-size: 16px;
+            margin: 0 0 25px 0;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            color: #ffffff !important;
+            text-decoration: none;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .footer {
+            background-color: #333333;
+            color: #ffffff;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .footer p {
+            color: #cccccc;
+            font-size: 14px;
+            margin: 0 0 10px 0;
+        }
+        
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .unsubscribe {
+            font-size: 12px;
+            color: #999999;
+            margin-top: 20px;
+        }
+        
+        .unsubscribe a {
+            color: #999999;
+        }
+        
+        /* Responsive */
+        @media only screen and (max-width: 600px) {
+            .email-container {
+                width: 100% !important;
+            }
+            
+            .header, .content, .cta-section, .social-section, .footer {
+                padding: 30px 20px !important;
+            }
+            
+            .header h1 {
+                font-size: 26px !important;
+            }
+            
+            .greeting h2 {
+                font-size: 24px !important;
+            }
+            
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .social-links {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="welcome-icon">👋</div>
+            <h1>Welcome to {{company_name}}!</h1>
+            <p>We're thrilled to have you join our community</p>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="content">
+            <div class="greeting">
+                <h2>Hi {{first_name}}!</h2>
+                <p>Thank you for subscribing to our newsletter. You've just taken the first step towards staying informed about our latest updates, exclusive offers, and valuable content.</p>
+            </div>
+            
+            <div class="welcome-message">
+                <p><strong>🎉 Welcome aboard!</strong> You're now part of a community of thousands of subscribers who trust us to deliver valuable content directly to their inbox.</p>
+                <p>We promise to respect your time and inbox by sending only high-quality, relevant content that adds value to your day.</p>
+            </div>
+            
+            <!-- Next Steps -->
+            <div class="next-steps">
+                <h3>Here's what happens next:</h3>
+                <div class="steps-list">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Confirm Your Email</h4>
+                            <p>Check your email and click the confirmation link to ensure you receive all our updates.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Set Your Preferences</h4>
+                            <p>Customize what type of content you'd like to receive and how often.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Explore Our Content</h4>
+                            <p>Browse our website to discover all the resources and tools we have available.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CTA Section -->
+            <div class="cta-section">
+                <h3>Ready to Get Started?</h3>
+                <p>Visit our website to explore all the amazing content we have waiting for you.</p>
+                <a href="{{website_url}}" class="cta-button">Explore Now</a>
+            </div>
+            
+            <!-- Resources -->
+            <div class="resources">
+                <h3>Helpful Resources</h3>
+                <div class="resources-grid">
+                    <div class="resource-item">
+                        <div class="resource-icon">📚</div>
+                        <h4>Knowledge Base</h4>
+                        <p>Find answers to common questions and learn how to make the most of our services.</p>
+                        <a href="{{knowledge_base_url}}" class="resource-link">Browse Articles →</a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <div class="resource-icon">💬</div>
+                        <h4>Community Forum</h4>
+                        <p>Connect with other subscribers and share experiences in our friendly community.</p>
+                        <a href="{{community_url}}" class="resource-link">Join Discussion →</a>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <div class="resource-icon">🎯</div>
+                        <h4>Getting Started Guide</h4>
+                        <p>A comprehensive guide to help you get the most out of your subscription.</p>
+                        <a href="{{guide_url}}" class="resource-link">Read Guide →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Social Section -->
+        <div class="social-section">
+            <h3>Stay Connected</h3>
+            <p>Follow us on social media for daily tips, updates, and behind-the-scenes content.</p>
+            <div class="social-links">
+                <a href="{{facebook_url}}" title="Facebook">📘</a>
+                <a href="{{twitter_url}}" title="Twitter">🐦</a>
+                <a href="{{linkedin_url}}" title="LinkedIn">💼</a>
+                <a href="{{instagram_url}}" title="Instagram">📷</a>
+                <a href="{{youtube_url}}" title="YouTube">📺</a>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>{{company_name}}</strong></p>
+            <p>{{company_address}}</p>
+            <p>
+                <a href="{{website_url}}">Visit our website</a> | 
+                <a href="{{contact_url}}">Contact us</a> | 
+                <a href="{{privacy_policy_url}}">Privacy Policy</a>
+            </p>
+            
+            <div class="unsubscribe">
+                <p>You're receiving this email because you subscribed to our newsletter.</p>
+                <p><a href="{{unsubscribe_url}}">Unsubscribe</a> | <a href="{{manage_preferences_url}}">Manage Preferences</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Tracking Pixel -->
+    <img src="{{tracking_pixel_url}}" width="1" height="1" style="display:none;" alt="">
+</body>
+</html>

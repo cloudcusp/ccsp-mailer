@@ -1,0 +1,904 @@
+/* ==================== CSS VARIABLES ==================== */
+:root {
+    --cpset-bg: #f5f7fa;
+    --cpset-surface: #ffffff;
+    --cpset-surface-secondary: #f8f9fb;
+    --cpset-surface-hover: #fafbfc;
+    --cpset-border: #e4e7ed;
+    --cpset-border-light: #f0f2f5;
+    --cpset-primary: #409eff;
+    --cpset-primary-hover: #66b1ff;
+    --cpset-primary-light: rgba(64, 158, 255, 0.1);
+    --cpset-success: #67c23a;
+    --cpset-success-light: rgba(103, 194, 58, 0.1);
+    --cpset-warning: #e6a23c;
+    --cpset-warning-light: rgba(230, 162, 60, 0.1);
+    --cpset-danger: #f56c6c;
+    --cpset-danger-light: rgba(245, 108, 108, 0.1);
+    --cpset-info: #909399;
+    --cpset-text-primary: #303133;
+    --cpset-text-secondary: #606266;
+    --cpset-text-muted: #909399;
+    --cpset-text-inverse: #ffffff;
+    --cpset-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --cpset-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --cpset-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="dark"] {
+    --cpset-bg: #0f1117;
+    --cpset-surface: #1a1d2e;
+    --cpset-surface-secondary: #222538;
+    --cpset-surface-hover: #262940;
+    --cpset-border: #2d3148;
+    --cpset-border-light: #252840;
+    --cpset-primary: #409eff;
+    --cpset-primary-hover: #66b1ff;
+    --cpset-primary-light: rgba(64, 158, 255, 0.2);
+    --cpset-success: #67c23a;
+    --cpset-success-light: rgba(103, 194, 58, 0.15);
+    --cpset-warning: #e6a23c;
+    --cpset-warning-light: rgba(230, 162, 60, 0.15);
+    --cpset-danger: #f56c6c;
+    --cpset-danger-light: rgba(245, 108, 108, 0.15);
+    --cpset-info: #909399;
+    --cpset-text-primary: #e4e6f0;
+    --cpset-text-secondary: #a0a3b5;
+    --cpset-text-muted: #6b6e82;
+    --cpset-text-inverse: #ffffff;
+    --cpset-shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
+    --cpset-shadow-md: 0 4px 12px rgba(0,0,0,0.3);
+    --cpset-shadow-lg: 0 8px 28px rgba(0,0,0,0.4);
+}
+/* ==================== END VARIABLES ==================== */
+
+
+
+.cpset_content :is(
+    input[type="color"],
+    input[type="date"],
+    input[type="datetime-local"],
+    input[type="datetime"],
+    input[type="email"],
+    input[type="month"],
+    input[type="number"],
+    input[type="password"],
+    input[type="search"],
+    input[type="tel"],
+    input[type="text"],
+    input[type="time"],
+    input[type="url"],
+    input[type="week"],
+    select,
+    textarea
+) {
+    box-shadow: 0 0 0 transparent;
+    border-radius: 2px;
+    border: 1px solid var(--cprtdb-border) !important;
+    background-color: transparent;
+    color: inherit;
+    /* max-height: 32px !important; */
+}
+
+
+
+
+/* imported extra seeting fix from the old settings css start  */
+
+/* fixing for fixed position */
+/* #wpbody-content {
+    position: fixed !important;
+}
+#wpfooter {
+    padding: 5px !important;
+    position: fixed !important;
+    background: var(--cprtdb-surface) !important;
+} */
+
+.ccspconfig-sidebar-scroll {
+    height: calc(100% - 130px) !important;
+    scrollbar-width: none;
+}
+
+.ccspconfig-content-area {
+    height: calc(100vh - 130px) !important;
+}
+
+.ccspconfig-content-scroll {
+    scrollbar-width: none;
+}
+.ccspconfig-branding {
+    padding: 23px 20px !important;
+}
+
+/* Fixing for tinymce full screen button not working start */
+.mce-i-fullscreen {
+    display: none !important;
+}
+
+
+
+
+
+
+/* fixes for input fields  */
+
+
+
+
+/* imported extra setting fix from the old settings css END  */
+
+
+/* .cpset_center {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  background-color: var(--cpset-bg);
+  color: var(--cpset-text-primary);
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+  position: relative;
+} */
+
+.cpset_center {
+  display: flex;
+  /* width: 100%; */
+  width: -webkit-fill-available !important;
+  max-width: 100%;
+  min-width: 0;
+  height: 100%;
+  background-color: var(--cpset-bg);
+  color: var(--cpset-text-primary);
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* --- MOBILE TOGGLE & OVERLAY --- */
+.cpset_mobile-toggle {
+  display: none;
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1001;
+}
+
+.cpset_overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 999;
+}
+
+/* --- SIDEBAR --- */
+.cpset_sidebar {
+  background-color: var(--cpset-surface);
+  border-right: 1px solid var(--cpset-border);
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s ease, transform 0.3s ease;
+  z-index: 1000;
+  flex: 0 0 auto;
+  min-width: 0;
+  height: 100%;
+}
+
+.cpset_sidebar-header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  /* justify-content: space-between; */
+  justify-content: center;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--cpset-border-light);
+  flex-shrink: 0;
+}
+
+.cpset_sidebar-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--cpset-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.cpset_collapse-btn {
+  color: var(--cpset-text-secondary) !important;
+  padding: 8px !important;
+}
+
+.cpset_collapse-btn:hover {
+  color: var(--cpset-primary) !important;
+  background-color: var(--cpset-surface-hover) !important;
+}
+
+.cpset_search-wrapper {
+  padding: 12px 16px;
+  flex-shrink: 0;
+}
+
+.cpset_nav-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 16px;
+  margin-bottom: 8rem; /* Space for the bottom shadow */
+  scrollbar-width: none; /* Hide scrollbar in Firefox */
+}
+
+.cpset_nav-scroll::-webkit-scrollbar { width: 6px; }
+.cpset_nav-scroll::-webkit-scrollbar-thumb { background: var(--cpset-border); border-radius: 3px; }
+
+/* --- NAVIGATION ITEMS --- */
+.cpset_nav-parent-group {
+  margin-bottom: 8px;
+}
+
+.cpset_parent-title {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px 6px 16px;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--cpset-text-muted);
+  letter-spacing: 0.5px;
+}
+
+.cpset_parent-title i {
+  margin-right: 8px;
+}
+
+.cpset_nav-group {
+  margin-bottom: 4px;
+}
+
+.cpset_group-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px 6px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cpset-text-secondary);
+}
+
+.cpset_group-counter {
+  background-color: var(--cpset-surface-hover);
+  color: var(--cpset-text-muted);
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.cpset_nav-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px 10px 24px;
+  cursor: pointer;
+  color: var(--cpset-text-secondary);
+  font-size: 0.9rem;
+  border-left: 3px solid transparent;
+  transition: all 0.2s;
+  position: relative;
+  outline: none;
+}
+
+.cpset_nav-item.is-gated{
+display: none !important;
+}
+
+.cpset_nav-item:hover {
+  background-color: var(--cpset-surface-hover);
+  color: var(--cpset-text-primary);
+}
+
+.cpset_nav-item:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--cpset-primary-light);
+}
+
+.cpset_nav-item.active {
+  background-color: var(--cpset-primary-light);
+  color: var(--cpset-primary);
+  border-left-color: var(--cpset-primary);
+  font-weight: 600;
+}
+
+.cpset_center.cpset_collapsed .cpset_nav-item {
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.cpset_center.cpset_collapsed .cpset_nav-text,
+.cpset_center.cpset_collapsed .cpset_parent-title,
+.cpset_center.cpset_collapsed .cpset_group-title,
+.cpset_center.cpset_collapsed .cpset_badge,
+.cpset_center.cpset_collapsed .cpset_fav-icon {
+  display: none;
+}
+
+.cpset_nav-icon {
+  width: 20px;
+  text-align: center;
+  margin-right: 12px;
+  font-size: 0.95rem;
+}
+
+.cpset_center.cpset_collapsed .cpset_nav-icon {
+  margin-right: 0;
+  /* font-size: 1.1rem; */
+  font-size: .9rem;
+}
+
+.cpset_nav-text {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cpset_badge {
+  margin-left: 8px;
+  transform: scale(0.9);
+}
+
+.cpset_fav-icon {
+  margin-left: 8px;
+  color: var(--cpset-text-muted);
+  font-size: 0.8rem;
+  transition: color 0.2s;
+}
+
+.cpset_fav-icon:hover {
+  color: var(--cpset-warning);
+}
+
+.cpset_fav-icon.active {
+  color: var(--cpset-warning);
+}
+
+.cpset_no-results {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--cpset-text-muted);
+}
+
+.cpset_no-results i {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* --- CONTENT AREA --- */
+.cpset_content {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--cpset-bg);
+  box-sizing: border-box;
+}
+.cpset_content-header {
+  height: 60px;
+  background-color: var(--cpset-surface);
+  border-bottom: 1px solid var(--cpset-border);
+  /* display: flex; */
+  display:none ;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  flex-shrink: 0;
+}
+
+.cpset_header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cpset_header-left h1 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--cpset-text-primary);
+}
+
+.cpset_content-body {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: relative;
+  margin-bottom: 8rem;
+  scrollbar-width: none;
+  box-sizing: border-box;
+}
+
+.cpset_content-body::-webkit-scrollbar { width: 8px; }
+.cpset_content-body::-webkit-scrollbar-thumb { background: var(--cpset-border); border-radius: 4px; }
+
+/* --- LOADERS & STATES --- */
+.cpset_loading-placeholder, .cpset_error-placeholder {
+  padding: 40px;
+  text-align: center;
+  color: var(--cpset-text-muted);
+}
+
+.cpset_error-state, .cpset_empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--cpset-text-muted);
+  text-align: center;
+}
+
+.cpset_error-state i { 
+  font-size: 3rem; 
+  color: var(--cpset-danger); 
+  margin-bottom: 16px; 
+}
+
+.cpset_empty-state i { 
+  font-size: 3rem; 
+  color: var(--cpset-primary); 
+  margin-bottom: 16px; 
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  .cpset_mobile-toggle {
+    display: flex;
+  }
+  
+  .cpset_sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 280px !important; /* Override collapse width on mobile */
+    transform: translateX(-100%);
+    box-shadow: var(--cpset-shadow-lg);
+  }
+  
+  .cpset_center.cpset_mobile-open .cpset_sidebar {
+    transform: translateX(0);
+  }
+  
+  .cpset_content-header {
+    padding: 0 16px 0 64px; /* Space for mobile toggle */
+  }
+  
+  .cpset_content-body {
+    padding: 16px;
+  }
+}
+
+
+
+/* ==================== CATEGORY COLLAPSE STYLES ==================== */
+
+/* Make parent and group titles look clickable */
+.cpset_parent-title,
+.cpset_group-title {
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s;
+  /* justify-content: flex-start; */
+}
+
+.cpset_parent-title:hover,
+.cpset_group-title:hover {
+  background-color: var(--cpset-surface-hover);
+}
+
+/* The expand/collapse arrow icon */
+.cpset_expand-arrow {
+  margin-right: 8px;
+  font-size: 0.7rem;
+  color: var(--cpset-text-muted);
+  transition: transform 0.2s ease-in-out;
+  width: 10px;
+  text-align: center;
+}
+
+/* Rotate arrow when collapsed */
+.cpset_collapsed-arrow {
+  transform: rotate(-90deg);
+}
+
+/* Adjust folder icon margin in parent title */
+.cpset_parent-title .fa-folder {
+  margin-right: 8px;
+}
+
+/* Adjust spacing in group title for the arrow */
+.cpset_group-title .cpset_expand-arrow {
+  margin-left: 4px;
+}
+
+
+
+
+/* HIding teh full screen button on teh ai writer page 
+* As it doesnt work properly and get cuts by teh top wp -admin bar 
+* and the lfet side nav strip
+*/
+
+.caiwr_header_right .caiwr_collapse_fullscreen{
+  display: none !important;
+}
+
+/* HIding teh full screen button on teh ai writer page 
+* As it doesnt work properly and get cuts by teh top wp -admin bar 
+* and the lfet side nav strip
+*/
+
+
+
+/* addmeadia button fix  */
+.si_editor-body .add_media{
+  display: inline-flex !important;
+}
+
+
+
+/* ================================================================
+ * v8.3 FREE/PRO GATING — NAV LOCK INDICATOR
+ * ----------------------------------------------------------------
+ * Mirrors the SPA's .ccsp-sidebar__item.is-gated affordance: gated
+ * (Pro-only on a Free build) settings pages stay visible & clickable
+ * in the nav — they navigate to the fallback card — but get a lock
+ * glyph and a muted icon so the gating is obvious. In collapsed mode
+ * a small corner dot replaces the lock.
+ * ================================================================ */
+
+/* Muted icon on gated nav items */
+.cpset_nav-item.is-gated .cpset_nav-icon {
+    color: var(--cpset-text-muted);
+    opacity: 0.75;
+}
+
+/* The lock glyph (shown only when the sidebar is expanded) */
+.cpset_nav-lock {
+    flex: 0 0 auto;
+    margin-left: 8px;
+    color: var(--cpset-text-muted);
+    font-size: 11px;
+    opacity: 0.75;
+    transition: color 0.2s, opacity 0.2s;
+}
+
+.cpset_nav-item.is-gated:hover .cpset_nav-lock {
+    color: var(--cpset-warning);
+    opacity: 1;
+}
+
+/* Active gated item keeps the lock visible but tinted to the primary */
+.cpset_nav-item.is-gated.active .cpset_nav-lock {
+    color: var(--cpset-primary);
+    opacity: 1;
+}
+
+/* Hide the lock glyph when the sidebar is collapsed (corner dot below
+   takes over). Added as a standalone rule so the existing collapsed-
+   hide list above is not disturbed. */
+.cpset_center.cpset_collapsed .cpset_nav-lock {
+    display: none;
+}
+
+/* Collapsed sidebar: subtle corner dot on gated items */
+.cpset_center.cpset_collapsed .cpset_nav-item.is-gated::after {
+    content: '';
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--cpset-warning);
+    opacity: 0.85;
+    pointer-events: none;
+    z-index: 2;
+}
+
+
+/* ================================================================
+ * v8.3 FREE/PRO GATING — FALLBACK UPGRADE CARD
+ * ----------------------------------------------------------------
+ * The full-page "Pro only" upgrade card rendered in place of a
+ * gated settings page's real component (mirrors the SPA's
+ * .ccsp-freepro-fallback). It must look intentional and beautiful,
+ * not like an error.
+ *
+ * The signature "premium" gradient is indigo → purple
+ * (linear-gradient(135deg, #6366f1 → #a855f7)), carried by the top
+ * ring, the hero icon ring, the badge, the bullet checks and the
+ * CTA. It is defined locally on .cpset-freepro-fallback so it never
+ * depends on the SPA's --color-* tokens being present.
+ * ================================================================ */
+
+.cpset-freepro-fallback {
+    --cpset-fp-primary: #6366f1;
+    --cpset-fp-accent: #a855f7;
+    --cpset-fp-success: #10b981;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100%;
+    width: 100%;
+    padding: 48px 16px;
+    overflow: hidden;
+    box-sizing: border-box;
+    isolation: isolate; /* keep the ambient glow behind the card */
+}
+
+/* Ambient glow behind the card — soft indigo/purple radial blobs */
+.cpset-freepro-fallback__glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 640px;
+    height: 640px;
+    transform: translate(-50%, -50%);
+    border-radius: 9999px;
+    background:
+        radial-gradient(circle at 40% 40%, rgba(99, 102, 241, 0.16) 0%, rgba(99, 102, 241, 0) 60%),
+        radial-gradient(circle at 62% 62%, rgba(168, 85, 247, 0.16) 0%, rgba(168, 85, 247, 0) 60%);
+    filter: blur(8px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.cpset-freepro-fallback__card {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    background: var(--cpset-surface);
+    border: 1px solid var(--cpset-border);
+    border-radius: 18px;
+    box-shadow: var(--cpset-shadow-lg);
+    text-align: center;
+    padding: 36px 28px 28px;
+    overflow: hidden;
+    box-sizing: border-box;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    animation: cpsetFpFadeUp 0.5s ease both;
+}
+
+.cpset-freepro-fallback__card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px -8px rgba(99, 102, 241, 0.30), var(--cpset-shadow-lg);
+}
+
+/* Premium gradient ring across the top of the card */
+.cpset-freepro-fallback__card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg,
+        var(--cpset-fp-primary) 0%,
+        var(--cpset-fp-accent) 50%,
+        var(--cpset-fp-primary) 100%);
+}
+
+@keyframes cpsetFpFadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.cpset-freepro-fallback__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+/* Hero icon: gradient outer disc + soft inner tint + colored glyph,
+   with a glow. The ::after solid inner disc leaves a ~3px gradient
+   ring around the glyph. */
+.cpset-freepro-fallback__icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, var(--cpset-fp-primary) 0%, var(--cpset-fp-accent) 100%);
+    color: white;
+    font-size: 30px;
+    box-shadow: 0 8px 22px rgba(99, 102, 241, 0.35);
+}
+
+.cpset-freepro-fallback__icon::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg,
+        rgba(99, 102, 241, 0.12) 0%,
+        rgba(168, 85, 247, 0.12) 100%);
+    z-index: 0;
+}
+
+.cpset-freepro-fallback__icon i {
+    position: relative;
+    z-index: 1;
+}
+
+.cpset-freepro-fallback__badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 12px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, var(--cpset-fp-primary) 0%, var(--cpset-fp-accent) 100%);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.30);
+}
+
+.cpset-freepro-fallback__module {
+    color: var(--cpset-text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.cpset-freepro-fallback__headline {
+    margin: 0 0 12px;
+    font-size: clamp(18px, 4vw, 24px);
+    font-weight: 700;
+    color: var(--cpset-text-primary);
+    line-height: 1.25;
+}
+
+.cpset-freepro-fallback__desc {
+    margin: 0 auto 26px;
+    color: var(--cpset-text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 440px;
+}
+
+.cpset-freepro-fallback__bullets {
+    list-style: none;
+    margin: 0 auto 26px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+    max-width: 400px;
+}
+
+.cpset-freepro-fallback__bullet {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--cpset-text-secondary);
+    font-size: 14px;
+}
+
+/* Bullet check = gradient circle with a white check glyph */
+.cpset-freepro-fallback__bullet-icon {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, var(--cpset-fp-primary) 0%, var(--cpset-fp-accent) 100%);
+    color: #fff;
+    font-size: 11px;
+    box-shadow: 0 2px 6px rgba(99, 102, 241, 0.28);
+}
+
+.cpset-freepro-fallback__bullet-text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.cpset-freepro-fallback__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+/* Primary CTA — full premium gradient */
+.cpset-freepro-fallback__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 24px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--cpset-fp-primary) 0%, var(--cpset-fp-accent) 100%);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
+}
+
+.cpset-freepro-fallback__cta:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow: 0 9px 22px rgba(99, 102, 241, 0.45);
+}
+
+.cpset-freepro-fallback__cta:active {
+    transform: translateY(0);
+}
+
+/* Secondary "Back to Dashboard" — ghost button */
+.cpset-freepro-fallback__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border: 1px solid var(--cpset-border);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--cpset-text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.cpset-freepro-fallback__back:hover {
+    background: var(--cpset-surface-hover);
+    color: var(--cpset-text-primary);
+    border-color: var(--cpset-primary);
+    transform: translateY(-1px);
+}
+
+.cpset-freepro-fallback__back:active {
+    transform: translateY(0);
+}
+
+.cpset-freepro-fallback__footnote {
+    margin: 0;
+    color: var(--cpset-text-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Responsive — stack the buttons full-width on narrow screens */
+@media (max-width: 640px) {
+    .cpset-freepro-fallback { padding: 24px 12px; }
+    .cpset-freepro-fallback__card { padding: 28px 18px 22px; }
+    .cpset-freepro-fallback__icon { width: 60px; height: 60px; font-size: 26px; }
+    .cpset-freepro-fallback__actions { flex-direction: column; align-items: stretch; }
+    .cpset-freepro-fallback__cta,
+    .cpset-freepro-fallback__back { width: 100%; justify-content: center; }
+}

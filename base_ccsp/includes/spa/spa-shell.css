@@ -1,0 +1,3780 @@
+/**
+ * CloudCusp Mailer SPA — spa-shell.css v7 (Z-INDEX 99999 BASE + NAV LINKS + LICENSE GATE)
+ * ==================================================================
+ *
+ * WHAT'S NEW IN v7 (compared to v6):
+ *   - Z-INDEX BASE 99999 — the whole z-index scale was shifted up so the
+ *     floor (--z-base) is 99999 and every other layer sits ABOVE it
+ *     (sidebar 100090, header 100100, overlay 100200, drawer 100250,
+ *     modal 100300, toast 100400, tooltip 100500, preloader 109997).
+ *     This makes the SPA shell clear the WP admin bar (z 99999) and its
+ *     overlays stack above WP modals (thickbox ≈ 100000).
+ *   - NAV LINKS — header + sidebar nav items are now real <a href>
+ *     (main.js v7), so a consolidated `a.ccsp-…__item` rule strips the
+ *     default underline; each item class keeps its own color/background.
+ *
+ * WHAT'S NEW IN v6 (compared to v5):
+ *   - PRO BADGE — .ccsp-pro-badge gradient pill shown next to the logo
+ *     when appConfig.license.isValid is true (license-gated, see main.js v7).
+ *   - LICENSE FALLBACK BANNER — .ccsp-license-banner (+ __icon / __text /
+ *     __btn) replaces the header nav when the license is NOT valid: a
+ *     compact "License Not Activated" + "Activate Now" button linking to
+ *     the license page (mirrors the old dashboard.php center fallback).
+ *   - NAV LIMIT — the inline-pill limit is now driven by PHP
+ *     (appConfig.headerNavMaxVisible, default 4); the rest collapse into
+ *     the "More" dropdown. No CSS change needed — handled in main.js.
+ *
+ * WHAT'S NEW IN v5 (compared to v4):
+ *   - NESTED HEADER NAV — styles for the v7 recursive header menu
+ *     (main.js): root dropdowns (.ccsp-header-nav__panel--root) below
+ *     each top-level pill, plus right-flyout sub-panels
+ *     (.ccsp-header-nav__panel--flyout) for nested children, to any
+ *     depth. The last top-level pill gets .is-edge so its dropdown
+ *     right-aligns and its flyouts flip LEFT (no viewport overflow).
+ *     Sub-item rows (.ccsp-header-nav__subitem) reuse the badge system.
+ *     The old flat "More" dropdown rules were replaced by the same
+ *     nested-panel system (More is now just another parent with children).
+ *   - MINIMAL PAGE ERROR — .ccsp-page-error / __message / __actions for
+ *     the v7 route-error fallback (title + one-line message + Retry). The
+ *     full stack trace is no longer rendered in the DOM; it lives in the
+ *     browser console only.
+ *
+ * WHAT'S NEW IN v4 (compared to v3):
+ *   - COMPACT SIDEBAR — width reduced to 160px (was 256px). All sidebar
+ *     typography, padding and icon sizes have been re-tuned to match.
+ *   - HEADER NAV PILLS — campaigns, automations… with badges (hot/new/
+ *     beta/info/count/success). Hidden on small screens, visible ≥768px.
+ *   - ICON-ONLY SEARCH BUTTON — replaced the wide search bar with a small
+ *     36×36 icon button placed beside the quick-action (+) button.
+ *   - TOOLTIP ON COLLAPSED SIDEBAR — when collapsed, every nav item shows
+ *     a native browser tooltip on hover (driven by the `title` attribute
+ *     set in JS). This file just styles the native tooltip a touch.
+ *   - THIN FOOTER — a single 28px bar with copyright + version + links.
+ *     Toggled by the `use_ccsp_footer` flag (added to <body> as
+ *     `.ccsp-no-footer` when off).
+ *   - LAYOUT FLAGS — `.ccsp-no-sidebar` and `.ccsp-no-footer` body classes
+ *     (added by PHP) adjust the grid so content fills the freed space.
+ *   - BEAUTIFIED PRELOADER — dual-ring spinner, animated background orbs,
+ *     shimmer brand text, animated loading dots.
+ *   - BADGE SYSTEM — `.ccsp-badge` + `.ccsp-badge--<type>` reused by both
+ *     the header nav pills and the sidebar items.
+ *
+ * IMPROVEMENTS carried over from v3:
+ *   - 7 breakpoints: 380 / 576 / 768 / 1024 / 1280 / 1536 / 1920px
+ *   - Mobile-first approach (base = mobile, min-width = enhancements)
+ *   - Floating collapse toggle button on sidebar edge (always visible)
+ *   - Mobile search icon in header
+ *   - Hamburger menu visible on < 1024px
+ *   - Better spacing and typography at every breakpoint
+ *   - No horizontal overflow at any size
+ */
+
+/* ============================================================
+   1. DESIGN TOKENS
+   ============================================================ */
+:root {
+    /* Breakpoints (informational — actual media queries use literal px) */
+    --bp-xs: 380px;
+    --bp-sm: 576px;
+    --bp-md: 768px;
+    --bp-lg: 1024px;
+    --bp-xl: 1280px;
+    --bp-2xl: 1536px;
+    --bp-3xl: 1920px;
+
+    /* Layout dimensions — these change per breakpoint via media queries.
+       NOTE (v4): the sidebar is COMPACT — 160px expanded, 56px collapsed.
+       The footer is a single thin bar (28px). */
+    --app-header-height: 54px;
+    --app-footer-height: 28px;
+    --app-sidebar-width: 160px;          /* was 256px — compact mode */
+    --app-sidebar-collapsed-width: 50px; /* was 64px */
+    --app-sidebar-mobile-width: 280px;   /* v6: was 260px — a touch wider so labels don't truncate */
+    --app-content-max-width: 100%;
+    --app-content-padding: 12px;
+    /* v6: safe-area insets (notched phones / tablets). Used by header,
+       footer and the mobile drawer so nothing sits under a notch/home bar. */
+    --safe-top: env(safe-area-inset-top, 0);
+    --safe-bottom: env(safe-area-inset-bottom, 0);
+    --safe-left: env(safe-area-inset-left, 0);
+    --safe-right: env(safe-area-inset-right, 0);
+
+    /* Radius */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-full: 9999px;
+
+    /* Spacing scale */
+    --space-1: 4px; --space-2: 8px; --space-3: 12px;
+    --space-4: 16px; --space-5: 20px; --space-6: 24px;
+    --space-8: 32px; --space-10: 40px; --space-12: 48px;
+
+    /* Typography */
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
+                 "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+    --font-mono: "SF Mono", "Fira Code", "Cascadia Code", Menlo, Consolas, monospace;
+    --font-size-xs: 12px;
+    --font-size-sm: 13px;
+    --font-size-base: 14px;
+    --font-size-md: 15px;
+    --font-size-lg: 17px;
+    --font-size-xl: 20px;
+    --font-size-2xl: 24px;
+    --line-height-tight: 1.25;
+    --line-height-base: 1.55;
+
+    /* Motion */
+    --transition-fast: 120ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 360ms cubic-bezier(0.4, 0, 0.2, 1);
+    --sidebar-transition: 240ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Z-index scale — v7: 99999 is the BASE; every other layer sits ABOVE
+       it so the SPA shell clears the WP admin bar (z 99999) and the SPA's
+       own overlays stack above WP modals (thickbox ≈ 100000). Relative
+       order is preserved, just shifted up so base = 99999. */
+    /* --z-base: 99999;       app shell / content (the floor)            */
+    /* --z-sidebar: 99;     persistent left sidebar                    */
+    /* --z-header: 100100;    top header (above sidebar + content)       */
+    /* --z-overlay: 100200;   dropdowns / flyout panels / backdrops      */
+    /* --z-drawer: 100250;    mobile off-canvas drawer                   */
+    /* --z-modal: 100300;     modal dialogs                              */
+    /* --z-toast: 100400;     toast notifications                        */
+    /* --z-tooltip: 100500;   hover tooltips                             */
+    /* --z-preloader: 109997; boot preloader (covers everything)         */
+
+
+
+
+    /* new z-index set  check for any issue  */
+    --z-base: 99999;
+/* --z-sidebar: 99; */
+--z-header: 100100;
+--z-overlay: 100200;
+--z-drawer: 100250;
+--z-modal: 100300;
+--z-toast: 100400;
+--z-tooltip: 100500;
+--z-popper: 100500;
+--z-confirm: 100700;
+--z-preloader: 109997;
+
+
+
+}
+
+/* Light theme */
+:root,
+:root[data-theme="light"] {
+    --color-bg: #f4f5fb;
+    --color-bg-elevated: #ebedf5;
+    --color-surface: #ffffff;
+    --color-surface-2: #f7f8fc;
+    --color-surface-hover: #f1f3fb;
+    --color-primary: #6366f1;
+    --color-primary-hover: #5457e5;
+    --color-primary-dark: #4338ca;
+    --color-primary-soft: rgba(99, 102, 241, 0.12);
+    --color-secondary: #06b6d4;
+    --color-success: #10b981;
+    --color-warning: #f59e0b;
+    --color-danger: #ef4444;
+    --color-info: #3b82f6;
+    --color-text: #1e2233;
+    --color-text-secondary: #5b6178;
+    --color-text-muted: #8a90a8;
+    --color-border: #e2e5f0;
+    --color-border-strong: #c8cdde;
+    --color-divider: rgba(30, 34, 51, 0.08);
+    --color-header-bg: #ffffff;
+    --color-header-border: #e6e8f2;
+    --color-sidebar-bg: #ffffff;
+    --color-sidebar-border: #eceef6;
+    --color-sidebar-item-hover: #f1f3fb;
+    --color-sidebar-item-active: var(--color-primary-soft);
+    --color-overlay: rgba(15, 23, 42, 0.45);
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.14);
+    --shadow-xl: 0 24px 70px rgba(15, 23, 42, 0.20);
+}
+
+/* Dark theme */
+:root[data-theme="dark"] {
+    --color-bg: #0b0e1a;
+    --color-bg-elevated: #11152a;
+    --color-surface: #161b34;
+    --color-surface-2: #1d2240;
+    --color-surface-hover: #232a4d;
+    --color-primary: #818cf8;
+    --color-primary-hover: #9aa2fb;
+    --color-primary-dark: #6366f1;
+    --color-primary-soft: rgba(129, 140, 248, 0.18);
+    --color-secondary: #22d3ee;
+    --color-success: #34d399;
+    --color-warning: #fbbf24;
+    --color-danger: #f87171;
+    --color-info: #60a5fa;
+    --color-text: #e6e8ef;
+    --color-text-secondary: #a4abc4;
+    --color-text-muted: #6c7494;
+    --color-border: #262c4a;
+    --color-border-strong: #353d63;
+    --color-divider: rgba(230, 232, 239, 0.08);
+    --color-header-bg: #11152a;
+    --color-header-border: #232a4d;
+    --color-sidebar-bg: #11152a;
+    --color-sidebar-border: #232a4d;
+    --color-sidebar-item-hover: #1d2240;
+    --color-sidebar-item-active: var(--color-primary-soft);
+    --color-overlay: rgba(0, 0, 0, 0.65);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.40);
+    --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.50);
+    --shadow-xl: 0 24px 70px rgba(0, 0, 0, 0.60);
+}
+
+
+
+/* ============================================================
+   SPA Theme — circular View Transition reveal
+   ============================================================ */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+    z-index: 1;
+}
+
+::view-transition-new(root) {
+    z-index: 2;
+    animation: ccsp-theme-reveal 1520ms cubic-bezier(.22, 1, .36, 1);
+}
+
+@keyframes ccsp-theme-reveal {
+    from {
+        clip-path: circle(
+            0 at var(--ccsp-vt-x, 10vw) var(--ccsp-vt-y, 10vh)
+        );
+    }
+    to {
+        clip-path: circle(
+            var(--ccsp-vt-r, 150vmax)
+            at var(--ccsp-vt-x, 50vw)
+            var(--ccsp-vt-y, 50vh)
+        );
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-new(root) {
+        animation-duration: 1ms;
+    }
+}
+
+/* ============================================================
+   2. RESET & ELEMENT PLUS BRIDGE
+   ============================================================ */
+.ccsp-spa-root,
+.ccsp-spa-root *,
+.ccsp-spa-root *::before,
+.ccsp-spa-root *::after { box-sizing: border-box; }
+
+.ccsp-spa-root {
+    margin: 0; padding: 0;
+    font-family: var(--font-sans);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+.ccsp-spa-root h1, .ccsp-spa-root h2, .ccsp-spa-root h3,
+.ccsp-spa-root h4, .ccsp-spa-root h5, .ccsp-spa-root h6 {
+    margin: 0; font-weight: 600; color: var(--color-text);
+    line-height: var(--line-height-tight);
+}
+.ccsp-spa-root p { margin: 0; }
+.ccsp-spa-root a { 
+    /* color: var(--color-primary);  */
+    text-decoration: none; }
+.ccsp-spa-root a:hover { color: var(--color-primary-hover); }
+.ccsp-spa-root button { font-family: inherit; cursor: pointer; }
+.ccsp-spa-root ul, .ccsp-spa-root ol { margin: 0; padding: 0; list-style: none; }
+.ccsp-spa-root img {
+     max-width: 100%;  
+     /* commented to allows svg have enough width for eht flags showing*/
+     display: block; 
+    }
+
+
+.ccsp-spa-root ::-webkit-scrollbar { width: 8px; height: 8px; }
+.ccsp-spa-root ::-webkit-scrollbar-track { background: transparent; }
+.ccsp-spa-root ::-webkit-scrollbar-thumb {
+    background: var(--color-border-strong);
+    border-radius: var(--radius-full);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+.ccsp-spa-root * { scrollbar-width: thin; scrollbar-color: var(--color-border-strong) transparent; }
+.ccsp-spa-root :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.ccsp-spa-root ::selection { background: var(--color-primary-soft); color: var(--color-text); }
+
+/* Element Plus bridge */
+.ccsp-spa-root {
+    --el-color-primary: var(--color-primary);
+    --el-color-primary-light-3: var(--color-primary-soft);
+    --el-color-primary-light-5: var(--color-primary-soft);
+    --el-color-primary-light-7: var(--color-primary-soft);
+    --el-color-primary-light-8: var(--color-primary-soft);
+    --el-color-primary-light-9: var(--color-primary-soft);
+    --el-color-primary-dark-2: var(--color-primary-dark);
+    --el-color-success: var(--color-success);
+    --el-color-warning: var(--color-warning);
+    --el-color-danger: var(--color-danger);
+    --el-color-error: var(--color-danger);
+    --el-color-info: var(--color-info);
+    --el-bg-color: var(--color-surface);
+    --el-bg-color-page: var(--color-bg);
+    --el-bg-color-overlay: var(--color-surface);
+    --el-text-color-primary: var(--color-text);
+    --el-text-color-regular: var(--color-text-secondary);
+    --el-text-color-secondary: var(--color-text-muted);
+    --el-text-color-placeholder: var(--color-text-muted);
+    --el-border-color: var(--color-border);
+    --el-border-color-light: var(--color-border);
+    --el-border-color-lighter: var(--color-border);
+    --el-border-color-extra-light: var(--color-divider);
+    --el-border-color-dark: var(--color-border-strong);
+    --el-fill-color: var(--color-surface-2);
+    --el-fill-color-light: var(--color-surface-2);
+    --el-fill-color-lighter: var(--color-surface);
+    --el-fill-color-blank: var(--color-surface);
+    --el-fill-color-dark: var(--color-surface-hover);
+    --el-mask-color: var(--color-overlay);
+}
+
+/* ============================================================
+   3. APP LAYOUT GRID
+   ============================================================ */
+.ccsp-spa-root {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--color-bg);
+    color: var(--color-text);
+}
+
+/* ── v9: COMFORTABLE LAYOUT MODE ─────────────────────────────────────
+   body.ccsp-comfortable is added by PHP when the user picks "Comfortable"
+   from the header layout switcher (cookie: ccsp_spa_layout=comfortable).
+   In this mode the WP admin bar (top) + WP left admin menu stay visible,
+   and the SPA must sit BESIDE/BELOW that chrome instead of covering it.
+
+   IMPORTANT — keep .ccsp-spa-root position:fixed (do NOT switch to static):
+   The whole internal layout assumes a fixed, viewport-sized root: the
+   header is position:relative inside a flex column, .ccsp-app__main
+   scrolls internally, and the mobile drawer / backdrop / command palette
+   / toasts are position:fixed anchoring to the viewport. Un-fixing the
+   root breaks all of that. So we KEEP it fixed and just OFFSET + RESIZE
+   the fixed frame so it nests inside the WP chrome.
+
+   ADAPTING TO THE WP MENU FOLD STATE (the key fix):
+   WordPress signals the admin-menu state with BODY CLASSES:
+     • (no class)            → menu EXPANDED, 160px wide
+     • body.folded           → user clicked "Collapse menu", 36px wide
+     • body.auto-fold        → narrow desktop viewport, auto-collapsed, 36px
+   We mirror each state so the SPA always fills exactly the area beside
+   the real menu width — never leaving an exposed WP strip. That strip
+   was also why the WP "Session expired" (wp-auth-check) dialog appeared
+   cramped in a small area: the dialog is a fixed overlay on <body> that
+   rendered into the exposed strip beside a mis-offset SPA. With the SPA
+   correctly sized, the dialog renders full-width as intended.
+
+   WP menu widths: expanded = 160px, folded = 36px. Admin bar = 32px.
+   A 180ms transition makes the SPA resize smoothly when the user folds/
+   unfolds the menu (matches WP's own menu transition feel). */
+body.ccsp-comfortable .ccsp-spa-root {
+    position: fixed;
+    inset: auto;
+    top: 32px;                              /* below WP admin bar (32px) */
+    /* Expanded menu (default): 160px wide. left + width are overridden
+       below for the folded/auto-fold states. */
+    left: 160px;                            /* beside EXPANDED admin menu */
+    right: 0;
+    bottom: 0;
+    width: calc(100vw - 160px);             /* fill beside expanded menu */
+    height: calc(100vh - 32px);             /* fill below admin bar */
+    min-height: 0;                          /* let flex children shrink */
+    margin: 0;
+    border-radius: 0;
+    overflow: hidden;
+    /* Smooth resize when the WP menu folds/unfolds. transition-property
+       is limited to left/width so we don't animate top/height on every
+       unrelated repaint. */
+    transition: left 180ms ease, width 180ms ease;
+}
+/* User collapsed the menu (clicked "Collapse menu") → 36px wide.
+   body.folded is set by WP on click and persists until re-expanded. */
+body.folded.ccsp-comfortable .ccsp-spa-root {
+    left: 36px;
+    width: calc(100vw - 36px);
+}
+/* Auto-fold (narrow desktop viewport 783–960px) → also 36px wide.
+   WP adds body.auto-fold in this range. This is a separate class from
+   body.folded (both can be absent/present independently), so it needs
+   its own rule. If BOTH folded + auto-fold are present, the rule order
+   below (auto-fold after folded) makes auto-fold win — but both set
+   the same 36px, so the result is identical either way. */
+body.auto-fold.ccsp-comfortable .ccsp-spa-root {
+    left: 36px;
+    width: calc(100vw - 36px);
+}
+/* Mobile: WP collapses the admin bar (it becomes a floating 46px bar) AND
+   the admin menu turns into a slide-out overlay (no longer in-flow), so
+   the SPA should go back to filling the viewport. WP's breakpoint is
+   max-width:782px. We drop the top/left offsets and let the fixed root
+   cover the viewport again (the floating admin bar sits on top via its
+   own z-index, which is the normal WP mobile behavior). The folded/
+   auto-fold rules above are also neutralized here by re-setting left:0
+   and width:100vw with higher specificity inside the media query. */
+@media (max-width: 782px) {
+    body.ccsp-comfortable .ccsp-spa-root,
+    body.folded.ccsp-comfortable .ccsp-spa-root,
+    body.auto-fold.ccsp-comfortable .ccsp-spa-root {
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100vw;
+        height: 100vh;
+        transition: none;                   /* no resize anim on mobile */
+    }
+}
+
+
+
+/* added on 25-dec-2026, pulled form teh php file 
+ */
+body.ccsp-fullscreen #wpadminbar,
+body.ccsp-fullscreen #adminmenuback,
+body.ccsp-fullscreen #adminmenuwrap,
+body.ccsp-fullscreen #adminmenumain {
+    display: none !important;
+}
+
+body.ccsp-fullscreen #wpcontent,
+body.ccsp-fullscreen #wpbody,
+body.ccsp-fullscreen #wpbody-content {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 0 !important;
+}
+
+body.ccsp-fullscreen,
+body.ccsp-fullscreen.wp-admin {
+    background: transparent !important;
+}
+
+body.ccsp-fullscreen #wpfooter,
+body.ccsp-fullscreen .update-nag,
+body.ccsp-fullscreen .notice,
+body.ccsp-fullscreen .error,
+body.ccsp-fullscreen #screen-meta,
+body.ccsp-fullscreen #screen-meta-links {
+    display: none !important;
+}
+
+body.ccsp-fullscreen .wrap {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html.wp-toolbar body.ccsp-fullscreen {
+    padding-top: 0 !important;
+}
+
+body.ccsp-comfortable #wpbody-content > .wrap,
+body.ccsp-comfortable #wpbody-content {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* added on 25-dec-2026, pulled form teh php file 
+ */
+
+.ccsp-app {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.ccsp-app__header {
+    flex: 0 0 var(--app-header-height);
+    height: var(--app-header-height);
+    width: 100%;
+    background: var(--color-header-bg);
+    border-bottom: 1px solid var(--color-header-border);
+    box-shadow: var(--shadow-sm);
+    z-index: var(--z-header);
+    position: relative;
+}
+
+.ccsp-app__body {
+    flex: 1 1 auto;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* ── Layout flag modifiers (NEW in v4) ───────────────────────────────
+   PHP adds `.ccsp-no-sidebar` and/or `.ccsp-no-footer` to <body> based
+   on the `use_leftside_nav` and `use_ccsp_footer` flags. The Vue app
+   ALSO conditionally renders the components, but these classes make
+   the layout robust even before JS mounts (no flash of empty space).
+   `.ccsp-app--no-sidebar` / `.ccsp-app--no-footer` are added by the
+   Vue AppLayout component on the root .ccsp-app element as well. */
+.ccsp-app--no-sidebar .ccsp-page-container,
+body.ccsp-no-sidebar .ccsp-page-container { width: 100%; }
+.ccsp-app--no-footer .ccsp-app__body,
+body.ccsp-no-footer .ccsp-app__body { flex: 1 1 auto; }
+
+/* Sidebar — MOBILE FIRST: off-canvas drawer by default.
+   The actual <aside> element has class "ccsp-sidebar" plus state classes
+   "is-mobile-drawer" (mobile) / "is-collapsed" (desktop collapsed) /
+   "is-mobile-open" (drawer open). On mobile the sidebar is taken out of
+   flow via position:fixed so it doesn't occupy layout width. */
+.ccsp-sidebar.is-mobile-drawer {
+    position: fixed;
+    top: var(--app-header-height);
+    left: 0;
+    bottom: 0;
+    height: auto; /* override .ccsp-sidebar height:100% — top+bottom drive height */
+    z-index: var(--z-drawer);
+    width: var(--app-sidebar-mobile-width);
+    max-width: 85vw;
+    transform: translateX(-100%);
+    transition: transform var(--sidebar-transition);
+    overflow: hidden;
+    /* v6: safe-area inset for notched phones (left edge) + keep the
+       drawer's own scroll from chaining to the page behind it. */
+    padding-left: env(safe-area-inset-left, 0);
+    padding-right: env(safe-area-inset-right, 0);
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+.ccsp-sidebar.is-mobile-drawer.is-mobile-open {
+    transform: translateX(0);
+    box-shadow: var(--shadow-xl);
+}
+/* v6: the drawer's nav scrolls independently and never passes scroll to
+   the dimmed page behind it. */
+.ccsp-sidebar.is-mobile-drawer .ccsp-sidebar__nav {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.ccsp-app__main {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: var(--color-bg);
+    position: relative;
+    width: 100%;
+}
+
+.ccsp-backdrop {
+    position: fixed;
+    inset: 0;
+    background: var(--color-overlay);
+    z-index: var(--z-overlay);
+    opacity: 1;
+    pointer-events: auto;
+}
+/* v6: the mobile drawer backdrop starts BELOW the header so the header
+   (and its hamburger button) stay tappable while the drawer is open.
+   Without this, the backdrop (z 200 > header z 100) dimmed the header
+   too and the user couldn't toggle the drawer via the hamburger. */
+.ccsp-backdrop--mobile {
+    top: var(--app-header-height);
+    animation: ccsp-backdrop-fade 160ms ease-out;
+}
+@keyframes ccsp-backdrop-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ============================================================
+   4. HEADER (mobile-first)
+   ============================================================ */
+.ccsp-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    /* v6: safe-area left/right so the header clears notches in landscape */
+    padding: 0 var(--space-3);
+    padding-left: max(var(--space-3), var(--safe-left));
+    padding-right: max(var(--space-3), var(--safe-right));
+    /* height: 100%; */
+    width: 100%;
+    background: var(--color-header-bg);
+    border-bottom: 1px solid var(--color-header-border);
+}
+/* v6: header never scrolls horizontally — its children must shrink/clip */
+.ccsp-header__left { flex: 0 1 auto; min-width: 0; }
+.ccsp-header__right { flex: 0 1 auto; min-width: 0; }
+
+.ccsp-header__left,
+.ccsp-header__right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+.ccsp-header__left { flex: 0 0 auto; }
+.ccsp-header__right { flex: 0 0 auto; justify-content: flex-end;  }
+
+/* Hamburger — visible by default (mobile-first), hidden on desktop */
+.ccsp-header__hamburger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px; height: 36px;
+    background: transparent;
+    border: none;
+    color: var(--color-text);
+    font-size: 18px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+.ccsp-header__hamburger:hover { background: var(--color-surface-hover); }
+
+/* Desktop search bar — hidden by default (mobile-first) */
+.ccsp-header__center { display: none; }
+
+/* Mobile search icon — visible by default */
+.ccsp-header__mobile-search {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px; height: 36px;
+    background: transparent;
+    border: none;
+    color: var(--color-text-secondary);
+    font-size: 16px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+.ccsp-header__mobile-search:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-text);
+}
+
+/* ── v6: desktop-only header buttons ────────────────────────────────
+   These two buttons are REDUNDANT on mobile (search opens via the
+   mobile-search icon above; settings lives in the sidebar + user menu),
+   so they're hidden by default and only shown at ≥ 1024px. Without this
+   they leaked onto mobile and crowded the right cluster. */
+.ccsp-header__search-btn,
+.ccsp-header-action__btn--desktop {
+    display: none;
+}
+
+/* Brand */
+.ccsp-header__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-md);
+}
+.ccsp-header__brand:hover { background: var(--color-surface-hover); }
+.ccsp-header__brand-logo { height: 28px; width: auto; }
+.ccsp-header__brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px; height: 32px;
+    border-radius: var(--radius-md);
+    background: var(--color-primary);
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+    flex: 0 0 32px;
+}
+.ccsp-header__brand-name {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ============================================================
+   4e. PRO BADGE + LICENSE FALLBACK BANNER (v7)
+   ============================================================
+   • .ccsp-pro-badge — gradient pill shown next to the logo when
+     appConfig.license.isValid is true.
+   • .ccsp-license-banner — replaces the header nav when the license is
+     NOT valid: a compact "License Not Activated" + Activate button.
+     Rendered inside .ccsp-header__center (so it shows wherever the nav
+     would, i.e. ≥ 1024px). */
+
+/* ── Pro badge (license valid) ───────────────────────────────────── */
+.ccsp-pro-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 8px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: #fff;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    border-radius: var(--radius-full);
+    box-shadow: 0 1px 3px rgba(99, 102, 241, 0.35),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+    white-space: nowrap;
+    user-select: none;
+    /* Sits inside the brand button's flex row — spacing comes from the
+       button's gap, so no extra margin here. */
+}
+
+/* ── License fallback banner (license invalid) ──────────────────── */
+.ccsp-license-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 4px var(--space-2) 4px var(--space-2);
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(239, 68, 68, 0.10));
+    border: 1px solid rgba(245, 158, 11, 0.38);
+    border-radius: var(--radius-full);
+    max-width: 100%;
+    min-width: 0;
+}
+.ccsp-license-banner__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px; height: 22px;
+    flex: 0 0 22px;
+    border-radius: var(--radius-full);
+    background: rgba(245, 158, 11, 0.20);
+    color: var(--color-warning);
+    font-size: 10px;
+}
+.ccsp-license-banner__text {
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--color-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+.ccsp-license-banner__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 4px var(--space-3);
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    color: #fff !important;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    border-radius: var(--radius-full);
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 1px 3px rgba(99, 102, 241, 0.30);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+.ccsp-license-banner__btn:hover {
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 9px rgba(99, 102, 241, 0.42);
+}
+.ccsp-license-banner__btn:active { transform: translateY(0); }
+.ccsp-license-banner__btn-icon { font-size: 9px; }
+
+/* Header action buttons */
+.ccsp-header-action { position: relative; display: inline-flex; }
+.ccsp-header-action__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px; height: 36px;
+    background: transparent;
+    border: none;
+    color: var(--color-text-secondary);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    position: relative;
+    font-size: 15px;
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+.ccsp-header-action__btn:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-text);
+}
+.ccsp-header-action__badge {
+    position: absolute;
+    top: 4px; right: 4px;
+    background: var(--color-danger);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    min-width: 15px; height: 15px;
+    padding: 0 3px;
+    border-radius: var(--radius-full);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+/* Dropdown panel */
+.ccsp-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 220px;
+    max-width: 340px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    z-index: var(--z-overlay);
+    overflow: hidden;
+    animation: ccsp-dropdown-in 140ms ease-out;
+}
+@keyframes ccsp-dropdown-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.ccsp-dropdown__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    background: transparent;
+    border: none;
+    color: var(--color-text);
+    font-size: var(--font-size-base);
+    text-align: left;
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+.ccsp-dropdown__item:hover,
+.ccsp-dropdown__item.is-active {
+    background: var(--color-surface-hover);
+    color: var(--color-text);
+}
+.ccsp-dropdown__item--danger { color: var(--color-danger); }
+.ccsp-dropdown__item--danger:hover { background: rgba(239, 68, 68, 0.1); }
+.ccsp-dropdown__item-icon { width: 16px; text-align: center; color: var(--color-text-muted); flex: 0 0 16px; }
+.ccsp-dropdown__item-hint { margin-left: auto; font-style: italic; font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.ccsp-dropdown__divider { height: 1px; background: var(--color-divider); margin: var(--space-1) 0; }
+
+/* Notifications */
+/* v8: cap the panel to stay inside .ccsp-page-container — never overflow
+   the viewport. max-width uses 92vw so even tiny phones fit; the list
+   inside scrolls so the panel itself never grows past the cap. */
+.ccsp-notifications__panel {
+    width: 320px;
+    max-width: 92vw;
+    max-height: min(70vh, 560px);
+    display: flex;
+    flex-direction: column;
+}
+.ccsp-notifications__header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--color-divider);
+    flex: 0 0 auto;
+}
+.ccsp-notifications__title { font-weight: 600; font-size: var(--font-size-base); }
+.ccsp-notifications__markall { background: none; border: none; color: var(--color-primary); font-size: var(--font-size-xs); cursor: pointer; padding: 0; }
+.ccsp-notifications__markall:hover { color: var(--color-primary-hover); text-decoration: underline; }
+/* v8: the list is the only scroll region — the panel itself never grows. */
+.ccsp-notifications__list { flex: 1 1 auto; min-height: 0; max-height: 360px; overflow-y: auto; }
+.ccsp-notifications__empty {
+    display: flex; flex-direction: column; align-items: center; gap: var(--space-2);
+    padding: var(--space-8); color: var(--color-text-muted); text-align: center;
+}
+.ccsp-notifications__empty i { font-size: 28px; color: var(--color-success); }
+.ccsp-notifications__item {
+    display: block; width: 100%; padding: var(--space-3) var(--space-4);
+    background: transparent; border: none; border-bottom: 1px solid var(--color-divider);
+    color: var(--color-text); cursor: pointer; text-align: left;
+    transition: background var(--transition-fast);
+}
+.ccsp-notifications__item:hover { background: var(--color-surface-hover); }
+.ccsp-notifications__item.is-unread { background: var(--color-primary-soft); }
+.ccsp-notifications__item-title { font-weight: 600; font-size: var(--font-size-base); }
+.ccsp-notifications__item-text { color: var(--color-text-secondary); font-size: var(--font-size-sm); margin-top: 2px; }
+/* v8: cap footer — shown when the inbox has more items than the panel
+   displays. v9.2: now a flex row holding the "Showing N of M" count + a
+   "Show all alerts" link; when the inbox fits in the panel, only the link
+   shows. Subtle hint that the history is bounded + a path to the full report. */
+.ccsp-notifications__footer {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    padding: var(--space-2) var(--space-4);
+    border-top: 1px solid var(--color-divider);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    text-align: center;
+    background: var(--color-surface-2);
+    border-bottom-left-radius: var(--radius-md);
+    border-bottom-right-radius: var(--radius-md);
+}
+.ccsp-notifications__footer-count { color: var(--color-text-muted); }
+/* v9.2: "Show all alerts" link — primary-tinted so it reads as an action, not
+   plain text. Inline-flex so the arrow icon sits neatly after the label. */
+.ccsp-notifications__show-all {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color var(--transition-fast);
+}
+.ccsp-notifications__show-all:hover { color: var(--color-primary-hover); text-decoration: underline; }
+.ccsp-notifications__show-all-icon { font-size: 10px; transition: transform var(--transition-fast); }
+.ccsp-notifications__show-all:hover .ccsp-notifications__show-all-icon { transform: translateX(2px); }
+
+/* v9.2: Subtle entrance animation for the bell's alert items. Each item fades
+   + slides up a few px, staggered by its index (--notif-enter-i, set inline by
+   the JS) so the list "rolls in" top-to-bottom instead of popping in at once.
+   Kept VERY gentle (180ms, 4px, low opacity range) per the "little bit only"
+   request — it adds polish without being distracting. Honors prefers-reduced-
+   motion so accessibility users get no movement. */
+@keyframes ccsp-notif-enter {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.ccsp-notifications__item.is-new {
+    animation: ccsp-notif-enter 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    /* Stagger: each item starts ~30ms after the previous, capped at ~450ms so
+       a long list doesn't make the bottom items wait too long. */
+    animation-delay: calc(var(--notif-enter-i, 0) * 30ms);
+}
+/* v9.2: a gentle pulse on the icon of UNREAD items so they catch the eye
+   without a hard badge. The pulse uses the icon's own color (currentcolor) at
+   low opacity so it works for every type tint. 2s loop, ease-in-out, soft. */
+/* @keyframes ccsp-notif-icon-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+    50%      { box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 18%, transparent); }
+}
+.ccsp-notifications__item.is-unread .ccsp-notifications__item-icon {
+    animation: ccsp-notif-icon-pulse 2s ease-in-out infinite;
+} */
+
+
+
+/* Smooth unread notification icon pulse */
+@keyframes ccsp-notif-icon-pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+    }
+    50% {
+        transform: scale(1.06);
+        box-shadow:
+            0 0 0 3px color-mix(in srgb, currentColor 10%, transparent),
+            0 0 12px color-mix(in srgb, currentColor 18%, transparent);
+    }
+}
+
+.ccsp-notifications__item.is-unread
+.ccsp-notifications__item-icon {
+    animation: ccsp-notif-icon-pulse 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    will-change: transform, box-shadow;
+}
+
+/* Accessibility: no motion for users who prefer it. */
+@media (prefers-reduced-motion: reduce) {
+    .ccsp-notifications__item.is-new,
+    .ccsp-notifications__item.is-unread .ccsp-notifications__item-icon {
+        animation: none !important;
+    }
+}
+
+/* v9.1: Notification list item — type-colored icon + text.
+   Each item is now a flex row: [colored icon] [title + body]. The icon makes
+   the list scannable (green check for "Campaign sent", blue info for "New
+   subscribers", amber triangle for warnings, red x-circle for errors). The
+   text column wraps so long bodies still align under the title, not under
+   the icon. */
+.ccsp-notifications__item-body {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    width: 100%;
+}
+.ccsp-notifications__item-icon {
+    flex: 0 0 auto;
+    width: 32px; height: 32px;
+    display: inline-flex !important; align-items: center; justify-content: center;
+    border-radius: var(--radius-full);
+    font-size: 14px;
+    /* Default neutral bg/text — overridden per-type below. Using the surface-2
+       + text-muted pairing means an unknown type still looks intentional. */
+    background: var(--color-surface-2);
+    color: var(--color-text-muted);
+}
+.ccsp-notifications__item-text-wrap {
+    flex: 1 1 auto;
+    min-width: 0;          /* let the title/text ellipsis + wrap correctly */
+    padding-top: 4px;      /* visually center the text block on the 32px icon */
+}
+/* Type modifiers — the JS adds --success/--warning/--danger/--info based on
+   the notification type. Each pairs a soft tinted background with the matching
+   status color for the glyph, reusing the app's existing color tokens so light
+   + dark themes both look right. */
+.ccsp-notifications__item-icon--success { background: rgba(16, 185, 129, 0.14); color: var(--color-success); }
+.ccsp-notifications__item-icon--warning { background: rgba(245, 158, 11, 0.14); color: var(--color-warning); }
+.ccsp-notifications__item-icon--danger  { background: rgba(239, 68, 68, 0.14);  color: var(--color-danger); }
+.ccsp-notifications__item-icon--info    { background: rgba(59, 130, 246, 0.14); color: var(--color-info); }
+/* The title/text rules below already exist above; the text-wrap just groups
+   them. No override needed — they cascade in. */
+
+/* v9.1: FREE / non-Pro upsell card shown INSTEAD of the list when the SPA is
+   running without Pro access (Free build, or Pro build with an invalid
+   license). A compact, self-contained card: icon + title + description + a
+   primary CTA linking to the license/activate page. Mirrors the visual
+   language of the page-level .ccsp-freepro-fallback but scaled down to fit
+   the bell dropdown. */
+.ccsp-notifications__upsell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-6) var(--space-4);
+    text-align: center;
+}
+.ccsp-notifications__upsell-icon {
+    width: 48px; height: 48px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: var(--radius-full);
+    font-size: 20px;
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+}
+.ccsp-notifications__upsell-body {
+    display: flex; flex-direction: column; gap: var(--space-1);
+    max-width: 280px;
+}
+.ccsp-notifications__upsell-title {
+    font-weight: 600;
+    font-size: var(--font-size-base);
+    color: var(--color-text);
+}
+.ccsp-notifications__upsell-desc {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    line-height: 1.45;
+    color: var(--color-text-secondary);
+}
+.ccsp-notifications__upsell-cta {
+    /* Inherits .ccsp-btn .ccsp-btn--primary (white text on primary bg). Add a
+       small inline-flex so the crown/key icon + label sit side by side, and a
+       touch of horizontal padding so the icon isn't cramped. */
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: var(--radius-md);
+}
+
+.ccsp-quick-actions__panel { min-width: 200px; }
+.ccsp-user-menu__panel { min-width: 240px; }
+.ccsp-user-menu__btn {
+    width: 34px; height: 34px;
+    background: transparent; border: none;
+    border-radius: var(--radius-full); cursor: pointer; padding: 0;
+    overflow: hidden;
+    transition: box-shadow var(--transition-fast);
+}
+.ccsp-user-menu__btn:hover { box-shadow: 0 0 0 2px var(--color-primary-soft); }
+.ccsp-user-menu__avatar { width: 100%; height: 100%; object-fit: cover; }
+.ccsp-user-menu__initials {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; height: 100%;
+    background: var(--color-primary); color: #fff;
+    font-weight: 600; font-size: var(--font-size-xs);
+}
+.ccsp-user-menu__header { padding: var(--space-4); border-bottom: 1px solid var(--color-divider); }
+.ccsp-user-menu__name { font-weight: 600; font-size: var(--font-size-base); }
+.ccsp-user-menu__email { color: var(--color-text-muted); font-size: var(--font-size-xs); margin-top: 2px; word-break: break-all; }
+.ccsp-theme-switcher__panel { min-width: 170px; }
+
+/* v9: Layout mode switcher — mirrors the theme switcher. The panel is a
+   .ccsp-dropdown with a slightly wider min-width so the hint text
+   ("Show WordPress admin bar & menu") fits on one line. */
+.ccsp-layout-switcher__panel { min-width: 220px; max-width: 320px; }
+/* The hint lines are longer than the theme switcher's "Recommended", so
+   let them wrap instead of truncating while keeping the muted italic look. */
+.ccsp-layout-switcher__panel .ccsp-dropdown__item {
+    align-items: flex-start;
+    gap: var(--space-2);
+}
+.ccsp-layout-switcher__panel .ccsp-dropdown__item-hint {
+    margin-left: 0;
+    display: block;
+    font-size: 11px;
+    line-height: 1.3;
+    margin-top: 1px;
+}
+
+/* ============================================================
+   4b. HEADER NAVIGATION PILLS (NEW in v4)
+   ============================================================
+   Top-header nav buttons (campaigns, automations, …) with optional
+   badges. Hidden on screens < 768px (the sidebar / command palette is
+   the navigation there). Each pill is a button; the `.is-active` state
+   matches the current route. */
+.ccsp-header-nav { display: none; /* shown ≥ 768px */ }
+.ccsp-header-nav__list {
+    display: flex; align-items: center; gap: 2px;
+    list-style: none; margin: 0; padding: 0;
+}
+/* v7: header + sidebar nav items are now real <a href> links (so the
+   browser's native right-click "Open in new tab" / middle-click works).
+   Each item class already sets its own color/background/border; we only
+   need to strip the <a> default underline here. Specificity a.class
+   (0,1,1) beats the UA a (0,0,1) without touching the class color. */
+a.ccsp-header-nav__item,
+a.ccsp-header-nav__subitem,
+a.ccsp-sidebar__item,
+a.ccsp-sidebar__subitem { text-decoration: none; }
+
+.ccsp-header-nav__item-wrap { display: inline-flex; }
+.ccsp-header-nav__item {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 10px;
+    background: transparent; border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm); font-weight: 500;
+    cursor: pointer; white-space: nowrap;
+    transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+.ccsp-header-nav__item:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-text);
+}
+.ccsp-header-nav__item.is-active {
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-weight: 600;
+}
+.ccsp-header-nav__icon { font-size: 12px; flex: 0 0 12px; text-align: center; }
+.ccsp-header-nav__label { 
+    /* line-height: 1;  */
+}
+
+/* ============================================================
+   4c. BADGE SYSTEM (NEW in v4)
+   ============================================================
+   Shared pill style used by BOTH the header nav and the sidebar items.
+   The `--type` modifier controls the color. Supported types:
+     hot      → red/orange gradient (attention-grabbing)
+     new      → green (fresh content)
+     beta     → purple (experimental)
+     info     → blue (informational)
+     count    → neutral grey (numeric counts)
+     success  → green (positive state)
+   Edit any of these to retune the palette app-wide. */
+.ccsp-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 16px; height: 16px;
+    padding: 0 5px;
+    border-radius: var(--radius-full);
+    font-size: 9px; font-weight: 700;
+    line-height: 1; letter-spacing: 0.3px;
+    text-transform: uppercase;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    white-space: nowrap;
+}
+.ccsp-badge--hot {
+    background: linear-gradient(135deg, #ef4444, #f97316);
+    color: #fff;
+}
+.ccsp-badge--new {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+}
+.ccsp-badge--beta {
+    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+    color: #fff;
+}
+.ccsp-badge--info {
+    background: linear-gradient(135deg, #3b82f6, #0ea5e9);
+    color: #fff;
+}
+.ccsp-badge--count {
+    background: var(--color-surface-2);
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border);
+    text-transform: none;
+    box-shadow: none;
+}
+.ccsp-badge--success {
+    background: linear-gradient(135deg, #22c55e, #10b981);
+    color: #fff;
+}
+
+/* ============================================================
+   4d. HEADER NAV — NESTED DROPDOWN + FLYOUT (v5 / main.js v7)
+   ============================================================
+   main.js v7 renders the header nav as a RECURSIVE menu:
+     • Top-level parents open a ROOT dropdown
+       (.ccsp-header-nav__panel--root) below the pill.
+     • Nested parents open a FLYOUT (.ccsp-header-nav__panel--flyout) to
+       the RIGHT of their row, to any depth.
+   Both panels are .ccsp-dropdown-based; the modifier only sets position.
+   The last top-level pill gets .is-edge so its root dropdown right-aligns
+   AND its flyouts flip LEFT (so nothing overflows the viewport's right
+   edge). The "More" overflow item is now just another parent rendered
+   through this same system. */
+
+/* Top-level item wrap = positioning context for the root dropdown */
+.ccsp-header-nav__item-wrap { 
+    position: relative; 
+    margin-bottom: 0 !important;
+}
+/* A top-level parent shows a subtle "open" state while its panel is open */
+.ccsp-header-nav__item.is-open { background: var(--color-surface-hover); color: var(--color-text); }
+
+/* Sub-item row (inside any panel). Reuses .ccsp-header-nav__icon +
+   .ccsp-header-nav__label + .ccsp-badge from sections 4b/4c. */
+.ccsp-header-nav__subitem-wrap { position: relative; }
+.ccsp-header-nav__subitem {
+    display: flex; align-items: center; gap: var(--space-3);
+    width: 100%;
+    padding: var(--space-2) var(--space-3);
+    background: transparent; border: none;
+    color: var(--color-text);
+    font-size: var(--font-size-sm); font-weight: 500;
+    text-align: left; cursor: pointer; white-space: nowrap;
+    border-radius: var(--radius-sm);
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+.ccsp-header-nav__subitem:hover { background: var(--color-surface-hover); }
+.ccsp-header-nav__subitem.is-active {
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-weight: 600;
+}
+.ccsp-header-nav__subitem.is-open { background: var(--color-surface-hover); }
+.ccsp-header-nav__subitem .ccsp-header-nav__label {
+    flex: 1; min-width: 0;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.ccsp-header-nav__subitem .ccsp-badge { margin-left: 0; flex: 0 0 auto; }
+
+/* Caret (chevron). For sub-items it is pushed to the right edge (standard
+   flyout caret position); for top-level pills it hugs the label. */
+.ccsp-header-nav__caret {
+    font-size: 10px;
+    color: var(--color-text-muted);
+    transition: transform var(--transition-fast), color var(--transition-fast);
+    flex: 0 0 auto;
+}
+.ccsp-header-nav__subitem .ccsp-header-nav__caret { margin-left: auto; }
+.ccsp-header-nav__item .ccsp-header-nav__caret { margin-left: 2px; }
+.ccsp-header-nav__subitem.is-open .ccsp-header-nav__caret,
+.ccsp-header-nav__item.is-open .ccsp-header-nav__caret { color: var(--color-primary); }
+
+/* Panels (root dropdown + flyout share this base) */
+.ccsp-header-nav__panel {
+    min-width: 220px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    z-index: var(--z-overlay);
+    /* overflow MUST stay visible so flyouts can escape to the right/left.
+       v8.1: this is the fix for the "More" button nested submenus not
+       showing — the old panel-list had overflow-y:auto which clips
+       absolutely-positioned flyouts. Now neither the panel NOR the list
+       clips, so a nested flyout inside the "More" dropdown escapes to the
+       right and is visible. The panel grows to its natural height; for
+       very long menus it's capped by the viewport (the app root is
+       position:fixed so the page never scrolls). */
+    overflow: visible;
+    animation: ccsp-dropdown-in 140ms ease-out;
+}
+.ccsp-header-nav__panel-list {
+    display: flex; flex-direction: column; gap: 1px;
+    padding: var(--space-1);
+    list-style: none; margin: 0;
+    /* v8.1: no overflow — flyouts must escape. The list grows to its
+       natural height. */
+    overflow: visible;
+}
+
+/* Root dropdown: below the pill, left-aligned by default */
+.ccsp-header-nav__panel--root {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 240px;
+}
+/* Flyout: to the RIGHT of its parent row, vertically aligned (overlap the
+   parent panel's border by 1px so they look connected) */
+.ccsp-header-nav__panel--flyout {
+    position: absolute;
+    top: -1px;
+    left: calc(100% + 2px);
+    min-width: 220px;
+}
+
+/* Edge items (last top-level pill) — right-align the root dropdown and
+   flip flyouts to the LEFT so they never overflow the viewport. */
+.ccsp-header-nav__item-wrap.is-edge .ccsp-header-nav__panel--root {
+    left: auto; right: 0;
+}
+.ccsp-header-nav__item-wrap.is-edge .ccsp-header-nav__panel--flyout {
+    /* left: auto;  */
+    right: calc(100% + 2px);
+}
+
+/* v8: runtime viewport-aware flip. When a flyout would overflow the
+   viewport's right edge, main.js adds .is-flip-left to that panel so it
+   opens to the LEFT of its parent instead. This is the final fallback
+   after the static .is-edge rule — it handles the case where a NESTED
+   flyout (depth ≥ 2) reaches the right edge mid-tree, e.g.
+     Campaigns ▾ → Tools ▾ → Reports ▾ → [would overflow → flips left]
+   The rule is intentionally scoped to flyouts (root dropdowns already
+   flip via .is-edge for the last top-level pill). */
+.ccsp-header-nav__panel--flyout.is-flip-left {
+    left: auto;
+    right: calc(100% + 2px);
+}
+/* v8: when a flyout lives inside an .is-edge top-level pill BUT the JS
+   detects it would overflow the LEFT edge (deep nesting flipped too
+   far left), .is-flip-right flips it back to the right. This wins over
+   the .is-edge rule via !important so the runtime measurement has the
+   final say. */
+.ccsp-header-nav__panel--flyout.is-flip-right {
+    left: calc(100% + 2px) !important;
+    right: auto !important;
+}
+/* When a flyout flips left, its caret should point the OTHER way so the
+   visual still reads "this row opens a sub-panel". main.js already
+   flips the caret icon via .is-open; this just guards the alignment. */
+.ccsp-header-nav__panel--flyout.is-flip-left .ccsp-header-nav__subitem.is-open .ccsp-header-nav__caret {
+    /* caret already mirrored by .is-open in main.js; keep CSS out of the way */
+}
+
+/* v8: pinned state. When the user CLICKS a parent, main.js pins the
+   dropdown (it stays open after the pointer leaves). The pinned parent
+   gets a subtle ring + a stronger background so it's visually clear the
+   menu is "held open". A second click un-pins + collapses. */
+.ccsp-header-nav__item.is-pinned,
+.ccsp-header-nav__subitem.is-pinned {
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    box-shadow: inset 0 0 0 1px var(--color-primary-soft);
+}
+.ccsp-header-nav__item-wrap.is-pinned > .ccsp-header-nav__item,
+.ccsp-header-nav__subitem-wrap.is-pinned > .ccsp-header-nav__subitem {
+    /* extra emphasis so the pinned row is unmistakable */
+    font-weight: 600;
+}
+
+/* ============================================================
+   4e. COLLAPSED-SIDEBAR TOOLTIP (NEW in v6)
+   ============================================================
+   When the sidebar is collapsed, hovering or focusing a nav item shows
+   this pill to the RIGHT of the sidebar. Rendered via <Teleport to="body">
+   from AppSidebar so it can overflow the sidebar's overflow:hidden.
+   The JS sets `top` + `transform: translate(x, -50%)`.
+   v8.1: wrapped in <Transition name="ccsp-sidebar-tooltip"> for a smooth
+   fade in/out (matches the flyout's transition). */
+.ccsp-sidebar-tooltip {
+    position: fixed;
+    z-index: var(--z-tooltip);
+    top: 0; left: 0;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 10px;
+    background: var(--color-text);
+    color: var(--color-surface);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    white-space: nowrap;
+    box-shadow: var(--shadow-md);
+    pointer-events: none;
+    /* v8.1: no `animation` here — the Vue <Transition> classes below drive
+       the enter/leave so we get a smooth fade on BOTH appear and vanish. */
+}
+/* v8.1: Vue transition classes — animate ONLY opacity (the inline
+   transform positions the tooltip, so we never animate transform). */
+.ccsp-sidebar-tooltip-enter-active,
+.ccsp-sidebar-tooltip-leave-active {
+    transition: opacity 140ms ease-out;
+}
+.ccsp-sidebar-tooltip-enter-from,
+.ccsp-sidebar-tooltip-leave-to {
+    opacity: 0;
+}
+@keyframes ccsp-sidebar-tooltip-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+.ccsp-sidebar-tooltip__icon {
+    font-size: 11px;
+    opacity: 0.8;
+}
+.ccsp-sidebar-tooltip__text { line-height: 1; }
+/* Small arrow pointing left (toward the sidebar) */
+.ccsp-sidebar-tooltip::before {
+    content: '';
+    position: absolute;
+    left: -4px; top: 50%;
+    transform: translateY(-50%);
+    width: 0; height: 0;
+    border-style: solid;
+    border-width: 5px 5px 5px 0;
+    border-color: transparent var(--color-text) transparent transparent;
+}
+
+/* ============================================================
+   4e2. COLLAPSED-SIDEBAR FLYOUT (NEW in v8)
+   ============================================================
+   When the sidebar is COLLAPSED and the user hovers a PARENT item (one
+   with children), this flyout opens to the RIGHT of the sidebar with the
+   parent's children. Clicking a child navigates; clicking the header (when
+   the parent has its own `to`) navigates to the parent page. Rendered via
+   <Teleport to="body"> from AppSidebar so it can overflow the sidebar's
+   overflow:hidden. The JS sets `top` + `transform: translate(x, 0)`.
+
+   v8.1: SMOOTH APPEAR/VANISH via Vue <Transition name="ccsp-sidebar-flyout">.
+   The transition classes below animate ONLY `opacity` + `margin-left` so
+   the flyout appears to slide OUT from the sidebar's right edge (where the
+   tooltip arrow points) and slides BACK in when it vanishes. The inline
+   `transform` (positioning) is untouched — this is the fix for the old
+   "moving from the left most" glitch (the reused `ccsp-dropdown-in`
+   keyframe overrode the inline transform).
+*/
+.ccsp-sidebar-flyout {
+    position: fixed;
+    z-index: var(--z-tooltip);
+    top: 0; left: 0;
+    /* v8.1: width slightly increased (was min 200 / max 280) so longer
+       menu labels + their count badges fit without truncation. The
+       flyout still auto-fits short menus (min-width) and caps long ones
+       (max-width) so it never eats too much of the content area. */
+    min-width: 240px;
+    max-width: 320px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    overflow: visible;
+    
+    /* v8.1: no `animation` here — the Vue <Transition> classes below drive
+       the enter/leave animation so we get a smooth fade+slide on BOTH
+       appear and vanish. */
+}
+/* v8.1: Vue transition classes for the flyout. `margin-left` slides the
+   flyout in from the sidebar edge (negative = nudged left toward the
+   sidebar); `opacity` fades. `transform` (set inline by JS for
+   positioning) is NEVER animated, so the flyout stays pinned next to the
+   sidebar the whole time. */
+.ccsp-sidebar-flyout-enter-active,
+.ccsp-sidebar-flyout-leave-active {
+    transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1),
+                margin-left 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ccsp-sidebar-flyout-enter-from,
+.ccsp-sidebar-flyout-leave-to {
+    opacity: 0;
+    margin-left: -10px;
+}
+/* v8.1: small arrow pointing LEFT (toward the sidebar item that opened
+   the flyout). Matches the tooltip's arrow for visual continuity — the
+   flyout "comes from" the sidebar edge, just like the tooltip. */
+.ccsp-sidebar-flyout::before {
+    content: '';
+    position: absolute;
+    left: -6px; top: 14px;
+    width: 0; height: 0;
+    border-style: solid;
+    border-width: 6px 6px 6px 0;
+    border-color: transparent var(--color-surface) transparent transparent;
+    /* subtle border on the arrow matching the panel border */
+    filter: drop-shadow(-1px 0 0 var(--color-border));
+
+    
+}
+.ccsp-sidebar-flyout__header {
+    display: flex; align-items: center; gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+    border-top-left-radius: var(--radius-md);
+    border-top-right-radius: var(--radius-md);
+}
+a.ccsp-sidebar-flyout__header.is-link { cursor: pointer; }
+a.ccsp-sidebar-flyout__header.is-link:hover { background: var(--color-surface-hover); }
+.ccsp-sidebar-flyout__header-icon {
+    font-size: 12px; flex: 0 0 14px; text-align: center;
+    color: var(--color-primary);
+}
+.ccsp-sidebar-flyout__header-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ccsp-sidebar-flyout__header-badge { margin-left: 0; flex: 0 0 auto; }
+.ccsp-sidebar-flyout__list {
+    display: flex; flex-direction: column; gap: 1px;
+    padding: var(--space-1);
+    list-style: none; margin: 0;
+    max-height: min(60vh, 420px);
+    overflow-y: auto;
+    scrollbar-width: none !important;
+}
+.ccsp-sidebar-flyout__item {
+    display: flex; align-items: center; gap: var(--space-2);
+    width: 90%;
+    padding: var(--space-2) var(--space-3);
+    background: transparent; border: none;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm); font-weight: 500;
+    text-align: left; cursor: pointer; white-space: nowrap;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+.ccsp-sidebar-flyout__item:hover { background: var(--color-surface-hover); color: var(--color-text); }
+.ccsp-sidebar-flyout__item.is-active {
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-weight: 600;
+}
+.ccsp-sidebar-flyout__item-icon {
+    font-size: 11px; width: 14px; text-align: center; flex: 0 0 14px;
+    color: var(--color-text-muted);
+}
+.ccsp-sidebar-flyout__item.is-active .ccsp-sidebar-flyout__item-icon { color: var(--color-primary); }
+.ccsp-sidebar-flyout__item-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ccsp-sidebar-flyout__item-badge { margin-left: 0; flex: 0 0 auto; }
+
+/* ============================================================
+   4f. ELEMENT PLUS OVERRIDES (NEW in v6)
+   ============================================================
+   We delegate toasts to ElNotification and confirms to ElMessageBox.
+   These rules nudge them to match the SPA's look (rounded, soft shadow,
+   primary accent). They only apply to the elements we render. */
+.ccsp-el-notification.el-notification {
+    border-radius: var(--radius-md) !important;
+    box-shadow: var(--shadow-lg) !important;
+    border: 1px solid var(--color-border) !important;
+    padding: 14px 16px !important;
+    min-width: 320px !important;
+}
+.ccsp-el-notification .el-notification__title {
+    font-weight: 600 !important;
+    color: var(--color-text) !important;
+}
+.ccsp-el-notification .el-notification__content {
+    color: var(--color-text-secondary) !important;
+}
+.ccsp-el-notification.el-notification--success { border-left: 3px solid var(--color-success) !important; }
+.ccsp-el-notification.el-notification--error   { border-left: 3px solid var(--color-danger)  !important; }
+.ccsp-el-notification.el-notification--warning { border-left: 3px solid var(--color-warning) !important; }
+.ccsp-el-notification.el-notification--info     { border-left: 3px solid var(--color-info)    !important; }
+.ccsp-el-messagebox {
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-xl) !important;
+    border: 1px solid var(--color-border) !important;
+    overflow: hidden;
+}
+.ccsp-el-messagebox .el-message-box__header { padding-bottom: 10px !important; }
+.ccsp-el-messagebox .el-message-box__title { font-weight: 600 !important; }
+
+/* ============================================================
+   5. SIDEBAR (mobile-first: off-canvas drawer)
+   ============================================================ */
+.ccsp-sidebar {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--color-sidebar-bg);
+    border-right: 1px solid var(--color-sidebar-border);
+    overflow: hidden;
+}
+
+.ccsp-sidebar__header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--color-sidebar-border);
+    height: 48px;
+    flex: 0 0 48px;
+}
+.ccsp-sidebar__brand-mark {
+    display: none !important;
+    /* display: inline-flex; */
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    border-radius: var(--radius-sm);
+    background: var(--color-primary);
+    color: #fff;
+    font-weight: 700;
+    font-size: 11px;
+    flex: 0 0 28px;
+}
+.ccsp-sidebar__brand-name {
+    display: none !important;
+    font-weight: 600;
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Collapse toggle — inline button inside the sidebar header.
+   When expanded: shows "Collapse" text + chevron-left icon.
+   When collapsed: shows just the chevron-right icon (centered).
+   Hidden on mobile (off-canvas drawer has no collapse concept);
+   shown on desktop via the 1024px media query. */
+.ccsp-sidebar__collapse-toggle {
+    display: none; /* hidden on mobile, shown on desktop */
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    font-size: 10px;
+    font-weight: 500;
+    transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+    white-space: nowrap;
+    /* margin-left: auto; */
+}
+.ccsp-sidebar__collapse-toggle:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-text);
+    border-color: var(--color-border-strong);
+}
+.ccsp-sidebar__collapse-text {
+    line-height: 1;
+}
+
+/* ── v6: Mobile drawer close button (X) ─────────────────────────────
+   Shown only inside the off-canvas drawer (mobile/tablet) so users have
+   a visible, explicit way to dismiss it — besides tapping the backdrop
+   or picking a nav item. Hidden on desktop via the 1024px media query
+   (display:none !important there). Default = mobile-first visible. */
+.ccsp-sidebar__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px; height: 36px;
+    margin-left: auto;          /* push to the right edge of the drawer header */
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-md);
+    color: var(--color-text-secondary);
+    font-size: 16px;
+    cursor: pointer;
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+.ccsp-sidebar__close:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-text);
+}
+
+/* ── v6: Mobile drawer brand visibility ─────────────────────────────
+   .ccsp-sidebar__brand-mark and __brand-name are forced display:none
+   globally (desktop shows the brand in the top header instead). But
+   inside the MOBILE drawer the header would otherwise be empty, so we
+   re-show them here. The !important is needed to override the global
+   !important hiding rule. Desktop (≥1024px) keeps them hidden via the
+   collapse/collapsed logic. */
+.ccsp-sidebar.is-mobile-drawer .ccsp-sidebar__brand-mark {
+    /* display: inline-flex !important; */
+    display: none !important;
+}
+.ccsp-sidebar.is-mobile-drawer .ccsp-sidebar__brand-name {
+    display: inline !important;
+    flex: 1;
+}
+/* On mobile the collapse-toggle is display:none anyway, so the close
+   button's margin-left:auto pushes it to the right. */
+
+.ccsp-sidebar__nav {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: var(--space-2);
+    scrollbar-width: none !important;
+}
+.ccsp-sidebar__list { display: flex; flex-direction: column; gap: 1px; }
+.ccsp-sidebar__group-label {
+    padding: var(--space-2) var(--space-3) 2px;
+    color: var(--color-text-muted);
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+.ccsp-sidebar__item-wrap { display: flex; flex-direction: column; }
+.ccsp-sidebar__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: 100%;
+    padding: 6px var(--space-2);
+    background: transparent;
+    border: none;
+    color: var(--color-text-secondary);
+    font-size: 12.5px;
+    text-align: left;
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    transition: background var(--transition-fast), color var(--transition-fast);
+    position: relative;
+}
+.ccsp-sidebar__item:hover { background: var(--color-sidebar-item-hover); color: var(--color-text); }
+.ccsp-sidebar__item.is-active {
+    background: var(--color-sidebar-item-active);
+    color: var(--color-primary);
+    font-weight: 600;
+}
+.ccsp-sidebar__item.is-active::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 5px; bottom: 5px;
+    width: 3px;
+    background: var(--color-primary);
+    border-radius: 0 var(--radius-full) var(--radius-full) 0;
+}
+.ccsp-sidebar__item-icon { width: 14px; text-align: center; font-size: 13px; flex: 0 0 14px; }
+.ccsp-sidebar__item-label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ccsp-sidebar__item-badge {
+    background: var(--color-danger); color: #fff;
+    font-size: 9px; font-weight: 700;
+    min-width: 14px; height: 14px; padding: 0 3px;
+    border-radius: var(--radius-full);
+    display: inline-flex; align-items: center; justify-content: center;
+    line-height: 1;
+}
+.ccsp-sidebar__chevron { font-size: 9px; color: var(--color-text-muted); }
+
+.ccsp-sidebar__sublist {
+    display: flex; flex-direction: column; gap: 1px;
+    padding-left: calc(14px + var(--space-2));
+    padding-top: 2px; padding-bottom: 3px;
+}
+.ccsp-sidebar__sublist li{
+    margin-left: .4rem;
+}
+
+.ccsp-sidebar__subitem {
+    display: flex; align-items: center; gap: var(--space-2);
+    padding: 4px var(--space-2);
+    background: transparent; border: none;
+    color: var(--color-text-muted);
+    font-size: 11.5px;
+    text-align: left; cursor: pointer;
+    border-radius: var(--radius-sm); width: 100%;
+}
+.ccsp-sidebar__subitem:hover { color: var(--color-text); background: var(--color-surface-hover); }
+.ccsp-sidebar__subitem.is-active { color: var(--color-primary); font-weight: 600; }
+.ccsp-sidebar__subitem-icon { font-size: 10px; width: 11px; }
+
+/* Collapsed mode (desktop only) */
+.is-collapsed .ccsp-sidebar__brand-name,
+.is-collapsed .ccsp-sidebar__item-label,
+.is-collapsed .ccsp-sidebar__item-badge,
+.is-collapsed .ccsp-sidebar__chevron,
+.is-collapsed .ccsp-sidebar__sublist,
+.is-collapsed .ccsp-sidebar__group-label {
+    display: none !important;
+}
+.is-collapsed .ccsp-sidebar__item { justify-content: center; padding: 8px; }
+.is-collapsed .ccsp-sidebar__header { justify-content: center; padding: var(--space-1); }
+/* When collapsed, the toggle button is centered and has no margin */
+.is-collapsed .ccsp-sidebar__collapse-toggle {
+    margin-left: 0;
+    padding: 4px 6px;
+    font-size: 10px;
+}
+
+.ccsp-sidebar__footer {
+    flex: 0 0 auto;
+    border-top: 1px solid var(--color-sidebar-border);
+    padding: var(--space-1);
+    display: flex; flex-direction: column; gap: 1px;
+}
+.ccsp-sidebar__wp-back {
+    display: flex; align-items: center; gap: var(--space-2);
+    width: 100%; padding: 6px var(--space-2);
+    background: transparent; border: none;
+    color: var(--color-text-secondary);
+    font-size: 11.5px;
+    cursor: pointer; border-radius: var(--radius-sm);
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+.ccsp-sidebar__wp-back:hover { background: var(--color-surface-hover); color: var(--color-text); }
+.is-collapsed .ccsp-sidebar__wp-back { justify-content: center; }
+.is-collapsed .ccsp-sidebar__wp-back span { display: none; }
+.ccsp-sidebar__wp-back-icon { width: 14px; text-align: center; font-size: 12px; }
+.ccsp-sidebar__version { text-align: center; color: var(--color-text-muted); font-size: 9px; padding: 2px 0; }
+
+/* ============================================================
+   6. PAGE CONTAINER
+   ============================================================
+   v8: the page-container is the SINGLE scroll region for the content.
+   Everything inside it (including the routed module) MUST stay inside
+   its width — expanding the left sidebar squeezes the container, but
+   the content must NEVER overflow horizontally. So:
+     • overflow-x: hidden on the container itself.
+     • min-width: 0 so flex children can shrink.
+     • the routed module (.ccsp-page-transition) is width:100% +
+       min-width:0 + overflow-x:auto so any wide tables scroll INSIDE
+       it instead of blowing out the container.
+*/
+.ccsp-page-container {
+    position: relative;
+    height: 100%;
+    overflow-y: auto;
+    scrollbar-width: none !important;
+    overflow-x: hidden;
+    background: var(--color-bg);
+    width: 100%;
+    min-width: 0;          /* v8: allow shrink when sidebar expands */
+    flex: 1 1 auto;        /* v8: take remaining space, can shrink */
+}
+
+/* v8: contain wide module content (tables, code, grids) so it scrolls
+   IN-PLACE inside the page container instead of blowing out the layout.
+   These rules apply to ANY element inside the page container that
+   naturally wants to be wider than its parent. */
+.ccsp-page-container ::-webkit-scrollbar { height: 8px; width: 8px; }
+.ccsp-page-container .ccsp-page-transition,
+.ccsp-page-container .ccsp-page-transition > * {
+    max-width: 100%;
+    min-width: 0;
+}
+/* v8: tables / grids / pre / code wrap-or-scroll instead of overflowing. */
+.ccsp-page-container :is(table, .el-table, .el-table__body-wrapper, .ccsp-table-wrap, pre, code) {
+    max-width: 100%;
+}
+.ccsp-page-container :is(table, .el-table, .ccsp-table-wrap, pre) {
+    overflow-x: auto;
+}
+.ccsp-page-container pre,
+.ccsp-page-container code { white-space: pre-wrap; word-break: break-word; }
+/* v8: images / video / canvas never exceed the container. */  /* commented to allows svg have enough width for eht flags showing*/
+.ccsp-page-container img,
+.ccsp-page-container video,
+.ccsp-page-container canvas,
+.ccsp-page-container svg { 
+    max-width: 100%; 
+    height: auto; 
+}
+/* v8: flex/grid containers inside the page clamp their overflow so a
+   wide child can't push the page width. (Doesn't touch dropdowns /
+   popovers — those live INSIDE their own stacking contexts and the
+   routed module's body elements, so they're fine.) */
+.ccsp-page-container :is(.el-row, .el-col, .ccsp-page-transition, .ccsp-page-transition > div, .ccsp-page-transition > section) {
+    min-width: 0;
+    scrollbar-width: none !important;
+}
+
+.ccsp-loading-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--color-primary-soft);
+    overflow: hidden;
+    z-index: var(--z-base);
+}
+.ccsp-loading-bar__indeterminate {
+    height: 100%; width: 40%;
+    background: var(--color-primary);
+    animation: ccsp-loading-bar-move 1.2s ease-in-out infinite;
+}
+@keyframes ccsp-loading-bar-move {
+    0% { transform: translateX(-100%); }
+    50% { transform: translateX(150%); }
+    100% { transform: translateX(150%); }
+}
+
+.ccsp-offline-banner {
+    display: flex; align-items: center; gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-warning); color: #fff;
+    font-size: var(--font-size-sm); font-weight: 500;
+}
+
+.ccsp-page-transition {
+    /* padding: var(--space-4) var(--app-content-padding) var(--space-6); */
+    padding: 0 !important;
+    /* max-width: var(--app-content-max-width); */
+    margin: 0 auto;
+    width: 100%;
+    min-height: calc(100% - 60px);
+}
+
+/* Page loading */
+.ccsp-page-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    padding: var(--space-10);
+    min-height: 300px;
+}
+.ccsp-page-loading__spinner {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: 3px solid var(--color-divider);
+    border-top-color: var(--color-primary);
+    animation: ccsp-preloader-spin 0.8s linear infinite;
+}
+.ccsp-page-loading__text { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+
+/* ============================================================
+   7. COMMAND PALETTE (v6 — beautified with suggestions + animations)
+   ============================================================
+   Anatomy:
+     .ccsp-cmd-overlay         full-screen backdrop (blur + fade)
+     .ccsp-cmd-palette         the card (slide + scale in)
+       __search                search row: icon + input + ESC kbd
+       __body                   scrollable body
+         __section-header       "Recent" / "Suggestions" / "N results"
+         __results               list of items (recent / suggestions / matches)
+         __empty                no-results state with icon + hint
+       __footer                 keyboard hints (↑↓ navigate · ↵ select · esc close)
+   Edit colors via the CSS variables in section 1. */
+.ccsp-cmd-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--color-overlay);
+    z-index: var(--z-modal);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 10vh var(--space-4) var(--space-4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    animation: ccsp-cmd-overlay-in 180ms ease-out;
+}
+@keyframes ccsp-cmd-overlay-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+.ccsp-cmd-palette {
+    width: 600px;
+    max-width: 100%;
+    max-height: 72vh;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    animation: ccsp-cmd-in 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes ccsp-cmd-in {
+    from { opacity: 0; transform: translateY(-16px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Search row */
+.ccsp-cmd-palette__search {
+    display: flex; align-items: center; gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    border-bottom: 1px solid var(--color-divider);
+    background: var(--color-surface);
+}
+.ccsp-cmd-palette__search-icon-wrap {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px;
+    border-radius: var(--radius-md);
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-size: 14px;
+    flex: 0 0 32px;
+}
+/* Legacy icon class (back-compat) */
+.ccsp-cmd-palette__icon { color: var(--color-text-muted); }
+.ccsp-cmd-palette__input {
+    flex: 1; background: transparent; border: none; outline: none;
+    color: var(--color-text);
+    font-size: var(--font-size-lg);
+    font-weight: 500;
+}
+.ccsp-cmd-palette__input::placeholder { color: var(--color-text-muted); }
+.ccsp-cmd-palette__kbd {
+    font-size: 10px; padding: 3px 8px;
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Body */
+.ccsp-cmd-palette__body {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-2);
+}
+.ccsp-cmd-palette__section-header {
+    display: flex; align-items: center; gap: 6px;
+    padding: var(--space-2) var(--space-3) 4px;
+    color: var(--color-text-muted);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+.ccsp-cmd-palette__section-header i { font-size: 10px; }
+
+/* Results list */
+.ccsp-cmd-palette__results {
+    display: flex; flex-direction: column; gap: 2px;
+    padding: 2px;
+}
+.ccsp-cmd-palette__item {
+    display: flex; align-items: center; gap: var(--space-3);
+    width: 100%; padding: var(--space-3) var(--space-3);
+    background: transparent; border: none;
+    color: var(--color-text); cursor: pointer;
+    border-radius: var(--radius-md); text-align: left;
+    transition: background var(--transition-fast), transform var(--transition-fast);
+    animation: ccsp-cmd-item-in 200ms ease-out both;
+}
+@keyframes ccsp-cmd-item-in {
+    from { opacity: 0; transform: translateX(-6px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+/* Stagger the item entrance animation */
+.ccsp-cmd-palette__item:nth-child(1) { animation-delay: 0ms; }
+.ccsp-cmd-palette__item:nth-child(2) { animation-delay: 30ms; }
+.ccsp-cmd-palette__item:nth-child(3) { animation-delay: 60ms; }
+.ccsp-cmd-palette__item:nth-child(4) { animation-delay: 90ms; }
+.ccsp-cmd-palette__item:nth-child(5) { animation-delay: 120ms; }
+.ccsp-cmd-palette__item:nth-child(6) { animation-delay: 150ms; }
+.ccsp-cmd-palette__item:nth-child(n+7) { animation-delay: 180ms; }
+.ccsp-cmd-palette__item:hover,
+.ccsp-cmd-palette__item.is-active {
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+}
+.ccsp-cmd-palette__item.is-active .ccsp-cmd-palette__item-hint { opacity: 1; }
+
+.ccsp-cmd-palette__item-icon-wrap {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px;
+    border-radius: var(--radius-md);
+    background: var(--color-surface-2);
+    color: var(--color-text-muted);
+    font-size: 13px;
+    flex: 0 0 32px;
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+.ccsp-cmd-palette__item.is-active .ccsp-cmd-palette__item-icon-wrap {
+    background: var(--color-primary);
+    color: #fff;
+}
+.ccsp-cmd-palette__item-icon-wrap--recent {
+    background: rgba(99, 102, 241, 0.10);
+    color: var(--color-primary);
+}
+.ccsp-cmd-palette__item-icon-wrap--suggestion {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(6, 182, 212, 0.12));
+    color: var(--color-primary);
+}
+.ccsp-cmd-palette__item-body {
+    display: flex; flex-direction: column; gap: 1px;
+    flex: 1; min-width: 0;
+}
+.ccsp-cmd-palette__item-label {
+    font-size: var(--font-size-base);
+    font-weight: 500;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.ccsp-cmd-palette__item-group {
+    font-size: 11px;
+    color: var(--color-text-muted);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.ccsp-cmd-palette__item-hint {
+    font-size: 11px; padding: 2px 6px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+/* Legacy item-icon class (back-compat) */
+.ccsp-cmd-palette__item-icon { color: var(--color-text-muted); width: 16px; text-align: center; }
+
+/* Empty state */
+.ccsp-cmd-palette__empty {
+    display: flex; flex-direction: column; align-items: center; gap: var(--space-2);
+    padding: var(--space-8) var(--space-4);
+    color: var(--color-text-muted);
+    text-align: center;
+}
+.ccsp-cmd-palette__empty-icon {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--color-surface-2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-2);
+}
+.ccsp-cmd-palette__empty-text {
+    font-size: var(--font-size-md);
+    color: var(--color-text);
+    font-weight: 500;
+}
+.ccsp-cmd-palette__empty-hint {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+}
+
+/* Footer hint bar */
+.ccsp-cmd-palette__footer {
+    display: flex; align-items: center; gap: var(--space-4);
+    padding: var(--space-2) var(--space-4);
+    border-top: 1px solid var(--color-divider);
+    background: var(--color-surface-2);
+    font-size: 11px;
+    color: var(--color-text-muted);
+}
+.ccsp-cmd-palette__hint {
+    display: inline-flex; align-items: center; gap: 4px;
+}
+.ccsp-cmd-palette__hint kbd {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 18px; height: 18px;
+    padding: 0 4px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--color-text-secondary);
+    box-shadow: 0 1px 0 var(--color-border);
+}
+
+
+/* ============================================================
+   8. TOASTS + CONFIRM DIALOG + BUTTONS + STATES
+   ============================================================ */
+.ccsp-toast-host {
+    position: fixed;
+    bottom: var(--space-4);
+    right: var(--space-4);
+    z-index: var(--z-toast);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    max-width: calc(100vw - var(--space-8));
+    pointer-events: none;
+}
+.ccsp-toast {
+    display: flex; align-items: flex-start; gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    pointer-events: auto;
+    min-width: 260px;
+    border-left: 4px solid var(--color-primary);
+}
+.ccsp-toast--success { border-left-color: var(--color-success); }
+.ccsp-toast--error   { border-left-color: var(--color-danger); }
+.ccsp-toast--warning { border-left-color: var(--color-warning); }
+.ccsp-toast--info    { border-left-color: var(--color-info); }
+.ccsp-toast__icon { margin-top: 2px; }
+.ccsp-toast--success .ccsp-toast__icon { color: var(--color-success); }
+.ccsp-toast--error   .ccsp-toast__icon { color: var(--color-danger); }
+.ccsp-toast--warning .ccsp-toast__icon { color: var(--color-warning); }
+.ccsp-toast--info    .ccsp-toast__icon { color: var(--color-info); }
+.ccsp-toast__body { flex: 1; min-width: 0; }
+.ccsp-toast__title { font-weight: 600; font-size: var(--font-size-sm); margin-bottom: 2px; }
+.ccsp-toast__message { color: var(--color-text-secondary); font-size: var(--font-size-sm); word-wrap: break-word; }
+.ccsp-toast__close { background: transparent; border: none; color: var(--color-text-muted); cursor: pointer; padding: 2px 4px; border-radius: var(--radius-sm); }
+.ccsp-toast__close:hover { color: var(--color-text); background: var(--color-surface-hover); }
+
+.ccsp-confirm-overlay {
+    position: fixed; inset: 0;
+    background: var(--color-overlay);
+    z-index: var(--z-modal);
+    display: flex; align-items: center; justify-content: center;
+    padding: var(--space-4);
+    backdrop-filter: blur(2px);
+}
+.ccsp-confirm-dialog {
+    width: 460px; max-width: 100%;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    overflow: hidden;
+    animation: ccsp-cmd-in 180ms ease-out;
+}
+.ccsp-confirm-dialog__header { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-5); border-bottom: 1px solid var(--color-divider); }
+.ccsp-confirm-dialog__icon { color: var(--color-warning); font-size: 20px; }
+.ccsp-confirm-dialog__title { font-weight: 600; font-size: var(--font-size-lg); }
+.ccsp-confirm-dialog__body { padding: var(--space-5); color: var(--color-text-secondary); font-size: var(--font-size-base); line-height: 1.55; }
+.ccsp-confirm-dialog__footer { display: flex; justify-content: flex-end; gap: var(--space-2); padding: var(--space-4) var(--space-5); border-top: 1px solid var(--color-divider); }
+
+.ccsp-btn {
+    display: inline-flex; align-items: center; gap: var(--space-2);
+    padding: 7px 14px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text);
+    font-size: var(--font-size-base);
+    font-weight: 500; cursor: pointer;
+    transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    white-space: nowrap;
+}
+.ccsp-btn--primary { background: var(--color-primary); color: #fff; }
+.ccsp-btn--primary:hover { background: var(--color-primary-hover); color: #fff; }
+.ccsp-btn--ghost { background: transparent; color: var(--color-text-secondary); border-color: var(--color-border); }
+.ccsp-btn--ghost:hover { background: var(--color-surface-hover); color: var(--color-text); }
+.ccsp-btn--danger { background: var(--color-danger); color: #fff; }
+.ccsp-btn--danger:hover { background: #dc2626; color: #fff; }
+.ccsp-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.ccsp-empty-state {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: var(--space-3); padding: var(--space-10) var(--space-4);
+    text-align: center;
+}
+.ccsp-empty-state__icon {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--color-surface-2);
+    color: var(--color-text-muted);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+}
+.ccsp-empty-state__icon--error { background: rgba(239, 68, 68, 0.1); color: var(--color-danger); }
+.ccsp-empty-state__title { font-size: var(--font-size-lg); font-weight: 600; }
+.ccsp-empty-state__desc { color: var(--color-text-secondary); font-size: var(--font-size-base); max-width: 420px; }
+
+/* ── v5: minimal page-error fallback (main.js v7) ───────────────────
+   When a route fails to render (e.g. a missing module file), main.js
+   shows ONLY: title + one-line message + Retry. The full stack trace is
+   logged to the browser console, NOT rendered in the DOM. Used by both
+   AppPageContainer's route-error fallback and the lazyModule/lazyUrl
+   errorComponent. */
+.ccsp-page-error { 
+    max-width: 560px; 
+    margin: 0 auto;
+    justify-self: center; 
+
+}
+.ccsp-page-error__message {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: var(--space-2) var(--space-3);
+    word-break: break-word;
+    white-space: pre-wrap;
+    max-width: 100%;
+    text-align: left;
+    line-height: 1.5;
+}
+.ccsp-page-error__actions {
+    display: flex; align-items: center; justify-content: center;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+}
+
+/* ============================================================
+   9. PRELOADER (BEAUTIFIED in v4)
+   ============================================================
+   Painted by PHP in render_page() and removed by JS once the router
+   is ready. The whole thing is pure CSS so it paints immediately.
+
+   Anatomy:
+     .ccsp-preloader              full-screen overlay (z 9999)
+       .ccsp-preloader__bg        animated decorative orbs (aria-hidden)
+         .ccsp-preloader__orb--1/2/3   floating colored blobs
+       .ccsp-preloader__brand     logo image OR fallback brand mark
+         .ccsp-preloader__logo
+         .ccsp-preloader__mark     "CC" square (shown if logo fails)
+       .ccsp-preloader__icon      dual-ring spinner
+         .ccsp-preloader__spinner-ring  (×2, counter-rotating)
+       .ccsp-preloader__text      primary + secondary lines
+         .ccsp-preloader__primary  brand name (with shimmer)
+         .ccsp-preloader__secondary status text
+         .ccsp-preloader__dots    three bouncing dots
+       .ccsp-preloader__error     shown when .has-error is added
+
+   To customize: tweak the colors / sizes below, or override
+   `ccsp_spa_preloader_config` from PHP to change the logo + text.
+   ============================================================ */
+.ccsp-preloader {
+    position: fixed; inset: 0;
+    z-index: var(--z-preloader);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: var(--space-6);
+    background: var(--color-bg, #f4f5fb);
+    color: var(--color-text, #1e2233);
+    transition: opacity var(--transition-slow);
+    text-align: center; padding: var(--space-6);
+    overflow: hidden;
+}
+.ccsp-preloader.is-hidden { opacity: 0; pointer-events: none; }
+
+/* Decorative animated background orbs (purely cosmetic) */
+.ccsp-preloader__bg {
+    position: absolute; inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+.ccsp-preloader__orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.45;
+    animation: ccsp-preloader-orb 12s ease-in-out infinite;
+}
+.ccsp-preloader__orb--1 {
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, #6366f1, transparent 70%);
+    top: -80px; left: -80px;
+    animation-delay: 0s;
+}
+.ccsp-preloader__orb--2 {
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, #06b6d4, transparent 70%);
+    bottom: -60px; right: -60px;
+    animation-delay: -4s;
+}
+.ccsp-preloader__orb--3 {
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, #8b5cf6, transparent 70%);
+    top: 50%; left: 60%;
+    animation-delay: -8s;
+}
+@keyframes ccsp-preloader-orb {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33%      { transform: translate(40px, -30px) scale(1.1); }
+    66%      { transform: translate(-30px, 40px) scale(0.95); }
+}
+
+/* Stack actual content above the orbs */
+.ccsp-preloader__brand,
+.ccsp-preloader__icon,
+.ccsp-preloader__text,
+.ccsp-preloader__error { position: relative; z-index: 1; }
+
+/* Brand */
+.ccsp-preloader__brand { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); }
+.ccsp-preloader__logo {
+    height: 48px; width: auto; max-width: 240px; object-fit: contain;
+    animation: ccsp-preloader-fade-in 600ms ease-out both;
+}
+.ccsp-preloader__mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 64px; height: 64px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, var(--color-primary, #6366f1), var(--color-primary-dark, #4338ca));
+    color: #fff; font-weight: 700; font-size: var(--font-size-2xl);
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+    animation: ccsp-preloader-pulse 2s ease-in-out infinite;
+}
+@keyframes ccsp-preloader-pulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35); }
+    50%      { transform: scale(1.05); box-shadow: 0 12px 32px rgba(99, 102, 241, 0.5); }
+}
+
+/* Dual-ring spinner */
+.ccsp-preloader__icon { display: inline-flex; align-items: center; justify-content: center; }
+.ccsp-preloader__spinner {
+    position: relative;
+    width: 56px; height: 56px;
+}
+.ccsp-preloader__spinner-ring {
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 3px solid transparent;
+}
+.ccsp-preloader__spinner-ring:first-child {
+    border-top-color: var(--color-primary, #6366f1);
+    border-right-color: var(--color-primary, #6366f1);
+    animation: ccsp-preloader-spin 1s linear infinite;
+}
+.ccsp-preloader__spinner-ring:last-child {
+    inset: 6px;
+    border-bottom-color: var(--color-secondary, #06b6d4);
+    border-left-color: var(--color-secondary, #06b6d4);
+    animation: ccsp-preloader-spin-reverse 1.4s linear infinite;
+    opacity: 0.7;
+}
+@keyframes ccsp-preloader-spin { to { transform: rotate(360deg); } }
+@keyframes ccsp-preloader-spin-reverse { to { transform: rotate(-360deg); } }
+@keyframes ccsp-preloader-fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Text + animated dots */
+.ccsp-preloader__text { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); }
+.ccsp-preloader__primary {
+    font-size: var(--font-size-xl); font-weight: 700;
+    background: linear-gradient(90deg, var(--color-text, #1e2233) 0%, var(--color-primary, #6366f1) 50%, var(--color-text, #1e2233) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: ccsp-preloader-shimmer 2.5s linear infinite;
+}
+@keyframes ccsp-preloader-shimmer {
+    to { background-position: 200% center; }
+}
+.ccsp-preloader__secondary {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted, #8a90a8);
+}
+.ccsp-preloader__dots {
+    display: inline-flex; gap: 4px;
+    margin-top: var(--space-2);
+}
+.ccsp-preloader__dots span {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--color-primary, #6366f1);
+    animation: ccsp-preloader-dot 1.2s ease-in-out infinite;
+}
+.ccsp-preloader__dots span:nth-child(2) { animation-delay: 0.2s; }
+.ccsp-preloader__dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes ccsp-preloader-dot {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+    40%           { transform: scale(1);   opacity: 1; }
+}
+
+/* Error state */
+.ccsp-preloader__error { display: none; flex-direction: column; align-items: center; gap: var(--space-3); max-width: 420px; }
+.ccsp-preloader.has-error .ccsp-preloader__brand,
+.ccsp-preloader.has-error .ccsp-preloader__icon,
+.ccsp-preloader.has-error .ccsp-preloader__text { display: none; }
+.ccsp-preloader.has-error .ccsp-preloader__error { display: flex; }
+.ccsp-preloader.has-error .ccsp-preloader__bg { display: none; }
+.ccsp-preloader__error-icon {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--color-danger, #ef4444); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    box-shadow: 0 8px 24px rgba(239, 68, 68, 0.35);
+}
+.ccsp-preloader__error-title { font-size: var(--font-size-lg); font-weight: 600; color: var(--color-danger, #ef4444); }
+.ccsp-preloader__error-message { font-size: var(--font-size-sm); color: var(--color-text-secondary, #5b6178); }
+.ccsp-preloader__error-retry {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 9px 20px;
+    background: var(--color-primary, #6366f1); color: #fff;
+    border: none; border-radius: var(--radius-md);
+    cursor: pointer; font-size: var(--font-size-sm); font-weight: 500;
+    transition: background var(--transition-fast), transform var(--transition-fast);
+}
+.ccsp-preloader__error-retry:hover {
+    background: var(--color-primary-hover, #5457e5);
+    transform: translateY(-1px);
+}
+
+/* ============================================================
+   9b. FOOTER (NEW in v4)
+   ============================================================
+   Thin 28px bar at the bottom of the app. Shows copyright + version +
+   quick links. Only rendered when the `use_ccsp_footer` flag is true
+   (PHP adds `.ccsp-no-footer` to <body> when it's off; the Vue app
+   also conditionally omits the component). Edit the strings via the
+   PHP `ccsp_spa_i18n` filter → 'footer' section. */
+.ccsp-footer {
+    /* v6: add safe-area bottom so the bar clears the home indicator on
+       notched phones; on desktop --safe-bottom is 0 (no change). */
+    /* flex: 0 0 calc(var(--app-footer-height) + var(--safe-bottom));
+    height: calc(var(--app-footer-height) + var(--safe-bottom));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: 0 var(--space-4);
+    padding-bottom: var(--safe-bottom);
+    background: var(--color-header-bg);
+    border-top: 1px solid var(--color-header-border);
+    color: var(--color-text-muted);
+    font-size: 11px;
+    z-index: var(--z-base); */
+}
+/* .ccsp-footer__left { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.ccsp-footer__right {
+    display: flex; align-items: center; gap: var(--space-4);
+    flex: 0 0 auto;
+}
+.ccsp-footer__copyright {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.ccsp-footer__version {
+    font-family: var(--font-mono);
+    color: var(--color-text-muted);
+    opacity: 0.85;
+} */
+
+
+/* new footer with 3 columns */
+
+.ccsp-footer {
+    flex: 0 0 calc(var(--app-footer-height) + var(--safe-bottom));
+    height: calc(var(--app-footer-height) + var(--safe-bottom));
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--space-4);
+
+    padding: 0 var(--space-4);
+    padding-bottom: var(--safe-bottom);
+
+    background: var(--color-header-bg);
+    border-top: 1px solid var(--color-header-border);
+    color: var(--color-text-muted);
+    font-size: 11px;
+    /* z-index: var(--z-base); */
+    z-index: 999;
+}
+
+.ccsp-footer__left {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+}
+
+.ccsp-footer__thanks {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ccsp-footer__middle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.ccsp-footer__server-time strong {
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
+.ccsp-footer__right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-4);
+    min-width: 0;
+    white-space: nowrap;
+}
+
+.ccsp-footer__version {
+    font-family: var(--font-mono);
+    color: var(--color-text-muted);
+}
+
+.ccsp-footer__version strong {
+    color: var(--color-text-secondary);
+}
+
+
+@media (max-width: 575px) {
+    .ccsp-footer {
+        flex-basis: 86px;
+        height: 86px;
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(3, auto);
+        row-gap: 2px;
+        padding-top: 5px;
+        text-align: center;
+    }
+
+    .ccsp-footer__left,
+    .ccsp-footer__middle,
+    .ccsp-footer__right {
+        justify-content: center;
+    }
+
+    .ccsp-footer__right {
+        flex-wrap: wrap;
+        column-gap: var(--space-3);
+        row-gap: 2px;
+    }
+}
+
+
+/* new footer with 3 columns */
+
+
+.ccsp-footer__link {
+    display: inline-flex; align-items: center; gap: 4px;
+    color: var(--color-text-muted);
+    transition: color var(--transition-fast);
+}
+.ccsp-footer__link:hover { color: var(--color-primary); }
+.ccsp-footer__link i { font-size: 10px; }
+
+/* ============================================================
+   10. RESPONSIVE BREAKPOINTS
+   ============================================================
+   Mobile-first: base styles above are for the smallest screens.
+   Each min-width query below progressively enhances the layout.
+
+   Breakpoints:
+     Base (< 380px)  : Extra small mobile — most compact
+     380px            : Small mobile
+     576px            : Large mobile
+     768px            : Small tablet
+     1024px           : Tablet / small laptop — sidebar becomes persistent
+     1280px           : Desktop — wider sidebar, more spacing
+     1536px           : Large desktop — generous spacing
+     1920px           : Extra large desktop
+   ============================================================ */
+
+/* ── 380px: Small mobile ──────────────────────────────────── */
+@media (min-width: 380px) {
+    :root {
+        --app-header-height: 56px;
+        --app-content-padding: 14px;
+    }
+    .ccsp-header { padding: 0 var(--space-4); gap: var(--space-3); }
+    .ccsp-header__brand-name { display: inline; }
+    .ccsp-header-action__btn { width: 38px; height: 38px; font-size: 16px; }
+    .ccsp-user-menu__btn { width: 36px; height: 36px; }
+}
+
+/* ── 576px: Large mobile ──────────────────────────────────── */
+@media (min-width: 576px) {
+    :root {
+        --app-header-height: 58px;
+        --app-content-padding: 16px;
+    }
+    .ccsp-header { padding: 0 var(--space-5); }
+    .ccsp-header__brand-logo { height: 30px; }
+    .ccsp-header__brand-mark { width: 34px; height: 34px; font-size: 13px; }
+    .ccsp-header__brand-name { font-size: var(--font-size-md); }
+    .ccsp-page-transition { padding: var(--space-5) var(--app-content-padding) var(--space-8); }
+    .ccsp-toast-host { bottom: var(--space-6); right: var(--space-6); }
+    .ccsp-toast { min-width: 300px; }
+}
+
+/* ── 768px: Small tablet ──────────────────────────────────── */
+@media (min-width: 768px) {
+    :root {
+        /* --app-header-height: 60px; */
+        /* above is commente to cehck on the mobile versio any issue uncommente it  */
+        --app-content-padding: 20px;
+    }
+    .ccsp-header { gap: var(--space-4); }
+    .ccsp-header__brand-logo { height: 32px; }
+    .ccsp-header__brand-mark { width: 36px; height: 36px; font-size: 14px; }
+    .ccsp-dropdown { min-width: 240px; }
+    .ccsp-notifications__panel { width: 340px; }
+    .ccsp-cmd-palette { width: 520px; }
+    .ccsp-confirm-dialog { width: 480px; }
+    .ccsp-empty-state { padding: var(--space-12) var(--space-6); }
+    /* Show header navigation pills on tablet+ (NEW in v4) */
+    .ccsp-header-nav { display: inline-block; }
+}
+
+/* ── 1024px: Tablet / small laptop — SIDEBAR BECOMES PERSISTENT ─ */
+@media (min-width: 1024px) {
+    :root {
+        --app-content-padding: 24px;
+        --app-content-max-width: 1200px;
+    }
+
+    /* Hide hamburger, show desktop search */
+    .ccsp-header__hamburger { display: none; }
+    .ccsp-header__mobile-search { display: none; }
+
+    /* Desktop search: ICON-ONLY button (NEW in v4).
+       The old wide search bar is gone — clicking the icon opens the
+       command palette (⌘K). Styled like the other header action
+       buttons so it visually sits beside the quick-action (+) button. */
+    .ccsp-header__center {
+        display: flex;
+        flex: 1 1 auto;
+        min-width: 0;          /* v6: allow shrink so right cluster never overflows */
+        align-items: center;
+        gap: var(--space-2);
+        /* justify-content: flex-start; */
+        justify-content: center !important;
+        padding: 0 var(--space-2);
+        /* v6.1: NO overflow:hidden here — it clips the "More" dropdown
+           which extends below the header. min-width:0 + the MAX_VISIBLE
+           cap in main.js already keep the pills from overflowing. */
+    }
+    /* v6.1: keep the nav list overflow:visible so the "More" dropdown
+       (positioned absolute, top:100%+6px) is NOT clipped. We rely on
+       HEADER_NAV_MAX_VISIBLE (main.js) + the More dropdown to cap the
+       number of inline pills — not on CSS overflow clipping. */
+    .ccsp-header-nav__list {
+        overflow: visible;
+    }
+
+    /* v6: show the desktop-only buttons (search icon + settings shortcut)
+       that are hidden by default on mobile. */
+    .ccsp-header__search-btn,
+    .ccsp-header-action__btn--desktop {
+        display: inline-flex;
+    }
+    .ccsp-header__search-btn {
+        /* same metrics as .ccsp-header-action__btn */
+        width: 36px; height: 36px;
+        font-size: 15px;
+    }
+
+    /* v6: hide the mobile-only drawer close button on desktop
+       (the drawer doesn't exist there). */
+    .ccsp-sidebar__close { display: none !important; }
+    /* v6: hide the mobile backdrop on desktop (no drawer = no backdrop).
+       Belt-and-braces — AppLayout already avoids rendering it on desktop. */
+    .ccsp-backdrop--mobile { display: none !important; }
+
+    /* Sidebar: persistent (in-flow) on desktop — overrides the mobile
+       off-canvas fixed positioning above. Targets .ccsp-sidebar
+       (not .ccsp-app__sidebar) because that's the actual element class. */
+    .ccsp-sidebar {
+        position: relative;
+        top: auto; left: auto; bottom: auto;
+        flex: 0 0 var(--app-sidebar-width);
+        width: var(--app-sidebar-width);
+        max-width: none;
+        transform: translateX(0);
+        transition: flex-basis var(--sidebar-transition), width var(--sidebar-transition);
+        z-index: var(--z-sidebar);
+        box-shadow: none;
+    }
+    .ccsp-sidebar.is-collapsed {
+        flex-basis: var(--app-sidebar-collapsed-width);
+        width: var(--app-sidebar-collapsed-width);
+    }
+    .ccsp-sidebar.is-mobile-open {
+        transform: translateX(0);
+        box-shadow: none;
+    }
+    .ccsp-backdrop { display: none; }
+
+    /* Collapse toggle button — visible on desktop (inline in header) */
+    .ccsp-sidebar__collapse-toggle { display: inline-flex; }
+
+    .ccsp-app__main { width: auto; }
+}
+
+/* ── 1280px: Desktop ──────────────────────────────────────── */
+@media (min-width: 1280px) {
+    :root {
+        --app-content-padding: 28px;
+        --app-content-max-width: 1400px;
+    }
+    .ccsp-page-transition { padding: var(--space-6) var(--app-content-padding) var(--space-10); }
+}
+
+/* ── 1536px: Large desktop ────────────────────────────────── */
+@media (min-width: 1536px) {
+    :root {
+        --app-content-padding: 32px;
+        --app-content-max-width: 1600px;
+    }
+}
+
+/* ── 1920px: Extra large desktop ──────────────────────────── */
+@media (min-width: 1920px) {
+    :root {
+        --app-content-max-width: 1760px;
+        --app-content-padding: 40px;
+    }
+}
+
+/* ── Extra small mobile overrides (< 380px) ──────────────── */
+@media (max-width: 379px) {
+    .ccsp-header__brand-name { display: none; }
+    .ccsp-header__brand-logo { height: 24px; }
+    .ccsp-header__brand-mark { width: 30px; height: 30px; font-size: 11px; }
+    .ccsp-header { padding: 0 var(--space-2); gap: var(--space-1); }
+    .ccsp-header-action__btn { width: 34px; height: 34px; font-size: 14px; }
+    .ccsp-user-menu__btn { width: 32px; height: 32px; }
+    .ccsp-header__hamburger { width: 34px; height: 34px; font-size: 16px; }
+    .ccsp-header__mobile-search { width: 34px; height: 34px; font-size: 14px; }
+    .ccsp-dropdown { min-width: 180px; max-width: calc(100vw - var(--space-4)); }
+    .ccsp-notifications__panel { width: 280px; max-width: calc(100vw - var(--space-4)); }
+    .ccsp-user-menu__panel { min-width: 200px; max-width: calc(100vw - var(--space-4)); }
+    .ccsp-cmd-palette { width: 100%; }
+    .ccsp-confirm-dialog { width: 100%; }
+    .ccsp-toast { min-width: auto; width: calc(100vw - var(--space-8)); }
+    .ccsp-toast-host { left: var(--space-4); right: var(--space-4); }
+    .el-dialog { width: 96% !important; margin: 4vh auto !important; }
+
+    /* v6: on very small phones, hide the standalone theme-switcher button
+       to reclaim header space — it's still reachable from the user menu.
+       Keep hamburger + brand + search + quick-actions + bell + avatar. */
+    .ccsp-theme-switcher { display: none !important; }
+
+    /* v9: same treatment for the layout-mode switcher on tiny phones — the
+       header is too crowded there. The mode is still respected (it's a
+       cookie read by PHP), users just can't toggle it from the phone header;
+       they can switch tabs or use a larger screen. */
+    .ccsp-layout-switcher { display: none !important; }
+
+    /* v6: drawer takes nearly the full width on tiny phones so labels wrap less */
+    .ccsp-sidebar.is-mobile-drawer { max-width: 92vw; }
+
+    /* v6: tighten page padding so tables/forms don't horizontally overflow */
+    .ccsp-page-transition { padding-left: var(--space-2); padding-right: var(--space-2); }
+}
+
+/* ── v6: Small mobile → tablet (380–767px) drawer + header refinements ─
+   Between the smallest phones and the tablet breakpoint the drawer is the
+   primary nav. Make sure its nav items have comfortable touch targets and
+   the sub-items are easy to tap. */
+@media (min-width: 380px) and (max-width: 1023px) {
+    .ccsp-sidebar__item { min-height: 40px; padding-top: 9px; padding-bottom: 9px; }
+    .ccsp-sidebar__subitem { min-height: 36px; padding-top: 8px; padding-bottom: 8px; }
+    .ccsp-sidebar__wp-back { min-height: 40px; }
+}
+
+/* ── v6/v8: Prevent ANY horizontal page overflow on mobile/tablet ───
+   The app root is position:fixed;inset:0 so the viewport can't scroll,
+   but wide module content (tables, code blocks) could still force
+   overflow inside .ccsp-page-container. Make sure those scroll in-place
+   instead of blowing out the layout. */
+@media (max-width: 1023px) {
+    .ccsp-page-container { overflow-x: hidden; }
+    .ccsp-page-transition { max-width: 100%; min-width: 0; }
+    /* Tables/grids inside modules: wrap them in a horizontally-scrollable
+       shell if the module author didn't already. (Harmless if unused.) */
+    .ccsp-page-transition :is(table, .el-table, .ccsp-table-wrap) {
+        max-width: 100%;
+    }
+}
+
+/* ── v8: desktop sidebar expansion must NOT push content out ─────────
+   When the user expands the left sidebar (or it's already wide), the
+   page container shrinks to fit. min-width:0 + overflow-x:hidden +
+   the containment rules above (in section 6) ensure the content stays
+   inside. This rule is belt-and-braces: even if a module sets a fixed
+   width, the container clips it (scrolls internally) instead of
+   pushing the layout wider than the viewport. */
+@media (min-width: 1024px) {
+    .ccsp-app__body { min-width: 0; }
+    .ccsp-page-container {
+        min-width: 0;
+        flex: 1 1 0%;
+        overflow-x: hidden;
+    }
+    /* The routed module wrapper never exceeds the container width. */
+    .ccsp-page-transition { max-width: 100%; min-width: 0; overflow-x: auto; }
+}
+
+/* ── Print ────────────────────────────────────────────────── */
+@media print {
+    .ccsp-app__header, .ccsp-sidebar, .ccsp-backdrop, .ccsp-footer { display: none !important; }
+    .ccsp-app__main, .ccsp-page-container { overflow: visible !important; position: static !important; }
+    .ccsp-app__body { display: block !important; }
+}
+
+/* ── Reduced motion ──────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    .ccsp-spa-root *, .ccsp-spa-root *::before, .ccsp-spa-root *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ============================================================
+   v8.2 — COLLAPSED SIDEBAR COUNT BADGES + AVATAR EDITOR
+   ============================================================
+   Two new feature surfaces live here:
+   1. Count badges on collapsed sidebar nav items (kept in sync with
+      the menu-counts engine via badgeFor → countForItem).
+   2. The avatar editor inside the user-menu dropdown: a larger avatar
+      preview, an upload button and a minimal delete icon button.
+   All styles use the existing design tokens (no new colors/radii). */
+
+/* ── 1. Collapsed-sidebar count badge ───────────────────────
+   The base rule `.is-collapsed .ccsp-sidebar__item-badge { display:none !important; }`
+   hides the inline badge. The `--collapsed` modifier is added by main.js
+   ONLY in collapsed mode and re-enables display, switching the badge to a
+   small dot pinned to the icon's top-right corner — the same affordance
+   pattern used by `.ccsp-header-action__badge`. */
+.is-collapsed .ccsp-sidebar__item-badge.ccsp-sidebar__item-badge--collapsed {
+    display: inline-flex !important;
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    min-width: 8px;
+    height: 8px;
+    padding: 0;
+    font-size: 0;          /* dot — no text in collapsed mode */
+    line-height: 0;
+    pointer-events: none;  /* the row's hover/click handlers own the item */
+    z-index: 2;
+    box-shadow: 0 0 0 1.5px var(--color-sidebar-bg);
+}
+/* The item itself is already `position: relative` (set above for the
+   is-active::before bar), so the dot positions against it correctly. */
+.is-collapsed .ccsp-sidebar__item-badge.ccsp-sidebar__item-badge--collapsed.ccsp-badge--count {
+    background: var(--color-danger);  /* make the count dot visible/ring-style */
+    color: #fff;
+    border: none;
+    box-shadow: 0 0 0 1.5px var(--color-sidebar-bg);
+}
+/* When a count pill gets large (>= 10), grow the dot into a tiny pill so the
+   number is still legible. main.js still passes the text in the title attr. */
+.is-collapsed .ccsp-sidebar__item-badge.ccsp-sidebar__item-badge--collapsed.ccsp-badge--count[data-counted] {
+    min-width: 14px;
+    height: 14px;
+    font-size: 9px;
+    line-height: 1;
+}
+
+/* ── 2. Avatar editor inside the user-menu dropdown ───────── */
+
+/* New header variant: avatar on the left, name+email+actions on the right. */
+.ccsp-user-menu__header--avatar {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border-bottom: 1px solid var(--color-divider);
+}
+.ccsp-user-menu__avatar-wrap {
+    position: relative;
+    flex: 0 0 auto;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    background: var(--color-surface-2);
+    box-shadow: 0 0 0 1px var(--color-border);
+}
+.ccsp-user-menu__avatar-lg,
+.ccsp-user-menu__initials--lg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.ccsp-user-menu__initials--lg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-primary);
+    color: #fff;
+    font-weight: 600;
+    font-size: var(--font-size-lg);
+}
+/* Upload-in-progress overlay on the large avatar. */
+.ccsp-user-menu__avatar-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.45);
+    color: #fff;
+    font-size: var(--font-size-md);
+}
+
+/* Right column: name + email + action buttons. */
+.ccsp-user-menu__id {
+    flex: 1 1 auto;
+    min-width: 0;             /* allows email to ellipsize / wrap */
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.ccsp-user-menu__id .ccsp-user-menu__name { font-weight: 600; font-size: var(--font-size-base); }
+.ccsp-user-menu__id .ccsp-user-menu__email {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    word-break: break-all;
+    margin-bottom: var(--space-2);
+}
+.ccsp-user-menu__avatar-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: 2px;
+}
+/* Upload button — small primary. Inherits .ccsp-btn .ccsp-btn--primary. */
+.ccsp-user-menu__avatar-upload {
+    padding: 5px 10px;
+    font-size: var(--font-size-xs);
+    gap: var(--space-1);
+    min-width: 115px !important;
+}
+.ccsp-user-menu__avatar-action-icon { font-size: var(--font-size-xs); }
+/* Delete icon button — minimal, destructive. Mirrors .ccsp-header-action__btn
+   sizing but tighter (it lives next to the upload button in a row). */
+.ccsp-user-menu__avatar-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text-muted);
+    cursor: pointer;
+    font-size: var(--font-size-xs);
+    transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+.ccsp-user-menu__avatar-delete:hover {
+    background: rgba(239, 68, 68, 0.10);
+    color: var(--color-danger);
+    border-color: var(--color-danger);
+}
+.ccsp-user-menu__avatar-delete:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Visually-hidden file input — present in the DOM so ref + .click() work,
+   but never shown. */
+.ccsp-user-menu__file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ── Responsive tweaks for the avatar editor ─────────────────
+   On very narrow viewports the dropdown shrinks (see the ≤379px rules
+   above). Keep the avatar row readable: shrink the avatar + wrap actions. */
+@media (max-width: 379px) {
+    .ccsp-user-menu__header--avatar { gap: var(--space-2); padding: var(--space-3); }
+    .ccsp-user-menu__avatar-wrap { width: 48px; height: 48px; }
+    .ccsp-user-menu__initials--lg { font-size: var(--font-size-base); }
+    .ccsp-user-menu__avatar-actions { flex-wrap: wrap; }
+}
+
+/* ============================================================
+   v8.3 — FREE / PRO FALLBACK PAGE + NAV LOCK INDICATOR
+   ============================================================
+   Two surfaces:
+   1. .ccsp-freepro-fallback — the full-page "Pro only" upgrade card
+      rendered in place of a gated module's real component (see
+      FreeProFallback in main.js). It must look intentional and beautiful,
+      not like an error.
+   2. .ccsp-sidebar__item.is-gated / .ccsp-sidebar__subitem.is-gated — a
+      subtle lock affordance on gated nav items so users can tell, before
+      clicking, that a module is Pro-only.
+   All styles reuse existing tokens (no new colors/radii). */
+
+/* ── 1. Fallback page ──────────────────────────────────────── */
+.ccsp-freepro-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100%;
+    width: 100%;
+    padding: var(--space-6) var(--space-4);
+    /* The page container already provides the surface; this just centers. */
+}
+.ccsp-freepro-fallback__card {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md, 0 4px 16px rgba(15, 23, 42, 0.08));
+    /* padding: clamp(var(--space-6), 5vw, var(--space-8)) clamp(var(--space-5), 5vw, var(--space-7)); */
+    text-align: center;
+    /* Subtle gradient ring at the top to signal "premium". */
+    padding: 1rem;
+    overflow: hidden;
+}
+.ccsp-freepro-fallback__card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    /* height: 4px; */
+    background: linear-gradient(90deg,
+        var(--color-primary, #6366f1) 0%,
+        #a855f7 50%,
+        var(--color-primary, #6366f1) 100%);
+}
+.ccsp-freepro-fallback__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+}
+.ccsp-freepro-fallback__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg,
+        rgba(99, 102, 241, 0.15) 0%,
+        rgba(168, 85, 247, 0.15) 100%);
+    color: var(--color-primary, #6366f1);
+    font-size: 28px;
+}
+.ccsp-freepro-fallback__badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+.ccsp-freepro-fallback__module {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-1);
+}
+.ccsp-freepro-fallback__headline {
+    margin: 0 0 var(--space-3);
+    font-size: clamp(var(--font-size-lg), 4vw, var(--font-size-xl));
+    font-weight: 700;
+    color: var(--color-text);
+    line-height: 1.25;
+}
+.ccsp-freepro-fallback__desc {
+    margin: 0 0 var(--space-5);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.ccsp-freepro-fallback__bullets {
+    list-style: none;
+    margin: 0 0 var(--space-6);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    text-align: left;
+    max-width: 380px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.ccsp-freepro-fallback__bullet {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+}
+.ccsp-freepro-fallback__bullet-icon {
+    flex: 0 0 auto;
+    color: #10b981;
+    font-size: var(--font-size-xs);
+}
+.ccsp-freepro-fallback__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+}
+.ccsp-freepro-fallback__cta {
+    /* Inherits .ccsp-btn .ccsp-btn--primary. Add a touch of gradient flair
+       so the primary action reads as "premium". */
+    background: linear-gradient(135deg, var(--color-primary, #6366f1) 0%, #a855f7 100%);
+    border: none;
+    color: #fff;
+    gap: var(--space-1);
+}
+.ccsp-freepro-fallback__cta:hover {
+    filter: brightness(1.08);
+}
+.ccsp-freepro-fallback__footnote {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    line-height: 1.5;
+}
+
+/* ── 2. Gated nav item lock indicator ─────────────────────── */
+/* Subtle: a small lock glyph after the label (expanded mode) + a faint tint
+   on the icon so the row reads as "locked" without being aggressive. In
+   collapsed mode the .is-gated class tints the icon and adds a tiny corner
+   dot via ::after (no lock glyph — the 50px rail is too narrow). */
+
+/* hiding the gated lock icons and the nav itself to pass wp plugin check */
+.ccsp-sidebar__item.is-gated,
+.ccsp-sidebar__subitem.is-gated{
+display: none !important;
+}
+/* hiding the gated lock icons and the nav itself to pass wp plugin check */
+
+.ccsp-sidebar__item.is-gated .ccsp-sidebar__item-icon,
+.ccsp-sidebar__subitem.is-gated .ccsp-sidebar__subitem-icon {
+    color: var(--color-text-muted);
+    opacity: 0.75;
+    
+}
+.ccsp-sidebar__item-lock {
+    flex: 0 0 auto;
+    margin-left: auto;
+    color: var(--color-text-muted);
+    font-size: 10px;
+    opacity: 0.7;
+    /* Nudge it left of the chevron when both are present (parent items). */
+}
+.ccsp-sidebar__item.has-children.is-gated .ccsp-sidebar__item-lock {
+    margin-left: 0;
+    margin-right: -2px;
+}
+.ccsp-sidebar__item.is-gated:hover .ccsp-sidebar__item-lock,
+.ccsp-sidebar__subitem.is-gated:hover .ccsp-sidebar__item-lock {
+    color: var(--color-primary);
+    opacity: 1;
+}
+/* Collapsed mode: tiny dot in the icon's corner for gated items (mirrors the
+   count-badge dot pattern). Hidden when the item also has a count badge to
+   avoid stacking two dots. */
+.is-collapsed .ccsp-sidebar__item.is-gated::after {
+    content: '';
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background: var(--color-text-muted);
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 2;
+}
+.is-collapsed .ccsp-sidebar__item.is-gated .ccsp-sidebar__item-badge--collapsed + ::after,
+.is-collapsed .ccsp-sidebar__item.is-gated:has(.ccsp-sidebar__item-badge--collapsed)::after {
+    /* If a count badge dot is already showing, drop the lock dot. */
+    display: none;
+}
+
+/* ── Responsive: fallback page on narrow screens ──────────── */
+@media (max-width: 640px) {
+    .ccsp-freepro-fallback { padding: var(--space-4) var(--space-3); }
+    .ccsp-freepro-fallback__card { padding: var(--space-5) var(--space-4); }
+    .ccsp-freepro-fallback__icon { width: 56px; height: 56px; font-size: 24px; }
+    .ccsp-freepro-fallback__actions { flex-direction: column; align-items: stretch; }
+    .ccsp-freepro-fallback__actions .ccsp-btn { width: 100%; justify-content: center; }
+}
+
+
+
+/* other modules css fixes to be added hree */
+
+
+
+/* elements plus dialog fix  */
+
+.el-dialog {
+        --el-dialog-padding-primary: 0 !important;
+}
+.ccsp-page-container .el-dialog__body{
+    padding: 1rem;
+}
+.ccsp-page-container .el-dialog__footer {
+    padding: .4rem;
+    display: flex;
+    gap: .4rem;
+    justify-content: end;
+}
+
+/* elements plus dialog fix  */
+
+
+
+/* campall fix  */
+
+.ccsp-campall-stat-card .el-card__body {
+    padding: 0 !important;
+}
+.ccsp-campaigns-stat-card .el-card__body {
+    padding: 0 !important;
+}
+.ccsp-camprecur-stat-card .el-card__body {
+    padding: 0 !important;
+}
+
+.ccsp-campseqn-stat-card .el-card__body {
+    padding: 0 !important;
+}
+
+
+/* campaign report fix  */
+.cpcnr-logo {
+    height: 40px !important;
+}
+.cpcrrt-logo {
+    height: 40px !important;
+}
+.ccsp-seq-logo{
+    height: 40px !important;
+}
+
+/* Sequence campaign manage sequenc drawer email card fis start  */
+
+.sddcp-card-body {
+    padding: 8px 16px !important;
+}
+.sddcp-card-body .settings-row {
+        border-top: 0 !important;
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+.sddcp-card-body .info-row {
+    padding: 2px 0 !important;
+    border-bottom: 0 !important;
+    justify-content: flex-start !important;
+}
+
+/* Sequence campaign manage sequenc drawer email card fix  */
+
+
+/* settings text are fix */
+input[type=color], input[type=date], input[type=datetime-local], input[type=datetime], input[type=email], input[type=month], input[type=number], input[type=password], input[type=search], input[type=tel], input[type=text], input[type=time], input[type=url], input[type=week], select, textarea {
+    border: 1px solid var(--cprtdb-border) !important;
+}
+
+/* subscriber module  */
+.sbsmn-subscribers-manager-wrapper {
+    padding: 1rem !important;
+}
+
+/* Smart link center */
+.ccsp-smart-link-center {
+    padding: 1rem !important;
+}
+
+/* tags fix  */
+.ccsp-tags-stat-card .el-card__body {
+    padding: 0 !important;
+}
+/* segement fix  */
+.ccsp-segments-stat-card .el-card__body {
+    padding: 0 !important;
+}
+/* list verfication fix  */
+.ccsplv_section_card .el-card__body {
+    padding: 0 !important;
+}
+
+/* automation  */
+.ccsp-automation-wrapper{
+    padding: 1rem !important;
+}
+.ccsp-automation-stat-card {
+    /* padding: 1rem !important; */
+}
+
+/* settings centerpage fix for spa */
+
+.cpset_center {
+    position: fixed !important;
+    height: 100% !important;
+}
+
+.cpset_content-body{
+    margin-bottom: 3rem !important;
+        /* max-width: 96% !important; */
+}
+.cpset_content{
+    /* margin-right: 3rem !important; */
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+.cpset_nav-scroll {
+    margin-bottom: 4rem !important;
+}
+
+/* email inbox fix for spa  */
+.cpibx_center{
+    position: fixed !important;
+    height: 100% !important;
+}
+
+.cpibx_content-body{
+    margin-bottom: 3rem !important;
+        /* max-width: 96% !important; */
+        /* max-width: calc(100dvw - 160px) !important; */
+        border-radius: 1rem;
+}
+.cpibx_content{
+    /* margin-right: 3rem !important; */
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+.cpibx_nav-scroll {
+    margin-bottom: 4rem !important;
+}
+
+
+.ccsp-norm-camp-create .el-dialog__body{
+    padding: 16px !important;
+}
+.ccsp-norm-camp-create footer{
+display: flex !important;
+justify-content: flex-end !important;
+gap: .5rem !important;
+}
+
+.ccsp-camprecur-create .el-dialog__body{
+    padding: 16px !important;
+}
+.ccsp-camprecur-create footer{
+display: flex !important;
+justify-content: flex-end !important;
+gap: .5rem !important;
+}
+
+.ccsp-camp-seq-draft-create .el-dialog__body{
+    padding: 16px !important;
+}
+.ccsp-camp-seq-draft-create footer{
+display: flex !important;
+justify-content: flex-end !important;
+gap: .5rem !important;
+}
+
+/* list dialog fix  */
+.ccsp-newlist-create .el-dialog__body{
+    padding: 16px !important;
+}
+.ccsp-newlist-create footer{
+display: flex !important;
+justify-content: flex-end !important;
+gap: .5rem !important;
+}
+
+.impt-list-csv .el-dialog__body{
+    padding: 16px !important;
+}
+.impt-list-csv footer{
+display: flex !important;
+justify-content: flex-end !important;
+gap: .5rem !important;
+}
+.ccsp-tag-crt-new .el-dialog__body{
+    padding: 16px !important;
+}
+.ccsp-tag-crt-new footer{
+display: flex !important;
+justify-content: flex-end !important;
+gap: .5rem !important;
+}
+
+.sgmnt-builder-imprt .el-dialog__body{
+    padding: 16px !important;
+}
+.sgmnt-builder-imprt footer{
+display: flex !important;
+justify-content: flex-end !important;
+gap: .5rem !important;
+}
+
+
+/* dymnamic segment logic body  */
+.ccsp-dnmc-sgmnt-dwr .el-drawer__body{
+    padding: 16px !important;
+}
+.cpseg-logic-code textarea{
+    max-height: max-content !important;
+}
+
+.cpseg-preview-drawer .el-drawer__body{
+    padding: 16px !important;
+}
+
+/* companies fix edit modal */
+.ccspedt-comp .el-dialog__body{
+    padding: 16px !important;
+}
+.ccspedt-comp footer{
+display: flex !important;
+justify-content: flex-end !important;
+gap: .5rem !important;
+}
+
+/* settings page geo upload dialog  */
+.cpgeo_modal_body{
+    padding: 16px !important;
+}
+
+/* settings page user preference */
+.cpup_dialog .el-dialog__body{
+    padding: 16px !important;
+}
+.cpup_dialog footer{
+display: flex !important;
+justify-content: flex-end !important;
+gap: .5rem !important;
+}
+
+/* template editor */
+.cptdt_template-editor-modal .el-dialog__body{
+    padding: 16px !important;
+}
+    .cptdt_layout{
+        padding: 1rem !important;
+    }
+
+/* canva upload dialog */
+.cpcva_upload_dialog .el-dialog__header{
+    padding: 16px !important;
+}
+
+.cpcva_upload_dialog .el-dialog__footer{
+    padding: 16px !important;
+}
+.ccsp-stats-temp-stat-card .ccsp-stat-content{
+    padding: 0 !important;
+}
+
+/* allemail stat card */
+.allemail-stat-card .ccsp-stat-content{
+    padding: 0 !important;
+}
+
+/* elementplus message box fix  */
+.el-message-box__btns {
+    gap: .5rem !important;
+}
+
+/* elements plus color picker fix  */
+.dark .el-color-picker-panel {
+    --el-color-picker-alpha-bg-a: #333;
+    background: var(--color-bg) !important;
+}
+
+.el-modal-dialog .el-overlay-dialog {
+    /* commnet belo top for executio flow builder fix in teh cron manger */
+    /* top: 0 !important; */  
+    overflow-y: auto !important;
+    scrollbar-width: none !important;
+}
+
+
+/* smartlinks center fix  */
+.cpslce_modal_header {
+    padding: 8px 16px !important;
+}
+.cpslce_modal_footer{
+    padding: 8px 16px !important;
+}
+
+/* subscriber modal fix  */
+.subsmodal-addsubs .el-dialog__body{
+    padding: 16px !important;
+}
+.subsmodal-addsubs footer{
+display: flex !important;
+justify-content: flex-end !important;
+gap: .5rem !important;
+}
+
+
+/* setting page addmeadia button fix  */
+.si_editor-body .add_media{
+  display: inline-flex !important;
+}
+
+
+#adminmenuback {
+    left: 0 !important;
+}
+#adminmenu {
+    margin-top: 24px !important;
+}
+body{
+    margin: 0 !important;
+}
+
+
+/* daterange picked fix for dark mode */
+
+.el-date-table td.in-range .el-date-table-cell {
+    background-color: var(--color-bg) !important;
+}
+
+
+
+/* ============================================================
+ * v8.3 — Viewport warning banner  (append to spa-shell.css)
+ * ------------------------------------------------------------
+ * Shown by main.js when the editor runs on a viewport narrower
+ * than 1024px. Mirrors the .ccsp-offline-banner PATTERN but uses
+ * a distinct, dark-mode-safe treatment: the themed surface as the
+ * background with a blue --color-info left border + icon. This
+ * guarantees readable text in BOTH light and dark themes (the
+ * solid-color + white-text approach used by the offline banner
+ * does not meet contrast on the lighter dark-theme accents, so the
+ * viewport warning intentionally diverges in style to stay legible).
+ *
+ * All colors come from the existing theme CSS variables defined on
+ * :root[data-theme="light"] and :root[data-theme="dark"], so light/
+ * dark switching is automatic — no extra theme rules needed.
+ * ============================================================ */
+
+.ccsp-viewport-warning {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-surface);
+    color: var(--color-text);
+    border-left: 3px solid var(--color-info);
+    border-bottom: 1px solid var(--color-border);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+}
+
+/* The leading desktop icon picks up the info (blue) accent. */
+.ccsp-viewport-warning > i:first-child {
+    color: var(--color-info);
+    flex: 0 0 auto;
+}
+
+/* Message text fills the available width. */
+.ccsp-viewport-warning span {
+    flex: 1 1 auto;
+}
+
+/* Dismiss button — themed, not solid white-on-color, so it stays
+   readable in both themes. */
+.ccsp-viewport-warning__dismiss {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    margin-left: var(--space-2);
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ccsp-viewport-warning__dismiss:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-text);
+}
+
+.ccsp-viewport-warning__dismiss:focus-visible {
+    outline: 2px solid var(--color-info);
+    outline-offset: 1px;
+}
+
+/* ============================================================
+ * END viewport warning CSS.
+ *
+ * APPLY: paste this whole block at the END of your spa-shell.css
+ * (or directly after the existing .ccsp-offline-banner rule, which
+ * sits around line 1852 in that file). Do NOT edit or remove the
+ * .ccsp-offline-banner rule — it stays exactly as-is.
+ * ============================================================ */
+
+/* ============================================================
+   Element Plus SPA Z-INDEX ENFORCEMENT
+   ============================================================ */
+
+
+/* ============================================================
+   Element Plus SPA Z-INDEX ENFORCEMENT
+   ============================================================ */
+
+

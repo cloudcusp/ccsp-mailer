@@ -1,0 +1,764 @@
+/* ============================================================================
+ *  CloudCusp Mailer — External Form Integrations page (scoped styles)
+ * ============================================================================
+ *
+ *  Reuses the SAME --cprtdb-* CSS variable system as the Subscription
+ *  Forms page, so light/dark themes are inherited automatically from the
+ *  :root / [data-theme="dark"] blocks already defined globally.
+ *
+ *  Scoped to the .extform-* prefix; Element Plus components are themed via
+ *  their own tokens but visually blended with the surface variables here.
+ *
+ *  Icons: FontAwesome 5 FREE only (fas fa-*). The integration's own brand
+ *  logo is an <img> (SVG data-URI placeholder from the registry), so no
+ *  dashicons dependency is required.
+ * ========================================================================== */
+
+/* ===== MAIN CONTAINER ===== */
+.extform-manager-wrapper {
+    padding: 1rem !important;
+    color: var(--cprtdb-text-primary);
+}
+
+/* ===== HEADER ===== */
+.extform-stats-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+.extform-stats-header-left { flex: 1; }
+.extform-stats-header-right { display: flex; align-items: center; gap: 8px; }
+
+.extform-page-title {
+    margin: 0 0 8px 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--cprtdb-text-primary);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    letter-spacing: -0.5px;
+}
+.extform-page-title i { color: var(--cprtdb-purple); font-size: 32px; }
+
+.extform-page-subtitle {
+    margin: 0;
+    font-size: 14px;
+    color: var(--cprtdb-text-secondary);
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* ===== HOW-TO CARD ===== */
+.extform-how-to-card {
+    margin-bottom: 24px;
+    box-shadow: var(--cprtdb-shadow-sm);
+    border: 1px solid var(--cprtdb-border);
+    border-radius: 8px;
+    background-color: var(--cprtdb-surface);
+}
+.extform-how-to-card .el-card__header {
+    padding: 20px;
+    border-bottom: 1px solid var(--cprtdb-border);
+    background: linear-gradient(135deg, var(--cprtdb-surface-secondary) 0%, var(--cprtdb-surface) 100%);
+}
+.extform-how-to-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--cprtdb-text-primary);
+}
+.extform-how-to-header i { color: var(--cprtdb-purple); font-size: 20px; }
+.extform-how-to-card .el-card__body { padding: 24px; background-color: var(--cprtdb-surface); }
+
+.extform-how-tip { margin-bottom: 20px; }
+
+.extform-how-to-steps .el-col { margin-bottom: 12px; }
+.extform-how-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--cprtdb-surface-secondary);
+    border-radius: 8px;
+    border: 1px solid var(--cprtdb-border);
+    height: 100%;
+    transition: all 0.3s ease;
+}
+.extform-how-step:hover {
+    background: var(--cprtdb-surface-hover);
+    border-color: var(--cprtdb-purple);
+    box-shadow: 0 2px 8px var(--cprtdb-purple-light);
+}
+.extform-step-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    background: linear-gradient(135deg, var(--cprtdb-purple) 0%, var(--cprtdb-purple-hover) 100%);
+    color: var(--cprtdb-text-inverse);
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 50%;
+}
+.extform-step-body h4 {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cprtdb-text-primary);
+}
+.extform-step-body p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--cprtdb-text-secondary);
+    line-height: 1.5;
+}
+
+/* ===== TOOLBAR ===== */
+.extform-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding: 14px 16px;
+    background: var(--cprtdb-surface);
+    border: 1px solid var(--cprtdb-border);
+    border-radius: 8px;
+    box-shadow: var(--cprtdb-shadow-sm);
+}
+.extform-toolbar-search {
+    position: relative;
+    flex: 1 1 240px;
+    max-width: 360px;
+}
+.extform-toolbar-search > i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--cprtdb-text-muted);
+    font-size: 13px;
+    pointer-events: none;
+    z-index: 1;
+}
+.extform-toolbar-search .extform-search-input :deep(.el-input__wrapper) {
+    padding-left: 32px;
+}
+.extform-toolbar-filters { flex: 1 1 auto; }
+.extform-toolbar-summary {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.extform-summary-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--cprtdb-border);
+    background: var(--cprtdb-surface-secondary);
+    color: var(--cprtdb-text-secondary);
+}
+.extform-summary--ready   { color: var(--cprtdb-success); border-color: var(--cprtdb-success); background: var(--cprtdb-success-light); }
+.extform-summary--missing { color: var(--cprtdb-danger);  border-color: var(--cprtdb-danger);  background: var(--cprtdb-danger-light); }
+.extform-filter-count {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--cprtdb-bg);
+    color: var(--cprtdb-text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* ===== GRID ===== */
+.extform-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 22px;
+}
+
+/* ===== INTEGRATION CARD ===== */
+.extform-card {
+    background: var(--cprtdb-surface);
+    border: 1px solid var(--cprtdb-border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-shadow: var(--cprtdb-shadow-sm);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.extform-card:hover {
+    border-color: var(--cprtdb-purple);
+    box-shadow: 0 8px 24px var(--cprtdb-purple-light);
+    transform: translateY(-4px);
+}
+.extform-card--ineligible { opacity: 0.85; }
+.extform-card--active { border-color: var(--cprtdb-success); box-shadow: 0 0 0 1px var(--cprtdb-success-light); }
+
+/* Card header */
+.extform-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border-bottom: 1px solid var(--cprtdb-border-light);
+    position: relative;
+}
+.extform-card-logo-wrap {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--cprtdb-surface-secondary);
+    border: 1px solid var(--cprtdb-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.extform-card-logo { width: 100%; height: 100%; object-fit: contain; }
+.extform-card-logo-fallback { font-size: 22px; color: var(--cprtdb-purple); }
+.extform-card-title-wrap { flex: 1 1 auto; min-width: 0; }
+.extform-card-name {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--cprtdb-text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.extform-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+    font-size: 11px;
+    color: var(--cprtdb-text-muted);
+}
+.extform-card-cat {
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    font-weight: 600;
+}
+.extform-card-ver { font-family: 'Monaco', 'Menlo', monospace; }
+
+/* Status pill (top-right) */
+.extform-card-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.extform-pill--ok    { color: var(--cprtdb-success); background: var(--cprtdb-success-light); }
+.extform-pill--ready { color: var(--cprtdb-info);    background: var(--cprtdb-primary-light); }
+.extform-pill--no    { color: var(--cprtdb-danger);  background: var(--cprtdb-danger-light); }
+
+/* Card body */
+.extform-card-body { padding: 14px 16px; flex: 1 1 auto; display: flex; flex-direction: column; gap: 12px; }
+.extform-card-desc {
+    margin: 0;
+    font-size: 13px;
+    color: var(--cprtdb-text-secondary);
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.extform-card-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.extform-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid var(--cprtdb-border);
+    background: var(--cprtdb-surface-secondary);
+    color: var(--cprtdb-text-secondary);
+}
+.extform-badge--ok    { color: var(--cprtdb-success); border-color: var(--cprtdb-success); background: var(--cprtdb-success-light); }
+.extform-badge--no    { color: var(--cprtdb-danger);  border-color: var(--cprtdb-danger);  background: var(--cprtdb-danger-light); }
+.extform-badge--warn  { color: var(--cprtdb-warning); border-color: var(--cprtdb-warning); background: var(--cprtdb-warning-light); }
+.extform-badge--info  { color: var(--cprtdb-primary); border-color: var(--cprtdb-primary); background: var(--cprtdb-primary-light); }
+.extform-badge--purple{ color: var(--cprtdb-purple);  border-color: var(--cprtdb-purple);  background: var(--cprtdb-purple-light); }
+
+.extform-card-reason { margin: 0; }
+
+.extform-card-features { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; }
+
+/* Card footer */
+.extform-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-top: 1px solid var(--cprtdb-border-light);
+    background: var(--cprtdb-surface-secondary);
+}
+.extform-card-docs {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--cprtdb-text-secondary);
+    text-decoration: none;
+}
+.extform-card-docs:hover { color: var(--cprtdb-purple); }
+.extform-card-actions { display: flex; gap: 8px; }
+
+/* ===== LOADING ===== */
+.extform-loading-container {
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(135deg, var(--cprtdb-surface-secondary) 0%, var(--cprtdb-bg) 100%);
+    border-radius: 8px;
+    border: 1px solid var(--cprtdb-border);
+}
+.extform-spinner {
+    font-size: 36px;
+    color: var(--cprtdb-purple);
+    margin-bottom: 16px;
+    animation: extform-spin 1s linear infinite;
+}
+@keyframes extform-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+.extform-loading-container p { color: var(--cprtdb-text-secondary); font-size: 14px; margin: 0; }
+
+/* ===== EMPTY STATE ===== */
+.extform-empty-state {
+    text-align: center;
+    padding: 80px 40px;
+    color: var(--cprtdb-text-secondary);
+    background: linear-gradient(135deg, var(--cprtdb-surface-secondary) 0%, var(--cprtdb-bg) 100%);
+    border-radius: 8px;
+    border: 1px dashed var(--cprtdb-border);
+    margin: 20px 0;
+}
+.extform-empty-state i { font-size: 56px; margin-bottom: 16px; color: var(--cprtdb-text-muted); }
+.extform-empty-state h3 { margin: 0 0 12px 0; color: var(--cprtdb-text-primary); font-size: 18px; font-weight: 600; }
+.extform-empty-state p  { margin: 0; font-size: 14px; color: var(--cprtdb-text-muted); }
+
+/* ===== CONFIG DIALOG ===== */
+.extform-config-dialog .el-dialog__header { margin-right: 0; }
+.extform-config-dialog .el-dialog__body { padding: 16px 24px !important; }
+
+.extform-config-intro {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 14px;
+    background: var(--cprtdb-surface-secondary);
+    border: 1px solid var(--cprtdb-border);
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+.extform-config-intro-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    object-fit: contain;
+    background: var(--cprtdb-surface);
+    border: 1px solid var(--cprtdb-border);
+    flex: 0 0 auto;
+}
+.extform-config-intro h3 { margin: 0 0 4px 0; font-size: 16px; color: var(--cprtdb-text-primary); }
+.extform-config-intro p  { margin: 0; font-size: 12px; color: var(--cprtdb-text-secondary); line-height: 1.5; }
+
+.extform-config-steps { margin-bottom: 24px; }
+
+.extform-config-step { min-height: 180px; }
+.extform-config-step-hint { margin: 0 0 14px 0; font-size: 13px; color: var(--cprtdb-text-secondary); }
+.extform-config-step-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+.extform-config-step-toolbar .extform-config-step-hint { margin-bottom: 0; }
+.extform-config-loading {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--cprtdb-text-secondary);
+    font-size: 14px;
+}
+.extform-config-loading i { color: var(--cprtdb-purple); margin-right: 8px; animation: extform-spin 1s linear infinite; }
+.extform-config-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--cprtdb-text-muted);
+}
+.extform-config-empty i { font-size: 36px; margin-bottom: 10px; }
+.extform-config-empty p { margin: 0; font-size: 13px; }
+
+.extform-config-form-select { width: 100%; }
+.extform-config-multi { width: 100%; }
+
+/* ===== MAPPING TABLE ===== */
+.extform-map-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: var(--cprtdb-surface);
+    border: 1px solid var(--cprtdb-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+.extform-map-table thead { background: var(--cprtdb-surface-secondary); }
+.extform-map-table th {
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--cprtdb-text-primary);
+    border-bottom: 1px solid var(--cprtdb-border);
+    font-size: 12px;
+}
+.extform-map-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--cprtdb-border-light);
+    color: var(--cprtdb-text-secondary);
+    vertical-align: middle;
+}
+.extform-map-table tbody tr:last-child td { border-bottom: none; }
+.extform-map-table tbody tr:hover { background: var(--cprtdb-surface-secondary); }
+.extform-map-src { font-weight: 600; color: var(--cprtdb-text-primary); }
+.extform-map-arrow { text-align: center; color: var(--cprtdb-text-muted); }
+.extform-req { color: var(--cprtdb-danger); font-size: 10px; }
+.extform-map-select { width: 100%; }
+
+/* Form option rows inside the dropdown */
+.extform-form-option-title { font-weight: 600; }
+.extform-form-option-count {
+    float: right;
+    font-size: 11px;
+    color: var(--cprtdb-text-muted);
+}
+
+/* Dialog footer */
+.extform-config-footer { display: flex; gap: 8px; justify-content: flex-end; align-items: center; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+    .extform-stats-header { flex-direction: column; align-items: flex-start; }
+    .extform-page-title { font-size: 24px; }
+    .extform-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+}
+
+@media (max-width: 768px) {
+    .extform-page-title { font-size: 20px; gap: 8px; }
+    .extform-page-title i { font-size: 24px; }
+    .extform-page-subtitle { font-size: 13px; }
+    .extform-grid { grid-template-columns: 1fr; }
+    .extform-how-step { flex-direction: column; text-align: center; }
+    .extform-step-num { margin: 0 auto; }
+    .extform-step-body { width: 100%; }
+    .extform-toolbar { flex-direction: column; align-items: stretch; }
+    .extform-toolbar-search { max-width: none; }
+    .extform-toolbar-filters { overflow-x: auto; }
+    .extform-map-table { font-size: 12px; }
+    .extform-map-table th, .extform-map-table td { padding: 6px 8px; }
+    .extform-config-dialog { width: 95% !important; }
+    .extform-config-dialog .el-dialog { width: 95% !important; }
+}
+
+@media (max-width: 480px) {
+    .extform-page-title { font-size: 18px; }
+    .extform-card-header { flex-wrap: wrap; }
+    .extform-card-status-pill { order: 3; flex: 1 1 100%; justify-content: center; margin-top: 4px; }
+    .extform-map-table thead { display: none; }
+    .extform-map-table, .extform-map-table tbody, .extform-map-table tr, .extform-map-table td { display: block; width: 100%; }
+    .extform-map-table tr { border-bottom: 1px solid var(--cprtdb-border); padding: 8px 0; }
+    .extform-map-table td { border: none; padding: 4px 0; }
+    .extform-map-arrow { display: none; }
+}
+
+/* ===== DARK-MODE FINE-TUNES (Element Plus components) ===== */
+[data-theme="dark"] .extform-card,
+[data-theme="dark"] .extform-how-to-card,
+[data-theme="dark"] .extform-toolbar,
+[data-theme="dark"] .extform-config-intro,
+[data-theme="dark"] .extform-map-table {
+    background-color: var(--cprtdb-surface);
+}
+[data-theme="dark"] .extform-card-body,
+[data-theme="dark"] .extform-config-step-hint {
+    color: var(--cprtdb-text-secondary);
+}
+[data-theme="dark"] .extform-config-dialog .el-dialog {
+    background-color: var(--cprtdb-surface) !important;
+    border: 1px solid var(--cprtdb-border);
+}
+[data-theme="dark"] .extform-config-dialog .el-dialog__title { color: var(--cprtdb-text-primary); }
+
+/* ============================================================================
+ *  v1.1.0 — TWO-TAB LAYOUT + ACTIVE INTEGRATIONS TABLE + TASK PANEL
+ * ========================================================================== */
+
+/* ===== TABS ===== */
+.extform-tabs.el-tabs--border-card {
+    box-shadow: var(--cprtdb-shadow-sm);
+    border: 1px solid var(--cprtdb-border);
+    border-radius: 10px;
+    background: var(--cprtdb-surface);
+    overflow: hidden;
+}
+.extform-tabs .el-tabs__header {
+    background: linear-gradient(135deg, var(--cprtdb-surface-secondary) 0%, var(--cprtdb-surface) 100%);
+    margin: 0;
+    border-bottom: 1px solid var(--cprtdb-border);
+}
+.extform-tabs .el-tabs__item {
+    font-weight: 600;
+    font-size: 14px;
+    height: 46px;
+    line-height: 46px;
+    color: var(--cprtdb-text-secondary);
+    transition: color 0.2s ease;
+}
+.extform-tabs .el-tabs__item.is-active { color: var(--cprtdb-purple); }
+.extform-tabs .el-tabs__item:hover { color: var(--cprtdb-purple-hover); }
+.extform-tab-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+.extform-tab-label i { font-size: 14px; }
+.extform-tab-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    margin-left: 4px;
+    border-radius: 999px;
+    background: var(--cprtdb-purple);
+    color: var(--cprtdb-text-inverse);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+}
+.extform-tabs .el-tabs__content { padding: 22px; }
+
+/* ===== ACTIVE INTEGRATIONS — summary + toolbar ===== */
+.extform-active-wrap { display: flex; flex-direction: column; gap: 16px; }
+.extform-active-summary { display: flex; flex-wrap: wrap; gap: 8px; }
+.extform-summary--missing i { color: var(--cprtdb-warning); }
+.extform-toolbar--table { margin-bottom: 0; }
+
+/* ===== ACTIVE INTEGRATIONS — table ===== */
+.extform-table-scroll { width: 100%; overflow-x: auto; border: 1px solid var(--cprtdb-border); border-radius: 8px; background: var(--cprtdb-surface); }
+.extform-active-table { border: none; }
+.extform-active-table .el-table__header th {
+    background: var(--cprtdb-surface-secondary) !important;
+    color: var(--cprtdb-text-primary);
+    font-weight: 600;
+    font-size: 12px;
+}
+.extform-active-table .el-table__row:hover > td { background: var(--cprtdb-surface-hover) !important; }
+
+.extform-cell-name { display: flex; align-items: center; gap: 10px; }
+.extform-cell-name > i {
+    flex: 0 0 auto;
+    width: 30px; height: 30px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 8px;
+    background: var(--cprtdb-purple-light);
+    color: var(--cprtdb-purple);
+    font-size: 13px;
+}
+.extform-cell-title { font-weight: 600; color: var(--cprtdb-text-primary); font-size: 13px; line-height: 1.3; }
+.extform-cell-sub { font-size: 11px; color: var(--cprtdb-text-muted); }
+.extform-cell-form { display: flex; align-items: center; gap: 7px; color: var(--cprtdb-text-secondary); font-size: 13px; }
+.extform-cell-form i { color: var(--cprtdb-text-muted); }
+.extform-cell-muted { color: var(--cprtdb-text-muted); font-size: 12px; }
+.extform-cell-num { font-weight: 600; color: var(--cprtdb-text-primary); }
+
+.extform-chip-row { display: inline-flex; flex-wrap: wrap; gap: 4px; max-width: 220px; }
+.extform-mini-tag { font-size: 11px; }
+.extform-task-on { color: var(--cprtdb-purple); font-size: 15px; }
+
+/* ===== STEP 3 — option rows + warnings + edit badge ===== */
+.extform-config-intro-text { flex: 1 1 auto; min-width: 0; }
+.extform-config-edit-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 6px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--cprtdb-warning-light);
+    color: var(--cprtdb-warning);
+}
+.extform-opt-name { font-weight: 600; }
+.extform-opt-meta {
+    float: right;
+    font-size: 11px;
+    color: var(--cprtdb-text-muted);
+}
+.extform-options-warn {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    background: var(--cprtdb-warning-light);
+    border: 1px solid var(--cprtdb-warning);
+    color: var(--cprtdb-text-secondary);
+    font-size: 12px;
+    line-height: 1.5;
+}
+.extform-options-warn i { color: var(--cprtdb-warning); font-size: 14px; margin-top: 1px; }
+
+/* ===== TASK PANEL ===== */
+.extform-task-block {
+    margin: 4px 0 18px 0;
+    border: 1px solid var(--cprtdb-border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--cprtdb-surface-secondary);
+}
+.extform-task-toggle-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, var(--cprtdb-purple-light) 0%, var(--cprtdb-surface-secondary) 100%);
+}
+.extform-task-toggle-row .el-checkbox { font-size: 14px; }
+.extform-task-toggle-row .el-checkbox i { color: var(--cprtdb-purple); margin-right: 4px; }
+.extform-task-hint { font-size: 11px; color: var(--cprtdb-text-muted); }
+.extform-task-fields {
+    padding: 16px;
+    border-top: 1px solid var(--cprtdb-border-light);
+    background: var(--cprtdb-surface);
+}
+
+/* slide transition for the task panel */
+.extform-slide-enter-active, .extform-slide-leave-active { transition: all 0.25s ease; max-height: 600px; opacity: 1; }
+.extform-slide-enter-from, .extform-slide-leave-to { opacity: 0; max-height: 0; transform: translateY(-6px); }
+
+/* ===== ACTIVE TABLE RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .extform-tabs .el-tabs__content { padding: 14px; }
+    .extform-cell-name > i { width: 26px; height: 26px; }
+    .extform-chip-row { max-width: 120px; }
+}
+
+/* ===== DARK MODE FINE-TUNES (new components) ===== */
+[data-theme="dark"] .extform-tabs.el-tabs--border-card,
+[data-theme="dark"] .extform-table-scroll,
+[data-theme="dark"] .extform-active-table .el-table__header th { background-color: var(--cprtdb-surface); }
+[data-theme="dark"] .extform-task-block { background-color: var(--cprtdb-surface-secondary); }
+[data-theme="dark"] .extform-task-fields { background-color: var(--cprtdb-surface); }
+[data-theme="dark"] .extform-options-warn { color: var(--cprtdb-text-secondary); }
+
+/* ============================================================================
+ *  v1.2.0 — RICHER CARDS + HEALTH BADGES + ACTIVITY + PAGINATION
+ * ========================================================================== */
+
+/* ===== CARD DETAIL: author, events, features sections ===== */
+.extform-card-author { font-style: normal; }
+.extform-card-events,
+.extform-card-features { margin-top: 12px; }
+.extform-card-events-label,
+.extform-card-features-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--cprtdb-text-muted);
+    margin-bottom: 6px;
+}
+.extform-card-events-label i { color: var(--cprtdb-purple); }
+.extform-card-features-label i { color: var(--cprtdb-warning); }
+.extform-card-events-chips,
+.extform-card-features-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.extform-card-footer-links { display: flex; align-items: center; gap: 12px; }
+.extform-card-adaptver { font-size: 11px; color: var(--cprtdb-text-muted); }
+
+/* ===== TABLE: type stack (type tag + object type) ===== */
+.extform-cell-typestack { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; }
+.extform-cell-objtype { font-size: 11px; color: var(--cprtdb-text-muted); text-transform: capitalize; }
+
+/* ===== TABLE: activity column ===== */
+.extform-cell-activity { display: flex; flex-direction: column; gap: 2px; }
+.extform-cell-counts { display: flex; gap: 10px; font-size: 12px; font-weight: 600; }
+.extform-count-ok { color: var(--cprtdb-success); display: inline-flex; align-items: center; gap: 3px; }
+.extform-count-fail { color: var(--cprtdb-danger); display: inline-flex; align-items: center; gap: 3px; }
+.extform-cell-activity .extform-cell-muted { font-size: 11px; }
+
+/* ===== HEALTH BADGE ===== */
+.extform-health-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: capitalize;
+    line-height: 1.4;
+}
+.extform-health--healthy  { background: var(--cprtdb-success-light); color: var(--cprtdb-success); }
+.extform-health--warning  { background: var(--cprtdb-warning-light); color: var(--cprtdb-warning); }
+.extform-health--error    { background: var(--cprtdb-danger-light); color: var(--cprtdb-danger); }
+.extform-health--unknown  { background: var(--cprtdb-surface-secondary); color: var(--cprtdb-text-muted); }
+
+/* ===== PAGINATION ===== */
+.extform-pagination-wrap {
+    display: flex;
+    justify-content: flex-end;
+    padding: 12px 4px 4px 4px;
+}
+.extform-pagination-wrap .el-pagination { padding: 0; }
+.extform-pagination-wrap .el-pagination .el-pager li,
+.extform-pagination-wrap .el-pagination .btn-prev,
+.extform-pagination-wrap .el-pagination .btn-next { border-radius: 6px; }
+
+/* ===== LOADING BUTTON STATES — ensure spinner + label read well ===== */
+.extform-card-actions .el-button.is-loading,
+.extform-active-table .el-button.is-loading { opacity: 0.85; }
+
+/* ===== TABLE chip rows wrap cleanly on narrow screens ===== */
+.extform-chip-row { display: inline-flex; flex-wrap: wrap; gap: 4px; max-width: 180px; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .extform-pagination-wrap { justify-content: center; }
+    .extform-chip-row { max-width: 110px; }
+    .extform-cell-name > i { width: 26px; height: 26px; }
+}
+
+/* ===== DARK MODE: new components ===== */
+[data-theme="dark"] .extform-health--unknown { background-color: var(--cprtdb-surface-secondary); }
+[data-theme="dark"] .extform-pagination-wrap .el-pagination .el-pager li { background-color: var(--cprtdb-surface-secondary); }
+

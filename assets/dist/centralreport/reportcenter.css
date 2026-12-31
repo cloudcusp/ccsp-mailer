@@ -1,0 +1,859 @@
+/* ==================== CSS VARIABLES (LIGHT & DARK MODE) ==================== */
+:root {
+    --ccsprpt-bg: #f5f7fa;
+    --ccsprpt-surface: #ffffff;
+    --ccsprpt-surface-secondary: #f8f9fb;
+    --ccsprpt-surface-hover: #fafbfc;
+    --ccsprpt-border: #e4e7ed;
+    --ccsprpt-border-light: #f0f2f5;
+    --ccsprpt-accent: #409eff;
+    --ccsprpt-accent-hover: #66b1ff;
+    --ccsprpt-accent-light: rgba(64, 158, 255, 0.1);
+    --ccsprpt-success: #67c23a;
+    --ccsprpt-success-light: rgba(103, 194, 58, 0.1);
+    --ccsprpt-warning: #e6a23c;
+    --ccsprpt-warning-light: rgba(230, 162, 60, 0.1);
+    --ccsprpt-danger: #f56c6c;
+    --ccsprpt-danger-light: rgba(245, 108, 108, 0.1);
+    --ccsprpt-info: #909399;
+    --ccsprpt-text-primary: #303133;
+    --ccsprpt-text-secondary: #606266;
+    --ccsprpt-text-muted: #909399;
+    --ccsprpt-text-inverse: #ffffff;
+    --ccsprpt-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --ccsprpt-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --ccsprpt-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --ccsprpt-active-bg: var(--ccsprpt-accent-light);
+    --ccsprpt-active-border: var(--ccsprpt-accent);
+}
+
+[data-theme="dark"] {
+    --ccsprpt-bg: #0f1117;
+    --ccsprpt-surface: #1a1d2e;
+    --ccsprpt-surface-secondary: #222538;
+    --ccsprpt-surface-hover: #262940;
+    --ccsprpt-border: #2d3148;
+    --ccsprpt-border-light: #252840;
+    --ccsprpt-accent: #409eff;
+    --ccsprpt-accent-hover: #66b1ff;
+    --ccsprpt-accent-light: rgba(64, 158, 255, 0.2);
+    --ccsprpt-success: #67c23a;
+    --ccsprpt-success-light: rgba(103, 194, 58, 0.15);
+    --ccsprpt-warning: #e6a23c;
+    --ccsprpt-warning-light: rgba(230, 162, 60, 0.15);
+    --ccsprpt-danger: #f56c6c;
+    --ccsprpt-danger-light: rgba(245, 108, 108, 0.15);
+    --ccsprpt-info: #909399;
+    --ccsprpt-text-primary: #e4e6f0;
+    --ccsprpt-text-secondary: #a0a3b5;
+    --ccsprpt-text-muted: #6b6e82;
+    --ccsprpt-text-inverse: #ffffff;
+    --ccsprpt-shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
+    --ccsprpt-shadow-md: 0 4px 12px rgba(0,0,0,0.3);
+    --ccsprpt-shadow-lg: 0 8px 28px rgba(0,0,0,0.4);
+    --ccsprpt-active-bg: var(--ccsprpt-accent-light);
+    --ccsprpt-active-border: var(--ccsprpt-accent);
+}
+
+/* top bar fix for fixed position */
+.ccspmailer-admin-wrapper {
+    position: fixed;
+    width: -webkit-fill-available;
+}
+
+/* footer fix */
+#wpfooter {
+    background: var(--ccsprpt-surface) !important;
+}
+
+/* ==================== ROOT CONTAINER ==================== */
+.ccsprpt_center {
+    display: flex;
+    width: -webkit-fill-available;
+    height: 100%;
+    background-color: var(--ccsprpt-bg);
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    color: var(--ccsprpt-text-primary);
+    position: fixed;
+    overflow: hidden;
+}
+
+/* ==================== MOBILE TOGGLE & OVERLAY ==================== */
+.ccsprpt_mobile-toggle {
+    display: none;
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 1001;
+    background-color: var(--ccsprpt-accent) !important;
+    border-color: var(--ccsprpt-accent) !important;
+}
+
+.ccsprpt_overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}
+
+/* ==================== SIDEBAR ==================== */
+.ccsprpt_sidebar {
+    background-color: var(--ccsprpt-surface);
+    border-right: 1px solid var(--ccsprpt-border);
+    display: flex;
+    flex-direction: column;
+    transition: width 0.25s ease-in-out;
+    box-shadow: var(--ccsprpt-shadow-sm);
+    z-index: 1000;
+    height: 100%;
+    flex-shrink: 0;
+}
+
+.ccsprpt_sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    border-bottom: 1px solid var(--ccsprpt-border);
+}
+
+.ccsprpt_sidebar-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+    color: var(--ccsprpt-text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.ccsprpt_sidebar-title i {
+    color: var(--ccsprpt-accent);
+}
+
+.ccsprpt_collapse-btn {
+    padding: 0 !important;
+    min-height: auto !important;
+    color: var(--ccsprpt-text-secondary) !important;
+}
+
+.ccsprpt_collapse-btn:hover {
+    color: var(--ccsprpt-accent) !important;
+}
+
+.ccsprpt_search-wrapper {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--ccsprpt-border-light);
+}
+
+.ccsprpt_nav-scroll {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 10rem !important;
+    scrollbar-width: none !important; /* Firefox */
+    -ms-overflow-style: none !important;  /* IE 10+ */
+}
+
+.ccsprpt_nav-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+.ccsprpt_nav-scroll::-webkit-scrollbar-thumb {
+    background: var(--ccsprpt-text-muted);
+    border-radius: 3px;
+}
+.ccsprpt-nav-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ==================== GROUP TITLES ==================== */
+.ccsprpt_nav-group {
+    margin-bottom: 8px;
+}
+
+.ccsprpt_group-title {
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ccsprpt-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.ccsprpt_group-title:hover {
+    background-color: var(--ccsprpt-surface-hover);
+}
+
+.ccsprpt_group-title-fav {
+    color: var(--ccsprpt-warning);
+    text-transform: none;
+    font-size: 0.9rem;
+}
+
+.ccsprpt_group-title-fav i {
+    margin-right: 8px;
+}
+
+.ccsprpt_expand-arrow {
+    margin-right: 8px;
+    font-size: 0.7rem;
+    color: var(--ccsprpt-text-muted);
+    transition: transform 0.2s ease-in-out;
+    width: 10px;
+    text-align: center;
+}
+
+.ccsprpt_collapsed-arrow {
+    transform: rotate(-90deg);
+}
+
+.ccsprpt_group-counter {
+    margin-left: auto;
+    background: var(--ccsprpt-bg);
+    color: var(--ccsprpt-text-muted);
+    font-size: 0.7rem;
+    padding: 1px 8px;
+    border-radius: 10px;
+    border: 1px solid var(--ccsprpt-border);
+}
+
+/* ==================== NAV ITEMS ==================== */
+.ccsprpt_nav-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px 10px 32px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--ccsprpt-text-regular, var(--ccsprpt-text-secondary));
+    border-left: 3px solid transparent;
+    transition: all 0.2s ease-in-out;
+    position: relative;
+    outline: none;
+}
+
+.ccsprpt_nav-item.is-gated{
+    display: none !important;
+}
+
+.ccsprpt_nav-item:hover,
+.ccsprpt_nav-item:focus {
+    background-color: var(--ccsprpt-surface-hover);
+    color: var(--ccsprpt-accent);
+}
+
+.ccsprpt_nav-item.active {
+    background-color: var(--ccsprpt-active-bg);
+    color: var(--ccsprpt-active-border);
+    border-left-color: var(--ccsprpt-active-border);
+    font-weight: 600;
+}
+
+.ccsprpt_nav-icon {
+    width: 18px;
+    text-align: center;
+    margin-right: 10px;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
+.ccsprpt_nav-text {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ccsprpt_badge {
+    margin-left: 6px;
+    margin-right: 6px;
+    transform: scale(.8);
+}
+
+.ccsprpt_fav-icon {
+    font-size: 0.75rem;
+    color: var(--ccsprpt-text-muted);
+    cursor: pointer;
+    padding: 4px;
+    transition: color 0.2s;
+    margin-left: 4px;
+}
+
+.ccsprpt_fav-icon:hover {
+    color: var(--ccsprpt-warning);
+}
+
+.ccsprpt_fav-icon.active {
+    color: var(--ccsprpt-warning);
+}
+
+.ccsprpt_nav-group > .ccsprpt_nav-item {
+    padding-left: 16px;
+}
+
+/* ==================== COLLAPSED STATE ==================== */
+.ccsprpt_collapsed .ccsprpt_nav-item {
+    justify-content: center;
+    padding: 12px 0;
+}
+
+.ccsprpt_collapsed .ccsprpt_nav-icon {
+    margin-right: 0;
+    font-size: 1.1rem;
+}
+
+.ccsprpt_collapsed .ccsprpt_sidebar-header {
+    justify-content: center;
+}
+
+/* ==================== NO RESULTS ==================== */
+.ccsprpt_no-results {
+    padding: 32px 16px;
+    text-align: center;
+    color: var(--ccsprpt-text-secondary);
+}
+
+.ccsprpt_no-results i {
+    font-size: 2rem;
+    color: var(--ccsprpt-text-muted);
+    margin-bottom: 8px;
+}
+
+.ccsprpt_no-results p {
+    font-size: 0.85rem;
+    margin: 8px 0 0;
+}
+
+/* ==================== CONTENT AREA ==================== */
+.ccsprpt_content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 100%;
+    background-color: var(--ccsprpt-bg);
+}
+
+.ccsprpt_content-header {
+    padding: 16px 24px;
+    background: var(--ccsprpt-surface);
+    border-bottom: 1px solid var(--ccsprpt-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    box-shadow: var(--ccsprpt-shadow-sm);
+}
+
+.ccsprpt_header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ccsprpt_content-header h1 {
+    font-size: 20px;
+    margin: 0;
+    font-weight: 600;
+    color: var(--ccsprpt-text-primary);
+}
+
+.ccsprpt_content-body {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 10rem !important;
+    scrollbar-width: none !important; /* Firefox */
+    -ms-overflow-style: none !important;  /* IE 10+ */
+}
+
+.ccsprpt_content-body::-webkit-scrollbar { width: 8px; }
+.ccsprpt_content-body::-webkit-scrollbar-track { background: transparent; }
+.ccsprpt_content-body::-webkit-scrollbar-thumb {
+    background: var(--ccsprpt-text-muted);
+    border-radius: 4px;
+}
+
+/* ==================== STATES ==================== */
+.ccsprpt_error-state,
+.ccsprpt_empty-state {
+    text-align: center;
+    padding: 64px 16px;
+    color: var(--ccsprpt-text-secondary);
+    background: var(--ccsprpt-surface);
+}
+
+.ccsprpt_error-state i,
+.ccsprpt_empty-state i {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    display: block;
+}
+
+.ccsprpt_error-state i {
+    color: var(--ccsprpt-danger);
+}
+
+.ccsprpt_empty-state i {
+    color: var(--ccsprpt-accent);
+}
+
+.ccsprpt_error-state h3,
+.ccsprpt_empty-state h3 {
+    margin: 0 0 8px;
+    color: var(--ccsprpt-text-primary);
+}
+
+.ccsprpt_error-state p,
+.ccsprpt_empty-state p {
+    margin: 0 0 16px;
+    font-size: 0.95rem;
+}
+
+.ccsprpt_skeleton {
+    padding: 24px;
+    background: var(--ccsprpt-surface);
+    border-radius: 8px;
+    box-shadow: var(--ccsprpt-shadow-sm);
+}
+
+/* ==================== ASYNC PLACEHOLDERS ==================== */
+.ccsprpt_loading-placeholder,
+.ccsprpt_error-placeholder {
+    padding: 48px;
+    text-align: center;
+    color: var(--ccsprpt-text-secondary);
+    font-size: 0.95rem;
+}
+
+.ccsprpt_loading-placeholder i {
+    margin-right: 8px;
+    color: var(--ccsprpt-accent);
+}
+
+.ccsprpt_error-placeholder {
+    color: var(--ccsprpt-danger);
+}
+
+/* Push notification reports body fix start */
+.ccsprpt_content-body .pn_analytics_wrapper {
+    padding: 24px !important;
+}
+.ccsprpt_content-body .pn_token_wrapper {
+    padding: 24px !important;
+}
+/* Push notification reports body fix end */
+
+/* Automation report body fix start */
+.ccsprpt_content-body .ov_overview-root,
+.ccsprpt_content-body .acvt_root,
+.ccsprpt_content-body .error_root,
+.ccsprpt_content-body .step_root,
+.ccsprpt_content-body .exec_root {
+    padding: 24px !important;
+    max-width: -webkit-fill-available;
+}
+/* Automation report body fix end */
+
+/* ==================== RESPONSIVE: TABLET ==================== */
+@media (max-width: 1024px) {
+    .ccsprpt_sidebar {
+        width: 220px !important;
+    }
+}
+
+/* ==================== RESPONSIVE: MOBILE ==================== */
+@media (max-width: 768px) {
+    .ccsprpt_mobile-toggle {
+        display: inline-flex;
+    }
+
+    .ccsprpt_overlay {
+        display: block;
+    }
+
+    .ccsprpt_sidebar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+        width: 80px !important;
+        box-shadow: var(--ccsprpt-shadow-lg);
+    }
+
+    .ccsprpt_mobile-open .ccsprpt_sidebar {
+        transform: translateX(0);
+    }
+
+    .ccsprpt_content {
+        width: 100%;
+        padding-top: 0;
+    }
+
+    .ccsprpt_content-header {
+        padding-left: 64px; /* Space for toggle button */
+    }
+
+    .ccsprpt_content-body {
+        padding: 16px;
+    }
+}
+
+
+/* ================================================================
+ * v8.3 FREE/PRO GATING — NAV LOCK INDICATOR  (Reports Center)
+ * ----------------------------------------------------------------
+ * Mirrors the Settings Center's .cpset_nav-item.is-gated affordance
+ * (and the SPA's .ccsp-sidebar__item.is-gated): gated (Pro-only on a
+ * Free build, or Pro-only with no valid license) reports stay visible
+ * & clickable in the nav — they navigate to the fallback card — but
+ * get a lock glyph and a muted icon so the gating is obvious. In
+ * collapsed mode a small corner dot replaces the lock. All tokens are
+ * the Reports Center's own --ccsprpt-* vars, so light/dark is automatic.
+ * ================================================================ */
+
+/* Muted icon on gated nav items */
+.ccsprpt_nav-item.is-gated .ccsprpt_nav-icon {
+    color: var(--ccsprpt-text-muted);
+    opacity: 0.75;
+}
+
+/* The lock glyph (shown only when the sidebar is expanded) */
+.ccsprpt_nav-lock {
+    flex: 0 0 auto;
+    margin-left: 8px;
+    color: var(--ccsprpt-text-muted);
+    font-size: 11px;
+    opacity: 0.75;
+    transition: color 0.2s, opacity 0.2s;
+}
+
+.ccsprpt_nav-item.is-gated:hover .ccsprpt_nav-lock {
+    color: var(--ccsprpt-warning);
+    opacity: 1;
+}
+
+/* Active gated item keeps the lock visible but tinted to the accent */
+.ccsprpt_nav-item.is-gated.active .ccsprpt_nav-lock {
+    color: var(--ccsprpt-accent);
+    opacity: 1;
+}
+
+/* Hide the lock glyph when the sidebar is collapsed (corner dot below
+   takes over). Added as a standalone rule so the existing collapsed
+   rules above are not disturbed. */
+.ccsprpt_center.ccsprpt_collapsed .ccsprpt_nav-lock {
+    display: none;
+}
+
+/* Collapsed sidebar: subtle corner dot on gated items */
+.ccsprpt_center.ccsprpt_collapsed .ccsprpt_nav-item.is-gated::after {
+    content: '';
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--ccsprpt-warning);
+    opacity: 0.85;
+    pointer-events: none;
+    z-index: 2;
+}
+
+
+/* ================================================================
+ * v8.3 FREE/PRO GATING — FALLBACK UPGRADE CARD  (Reports Center)
+ * ----------------------------------------------------------------
+ * The full-page "Pro only" upgrade card rendered in place of a gated
+ * report's real component (mirrors the Settings Center's
+ * .cpset-freepro-fallback and the SPA's .ccsp-freepro-fallback). It
+ * must look intentional and beautiful, not like an error.
+ *
+ * The signature "premium" gradient is indigo → purple
+ * (linear-gradient(135deg, #6366f1 → #a855f7)), carried by the top
+ * ring, the hero icon ring, the badge, the bullet checks and the
+ * CTA. It is defined locally on .ccsprpt-freepro-fallback so it never
+ * depends on the SPA's --color-* tokens being present, and never
+ * collides with the Settings Center's --cpset-fp-* tokens.
+ * ================================================================ */
+
+.ccsprpt-freepro-fallback {
+    --ccsprpt-fp-primary: #6366f1;
+    --ccsprpt-fp-accent: #a855f7;
+    --ccsprpt-fp-success: #10b981;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100%;
+    width: 100%;
+    padding: 48px 16px;
+    overflow: hidden;
+    box-sizing: border-box;
+    isolation: isolate; /* keep the ambient glow behind the card */
+}
+
+/* Ambient glow behind the card — soft indigo/purple radial blobs */
+.ccsprpt-freepro-fallback__glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 640px;
+    height: 640px;
+    transform: translate(-50%, -50%);
+    border-radius: 9999px;
+    background:
+        radial-gradient(circle at 40% 40%, rgba(99, 102, 241, 0.16) 0%, rgba(99, 102, 241, 0) 60%),
+        radial-gradient(circle at 62% 62%, rgba(168, 85, 247, 0.16) 0%, rgba(168, 85, 247, 0) 60%);
+    filter: blur(8px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.ccsprpt-freepro-fallback__card {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    background: var(--ccsprpt-surface);
+    border: 1px solid var(--ccsprpt-border);
+    border-radius: 18px;
+    box-shadow: var(--ccsprpt-shadow-lg);
+    text-align: center;
+    padding: 36px 28px 28px;
+    overflow: hidden;
+    box-sizing: border-box;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    animation: ccsprptFpFadeUp 0.5s ease both;
+}
+
+.ccsprpt-freepro-fallback__card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px -8px rgba(99, 102, 241, 0.30), var(--ccsprpt-shadow-lg);
+}
+
+/* Premium gradient ring across the top of the card */
+.ccsprpt-freepro-fallback__card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg,
+        var(--ccsprpt-fp-primary) 0%,
+        var(--ccsprpt-fp-accent) 50%,
+        var(--ccsprpt-fp-primary) 100%);
+}
+
+@keyframes ccsprptFpFadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.ccsprpt-freepro-fallback__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+/* Hero icon: gradient outer disc + soft inner tint + colored glyph,
+   with a glow. The ::after solid inner disc leaves a ~3px gradient
+   ring around the glyph. */
+.ccsprpt-freepro-fallback__icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, var(--ccsprpt-fp-primary) 0%, var(--ccsprpt-fp-accent) 100%);
+    color: white;
+    font-size: 30px;
+    box-shadow: 0 8px 22px rgba(99, 102, 241, 0.35);
+}
+
+.ccsprpt-freepro-fallback__icon::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg,
+        rgba(99, 102, 241, 0.12) 0%,
+        rgba(168, 85, 247, 0.12) 100%);
+    z-index: 0;
+}
+
+.ccsprpt-freepro-fallback__icon i {
+    position: relative;
+    z-index: 1;
+}
+
+.ccsprpt-freepro-fallback__badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 12px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, var(--ccsprpt-fp-primary) 0%, var(--ccsprpt-fp-accent) 100%);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.30);
+}
+
+.ccsprpt-freepro-fallback__module {
+    color: var(--ccsprpt-text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.ccsprpt-freepro-fallback__headline {
+    margin: 0 0 12px;
+    font-size: clamp(18px, 4vw, 24px);
+    font-weight: 700;
+    color: var(--ccsprpt-text-primary);
+    line-height: 1.25;
+}
+
+.ccsprpt-freepro-fallback__desc {
+    margin: 0 auto 26px;
+    color: var(--ccsprpt-text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 440px;
+}
+
+.ccsprpt-freepro-fallback__bullets {
+    list-style: none;
+    margin: 0 auto 26px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+    max-width: 400px;
+}
+
+.ccsprpt-freepro-fallback__bullet {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ccsprpt-text-secondary);
+    font-size: 14px;
+}
+
+/* Bullet check = gradient circle with a white check glyph */
+.ccsprpt-freepro-fallback__bullet-icon {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, var(--ccsprpt-fp-primary) 0%, var(--ccsprpt-fp-accent) 100%);
+    color: #fff;
+    font-size: 11px;
+    box-shadow: 0 2px 6px rgba(99, 102, 241, 0.28);
+}
+
+.ccsprpt-freepro-fallback__bullet-text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.ccsprpt-freepro-fallback__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+/* Primary CTA — full premium gradient */
+.ccsprpt-freepro-fallback__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 24px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--ccsprpt-fp-primary) 0%, var(--ccsprpt-fp-accent) 100%);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
+}
+
+.ccsprpt-freepro-fallback__cta:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow: 0 9px 22px rgba(99, 102, 241, 0.45);
+}
+
+.ccsprpt-freepro-fallback__cta:active {
+    transform: translateY(0);
+}
+
+/* Secondary "Back to Dashboard" — ghost button */
+.ccsprpt-freepro-fallback__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border: 1px solid var(--ccsprpt-border);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ccsprpt-text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.ccsprpt-freepro-fallback__back:hover {
+    background: var(--ccsprpt-surface-hover);
+    color: var(--ccsprpt-text-primary);
+    border-color: var(--ccsprpt-accent);
+    transform: translateY(-1px);
+}
+
+.ccsprpt-freepro-fallback__back:active {
+    transform: translateY(0);
+}
+
+.ccsprpt-freepro-fallback__footnote {
+    margin: 0;
+    color: var(--ccsprpt-text-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Responsive — stack the buttons full-width on narrow screens */
+@media (max-width: 640px) {
+    .ccsprpt-freepro-fallback { padding: 24px 12px; }
+    .ccsprpt-freepro-fallback__card { padding: 28px 18px 22px; }
+    .ccsprpt-freepro-fallback__icon { width: 60px; height: 60px; font-size: 26px; }
+    .ccsprpt-freepro-fallback__actions { flex-direction: column; align-items: stretch; }
+    .ccsprpt-freepro-fallback__cta,
+    .ccsprpt-freepro-fallback__back { width: 100%; justify-content: center; }
+}

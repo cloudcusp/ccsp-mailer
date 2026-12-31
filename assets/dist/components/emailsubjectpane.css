@@ -1,0 +1,522 @@
+/* ==================== CSS VARIABLES ==================== */
+:root {
+    --cprtdb-bg: #f5f7fa;
+    --cprtdb-surface: #ffffff;
+    --cprtdb-surface-secondary: #f8f9fb;
+    --cprtdb-surface-hover: #fafbfc;
+    --cprtdb-border: #e4e7ed;
+    --cprtdb-border-light: #f0f2f5;
+    --cprtdb-primary: #3b82f6;
+    --cprtdb-primary-hover: #2563eb;
+    --cprtdb-primary-light: rgba(59, 130, 246, 0.08);
+    --cprtdb-success: #10b981;
+    --cprtdb-success-light: rgba(16, 185, 129, 0.08);
+    --cprtdb-warning: #f59e0b;
+    --cprtdb-warning-light: rgba(245, 158, 11, 0.08);
+    --cprtdb-danger: #ef4444;
+    --cprtdb-danger-light: rgba(239, 68, 68, 0.08);
+    --cprtdb-info: #0ea5e9;
+    --cprtdb-info-light: rgba(14, 165, 233, 0.08);
+    --cprtdb-purple: #8b5cf6;
+    --cprtdb-purple-light: rgba(139, 92, 246, 0.08);
+    --cprtdb-text-primary: #1e293b;
+    --cprtdb-text-secondary: #475569;
+    --cprtdb-text-muted: #94a3b8;
+    --cprtdb-text-inverse: #ffffff;
+    --cprtdb-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --cprtdb-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --cprtdb-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --cprtdb-shadow-card: 0 1px 3px rgba(0,0,0,0.04), 0 0 0 1px rgba(0,0,0,0.02);
+    --cprtdb-radius-sm: 6px;
+    --cprtdb-radius-md: 10px;
+    --cprtdb-radius-lg: 16px;
+    --cprtdb-transition: 0.25s cubic-bezier(0.4,0,0.2,1);
+    --cprtdb-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, Oxygen, Ubuntu, sans-serif;
+}
+
+[data-theme="dark"] {
+    --cprtdb-bg: #0f1117;
+    --cprtdb-surface: #1a1d2e;
+    --cprtdb-surface-secondary: #222538;
+    --cprtdb-surface-hover: #262940;
+    --cprtdb-border: #2d3148;
+    --cprtdb-border-light: #252840;
+    --cprtdb-primary-light: rgba(59, 130, 246, 0.15);
+    --cprtdb-success-light: rgba(16, 185, 129, 0.15);
+    --cprtdb-warning-light: rgba(245, 158, 11, 0.15);
+    --cprtdb-danger-light: rgba(239, 68, 68, 0.15);
+    --cprtdb-info-light: rgba(14, 165, 233, 0.15);
+    --cprtdb-purple-light: rgba(139, 92, 246, 0.15);
+    --cprtdb-text-primary: #e4e6f0;
+    --cprtdb-text-secondary: #a0a3b5;
+    --cprtdb-text-muted: #6b6e82;
+    --cprtdb-shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
+    --cprtdb-shadow-md: 0 4px 12px rgba(0,0,0,0.3);
+    --cprtdb-shadow-lg: 0 8px 28px rgba(0,0,0,0.4);
+    --cprtdb-shadow-card: 0 1px 4px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,255,255,0.03);
+}
+/* ==================== END VARIABLES ==================== */
+
+
+/* 
+   Email Subject Pane Styles 
+   Prefix: glbl_subj_
+*/
+
+.glbl_subj_container {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border-radius: 8px;
+    color: var(--cprtdb-text-primary);
+    max-width: -webkit-fill-available;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.glbl_subj_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--cprtdb-border);
+    padding-bottom: 10px;
+    margin-bottom: 5px;
+}
+
+.glbl_subj_section_title {
+    margin: 0;
+    font-size: 16px;
+    color: var(--cprtdb-text-primary);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.glbl_subj_section_title i {
+    color: var(--cprtdb-primary);
+}
+
+/* Card System */
+.glbl_subj_card {
+    background: var(--cprtdb-surface);
+    border: 1px solid var(--cprtdb-border);
+    border-radius: 6px;
+    padding: 15px;
+    box-shadow: var(--cprtdb-shadow-sm);
+    transition: box-shadow 0.3s;
+}
+
+.glbl_subj_card:hover {
+    box-shadow: var(--cprtdb-shadow-md);
+}
+
+.glbl_subj_card_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--cprtdb-border-light);
+}
+
+.glbl_subj_card_title {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    color: var(--cprtdb-text-secondary);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.glbl_subj_card_title i {
+    color: var(--cprtdb-text-muted);
+}
+
+/* Form Elements */
+.glbl_subj_label {
+    display: block;
+    font-size: 12px;
+    color: var(--cprtdb-text-secondary);
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.glbl_subj_label_mini {
+    font-size: 11px;
+    color: var(--cprtdb-text-muted);
+    margin-bottom: 4px;
+    display: block;
+}
+
+.glbl_subj_input_el .el-input__inner {
+    border-radius: 4px;
+}
+
+.glbl_subj_form_group {
+    margin-bottom: 12px;
+}
+
+/* A/B Testing UI */
+.glbl_subj_ab_toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.glbl_subj_checkbox_text {
+    font-weight: 600;
+    color: var(--cprtdb-primary);
+}
+
+.glbl_subj_info_icon {
+    color: var(--cprtdb-text-muted);
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.glbl_subj_info_icon:hover {
+    color: var(--cprtdb-primary);
+}
+
+.glbl_subj_info_icon_small {
+    font-size: 11px;
+    color: var(--cprtdb-text-muted);
+    margin-left: 4px;
+}
+
+.glbl_subj_subjects_wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.glbl_subj_subject_entry {
+    display: flex;
+    align-items: end;
+    gap: 10px;
+    background: var(--cprtdb-surface-secondary);
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid var(--cprtdb-border-light);
+}
+
+.glbl_subj_subject_input_group {
+    flex-grow: 1;
+}
+
+.glbl_subj_percentage_group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: 130px; 
+}
+
+.glbl_subj_percentage_group .el-input-number {
+    width: 80px;
+}
+
+.glbl_subj_percent_sign {
+    font-weight: bold;
+    color: var(--cprtdb-text-secondary);
+    font-size: 12px;
+}
+
+.glbl_subj_single_badge {
+    width: 50px;
+    text-align: center;
+}
+
+.glbl_subj_single_badge .el-tag {
+    font-size: 14px;
+    font-weight: 700;
+    height: 2rem;
+}
+
+.glbl_subj_percentage_total {
+    margin-top: 5px;
+    display: flex;
+    align-items: end;
+    gap: 15px;
+}
+
+.glbl_subj_percentage_total .el-progress {
+    flex-grow: 1;
+}
+
+.glbl_subj_total_text {
+    font-size: 12px;
+    color: var(--cprtdb-text-secondary);
+    min-width: 140px;
+    text-align: right;
+}
+
+.glbl_subj_error_text {
+    color: var(--cprtdb-danger);
+    font-size: 11px;
+}
+
+.glbl_subj_warn {
+    color: var(--cprtdb-warning);
+    font-weight: bold;
+}
+
+.glbl_subj_add_variant_btn {
+    align-self: flex-start;
+    margin-top: 5px;
+}
+
+/* Grid Layout for Settings */
+.glbl_subj_settings_grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.glbl_subj_compact_fields {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.glbl_subj_form_group_inline {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+/* Tracking & UTM */
+.glbl_subj_tracking_checks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 15px;
+}
+
+.glbl_subj_divider {
+    margin: 12px 0;
+}
+
+/* Updated UTM Checkbox Area */
+.glbl_subj_utm_checkbox_area {
+    margin-bottom: 10px;
+}
+
+.glbl_subj_utm_label_text {
+    font-weight: 500;
+    color: var(--cprtdb-text-secondary);
+}
+
+.glbl_subj_utm_label_text i {
+    margin-right: 5px;
+    color: var(--cprtdb-text-muted);
+}
+
+.glbl_subj_utm_grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tooltip Styles */
+.glbl_subj_tooltip_content {
+    line-height: 1.5;
+    font-size: 12px;
+    max-width: 250px;
+}
+
+/* Utility */
+.glbl_subj_checkbox_group {
+    margin-bottom: 8px;
+}
+
+.el-input-number.is-controls-right .el-input__wrapper {
+    padding-left: 0px !important;
+    padding-right: 30px !important;
+}
+
+.glbl_subj_utm_checkbox_area .el-checkbox {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+}
+
+.glbl_subj_add_variant_btn span {
+    color: var(--cprtdb-text-inverse);
+}
+
+/* Add this new rule at the end of the file */
+.glbl_subj_utm_grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+    animation: fadeIn 0.3s ease-in-out;
+    pointer-events: auto;  /*  ENSURE INPUTS ARE CLICKABLE */
+}
+
+.glbl_subj_utm_grid .el-input {
+    pointer-events: auto;  /*  MAKE INPUTS INTERACTIVE */
+}
+
+.glbl_subj_utm_grid .el-input__wrapper {
+    pointer-events: auto;  /*  WRAPPER MUST BE INTERACTIVE */
+}
+
+.glbl_subj_utm_grid input {
+    pointer-events: auto;  /*  ACTUAL INPUT FIELD */
+}
+
+/* Ensure collapse transition doesn't block interaction */
+.el-collapse-transition {
+    overflow: visible !important;
+}
+
+/* ===== ELEMENT PLUS DARK MODE OVERRIDES ===== */
+
+.glbl_subj_container .el-input__wrapper {
+    background-color: var(--cprtdb-surface) !important;
+    box-shadow: 0 0 0 1px var(--cprtdb-border) inset !important;
+}
+
+.glbl_subj_container .el-input__wrapper:hover {
+    box-shadow: 0 0 0 1px var(--cprtdb-primary) inset !important;
+}
+
+.glbl_subj_container .el-input.is-focus .el-input__wrapper,
+.glbl_subj_container .el-input__wrapper.is-focus {
+    box-shadow: 0 0 0 1px var(--cprtdb-primary) inset !important;
+}
+
+.glbl_subj_container .el-input__inner {
+    color: var(--cprtdb-text-primary) !important;
+}
+
+.glbl_subj_container .el-input__inner::placeholder {
+    color: var(--cprtdb-text-muted);
+}
+
+.glbl_subj_container .el-textarea__inner {
+    background-color: var(--cprtdb-surface) !important;
+    color: var(--cprtdb-text-primary) !important;
+    border: 1px solid var(--cprtdb-border) !important;
+    border-radius: 4px;
+    box-shadow: none !important;
+}
+
+.glbl_subj_container .el-textarea__inner:focus {
+    border-color: var(--cprtdb-primary) !important;
+}
+
+.glbl_subj_container .el-checkbox {
+    color: var(--cprtdb-text-primary) !important;
+}
+
+.glbl_subj_container .el-checkbox__label {
+    color: var(--cprtdb-text-primary) !important;
+}
+
+.glbl_subj_container .el-checkbox__inner {
+    background-color: var(--cprtdb-surface) !important;
+    border-color: var(--cprtdb-border) !important;
+}
+
+.glbl_subj_container .el-checkbox__input.is-checked .el-checkbox__inner {
+    background-color: var(--cprtdb-primary) !important;
+    border-color: var(--cprtdb-primary) !important;
+}
+
+.glbl_subj_container .el-divider {
+    background-color: var(--cprtdb-border) !important;
+}
+
+.glbl_subj_container .el-divider__text {
+    background-color: var(--cprtdb-surface) !important;
+    color: var(--cprtdb-text-secondary) !important;
+}
+
+.glbl_subj_container .el-tag {
+    background-color: var(--cprtdb-surface-secondary) !important;
+    border-color: var(--cprtdb-border) !important;
+    color: var(--cprtdb-text-primary) !important;
+}
+
+.glbl_subj_container .el-switch__core {
+    border-color: var(--cprtdb-border) !important;
+    background-color: var(--cprtdb-border) !important;
+}
+
+.glbl_subj_container .el-switch.is-checked .el-switch__core {
+    background-color: var(--cprtdb-primary) !important;
+    border-color: var(--cprtdb-primary) !important;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+/* Desktop layout remains unchanged, below handles Tablet & Mobile */
+
+@media (max-width: 768px) {
+    .glbl_subj_settings_grid,
+    .glbl_subj_form_group_inline,
+    .glbl_subj_tracking_checks,
+    .glbl_subj_utm_grid {
+        grid-template-columns: 1fr;
+    }
+
+    .glbl_subj_subject_entry {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .glbl_subj_percentage_group {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .glbl_subj_percentage_total {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .glbl_subj_total_text {
+        text-align: left;
+        min-width: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .glbl_subj_header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .glbl_subj_card {
+        padding: 12px;
+    }
+
+    .glbl_subj_single_badge {
+        width: 100%;
+    }
+}
+
+/* unsaved changes badge added on 05 august 2026 */
+.unsaved-badge {
+  margin-left: 8px;
+  /* background: #fff7ed;
+  color: #92400e;
+  border: 1px solid rgba(249,115,22,0.22);
+  box-shadow: 0 0 6px rgba(249,115,22,0.08); */
+  animation: unsaved-blink 1.6s ease-in-out infinite;
+}
+@keyframes unsaved-blink {
+  0%, 100% { opacity: 1; transform: translateY(0); }
+  50% { opacity: 0.7; transform: translateY(-1px); }
+}

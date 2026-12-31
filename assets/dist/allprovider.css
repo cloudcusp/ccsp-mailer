@@ -1,0 +1,1244 @@
+/* ==================== CSS VARIABLES ==================== */
+:root {
+    --cprtdb-bg: #f5f7fa;
+    --cprtdb-surface: #ffffff;
+    --cprtdb-surface-secondary: #f8f9fb;
+    --cprtdb-surface-hover: #fafbfc;
+    --cprtdb-border: #e4e7ed;
+    --cprtdb-border-light: #f0f2f5;
+    --cprtdb-primary: #3b82f6;
+    --cprtdb-primary-hover: #2563eb;
+    --cprtdb-primary-light: rgba(59, 130, 246, 0.08);
+    --cprtdb-success: #10b981;
+    --cprtdb-success-light: rgba(16, 185, 129, 0.08);
+    --cprtdb-warning: #f59e0b;
+    --cprtdb-warning-light: rgba(245, 158, 11, 0.08);
+    --cprtdb-danger: #ef4444;
+    --cprtdb-danger-light: rgba(239, 68, 68, 0.08);
+    --cprtdb-info: #0ea5e9;
+    --cprtdb-info-light: rgba(14, 165, 233, 0.08);
+    --cprtdb-purple: #8b5cf6;
+    --cprtdb-purple-light: rgba(139, 92, 246, 0.08);
+    --cprtdb-text-primary: #1e293b;
+    --cprtdb-text-secondary: #475569;
+    --cprtdb-text-muted: #94a3b8;
+    --cprtdb-text-inverse: #ffffff;
+    --cprtdb-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --cprtdb-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --cprtdb-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --cprtdb-shadow-card: 0 1px 3px rgba(0,0,0,0.04), 0 0 0 1px rgba(0,0,0,0.02);
+    --cprtdb-radius-sm: 6px;
+    --cprtdb-radius-md: 10px;
+    --cprtdb-radius-lg: 16px;
+    --cprtdb-transition: 0.25s cubic-bezier(0.4,0,0.2,1);
+    --cprtdb-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, Oxygen, Ubuntu, sans-serif;
+}
+
+[data-theme="dark"] {
+    --cprtdb-bg: #0f1117;
+    --cprtdb-surface: #1a1d2e;
+    --cprtdb-surface-secondary: #222538;
+    --cprtdb-surface-hover: #262940;
+    --cprtdb-border: #2d3148;
+    --cprtdb-border-light: #252840;
+    --cprtdb-primary-light: rgba(59, 130, 246, 0.15);
+    --cprtdb-success-light: rgba(16, 185, 129, 0.15);
+    --cprtdb-warning-light: rgba(245, 158, 11, 0.15);
+    --cprtdb-danger-light: rgba(239, 68, 68, 0.15);
+    --cprtdb-info-light: rgba(14, 165, 233, 0.15);
+    --cprtdb-purple-light: rgba(139, 92, 246, 0.15);
+    --cprtdb-text-primary: #e4e6f0;
+    --cprtdb-text-secondary: #a0a3b5;
+    --cprtdb-text-muted: #6b6e82;
+    --cprtdb-shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
+    --cprtdb-shadow-md: 0 4px 12px rgba(0,0,0,0.3);
+    --cprtdb-shadow-lg: 0 8px 28px rgba(0,0,0,0.4);
+    --cprtdb-shadow-card: 0 1px 4px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,255,255,0.03);
+}
+/* ==================== END VARIABLES ==================== */
+
+/* ═══════════════════════════════════════════════════════════════
+   Email Provider Webhook Logs – Fully Scoped Styles
+   Prefix: cpep_
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Wrapper ────────────────────────────────────────────────── */
+.cpep_webhook_logs_wrapper {
+    /* background: var(--cprtdb-bg); */
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--cprtdb-text-primary);
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.cpep_webhook_logs_wrapper .cpep_header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_header_left {
+    flex: 1;
+    min-width: 260px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_page_title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--cprtdb-text-primary);
+    margin: 0 0 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    letter-spacing: -0.3px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_page_title i {
+    color: var(--cprtdb-info);
+    font-size: 24px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_page_subtitle {
+    font-size: 14px;
+    color: var(--cprtdb-text-secondary);
+    margin: 0;
+    font-weight: 400;
+}
+
+.cpep_webhook_logs_wrapper .cpep_header_right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+
+/* ── Auto-Refresh Toggle ───────────────────────────────────── */
+.cpep_webhook_logs_wrapper .cpep_autorefresh_toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid var(--cprtdb-border);
+    border-radius: 8px;
+    background: var(--cprtdb-surface);
+    transition: all 0.2s ease;
+}
+
+.cpep_webhook_logs_wrapper .cpep_autorefresh_toggle.is-active {
+    border-color: var(--cprtdb-info);
+    background: var(--cprtdb-info-light);
+}
+
+.cpep_webhook_logs_wrapper .cpep_autorefresh_label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cprtdb-text-secondary);
+}
+
+.cpep_webhook_logs_wrapper .cpep_autorefresh_unit {
+    font-size: 12px;
+    color: var(--cprtdb-text-muted);
+}
+
+/* ── Stats Cards ────────────────────────────────────────────── */
+.cpep_webhook_logs_wrapper .cpep_stats_row {
+    margin-bottom: 22px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_stats_row .el-col {
+    margin-bottom: 12px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_stat_card {
+    border-radius: 8px;
+    border: 1px solid var(--cprtdb-border);
+    background: var(--cprtdb-surface);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    cursor: default;
+}
+
+.cpep_webhook_logs_wrapper .cpep_stat_card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--cprtdb-shadow-md);
+}
+
+.cpep_webhook_logs_wrapper .cpep_stat_card--active {
+    border-color: var(--cprtdb-info) !important;
+    box-shadow: 0 0 0 2px var(--cprtdb-info-light);
+}
+
+.cpep_webhook_logs_wrapper .cpep_stat_card .el-card__body {
+    padding: 20px;
+    position: relative;
+}
+
+.cpep_webhook_logs_wrapper .cpep_stat_content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_stat_icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.cpep_webhook_logs_wrapper .cpep_stat_info {
+    flex: 1;
+    min-width: 0;
+}
+
+.cpep_webhook_logs_wrapper .cpep_stat_label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--cprtdb-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_stat_value {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--cprtdb-text-primary);
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_stat_description {
+    font-size: 11px;
+    color: var(--cprtdb-text-muted);
+    margin-top: 2px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_stat_card_hint {
+    position: absolute;
+    bottom: 6px;
+    right: 12px;
+    font-size: 10px;
+    color: var(--cprtdb-text-muted);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.cpep_webhook_logs_wrapper .cpep_stat_card:hover .cpep_stat_card_hint {
+    opacity: 1;
+}
+
+/* ── Toolbar ────────────────────────────────────────────────── */
+.cpep_webhook_logs_wrapper .cpep_toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* flex-wrap: wrap; */
+    gap: 12px;
+    background: var(--cprtdb-surface);
+    border: 1px solid var(--cprtdb-border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_toolbar_left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_toolbar_right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+
+/* ── Filter Badge ───────────────────────────────────────────── */
+.cpep_webhook_logs_wrapper .cpep_filter_badge .el-badge__content {
+    border: none;
+}
+
+/* ── Column Dropdown ────────────────────────────────────────── */
+.cpep_webhook_logs_wrapper .cpep_column_dropdown {
+    display: inline-block;
+}
+
+.cpep_webhook_logs_wrapper .cpep_column_dropdown .el-dropdown-menu__item {
+    display: flex;
+    align-items: center;
+    padding: 6px 16px;
+    font-size: 13px;
+}
+
+/* ── Bulk Actions ───────────────────────────────────────────── */
+.cpep_webhook_logs_wrapper .cpep_bulk_actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, var(--cprtdb-info-light) 0%, var(--cprtdb-surface) 100%);
+    border: 1px solid var(--cprtdb-info);
+    border-radius: 10px;
+    padding: 12px 20px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_bulk_info {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cprtdb-info);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_bulk_info i {
+    font-size: 16px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_bulk_buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ── Empty State ────────────────────────────────────────────── */
+.cpep_empty_state_button {
+    font-size: 14px !important;
+    text-align: center !important;
+}
+
+.cpep_empty_state_button span {
+    display: flex;
+    font-size: 14px !important;
+    align-items: baseline;
+    max-height: 1rem !important;
+}
+
+.cpep_empty_state_button i {
+    margin-right: 6px;
+    font-size: 14px !important;
+}
+
+.cpep_webhook_logs_wrapper .cpep_empty_state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 350px;
+    background: var(--cprtdb-surface);
+    border: 1px solid var(--cprtdb-border);
+    border-radius: 12px;
+    padding: 40px;
+    text-align: center;
+}
+
+.cpep_webhook_logs_wrapper .cpep_empty_state i {
+    font-size: 66px;
+    color: var(--cprtdb-text-muted);
+    margin-bottom: 16px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_empty_state h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--cprtdb-text-primary);
+    margin: 0 0 8px 0;
+}
+
+.cpep_webhook_logs_wrapper .cpep_empty_state p {
+    font-size: 14px;
+    color: var(--cprtdb-text-muted);
+    margin: 0;
+    max-width: 400px;
+}
+
+/* ── Table Card ─────────────────────────────────────────────── */
+.cpep_webhook_logs_wrapper .cpep_table_card {
+    border-radius: 12px;
+    border: 1px solid var(--cprtdb-border);
+    background: var(--cprtdb-surface);
+    overflow: hidden;
+}
+
+.cpep_webhook_logs_wrapper .cpep_table_card .el-card__body {
+    padding: 0;
+}
+
+/* ── Table Header Tooltip Label ─────────────────────────────── */
+.cpep_webhook_logs_wrapper .cpep_th_label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: help;
+}
+
+.cpep_webhook_logs_wrapper .cpep_th_info {
+    font-size: 11px;
+    color: var(--cprtdb-text-muted);
+    transition: color 0.15s;
+}
+
+.cpep_webhook_logs_wrapper .cpep_th_label:hover .cpep_th_info {
+    color: var(--cprtdb-info);
+}
+
+/* ── Table Cell Styles ──────────────────────────────────────── */
+.cpep_webhook_logs_wrapper .cpep_id_cell {
+    font-weight: 700;
+    color: var(--cprtdb-info);
+    cursor: pointer;
+    font-size: 13px;
+    transition: color 0.15s;
+}
+
+.cpep_webhook_logs_wrapper .cpep_id_cell:hover {
+    color: var(--cprtdb-primary-hover);
+    text-decoration: underline;
+}
+
+.cpep_webhook_logs_wrapper .cpep_provider_badge {
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+.cpep_webhook_logs_wrapper .cpep_event_type_cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_event_type_cell i {
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.cpep_webhook_logs_wrapper .cpep_event_type_text {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--cprtdb-text-primary);
+    font-family: 'Courier New', 'Fira Code', monospace;
+}
+
+.cpep_webhook_logs_wrapper .cpep_hash_cell {
+    display: flex;
+    align-items: center;
+}
+
+.cpep_webhook_logs_wrapper .cpep_hash_text {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    color: var(--cprtdb-text-secondary);
+    cursor: pointer;
+    transition: color 0.15s;
+}
+
+.cpep_webhook_logs_wrapper .cpep_hash_text:hover {
+    color: var(--cprtdb-info);
+}
+
+.cpep_webhook_logs_wrapper .cpep_status_badge {
+    border-radius: 6px;
+    font-weight: 600;
+    text-transform: capitalize;
+    letter-spacing: 0.3px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_attempts_cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_attempts_max {
+    color: var(--cprtdb-text-muted);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.cpep_webhook_logs_wrapper .cpep_error_cell {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_error_text {
+    color: var(--cprtdb-danger);
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cpep_webhook_logs_wrapper .cpep_date_cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_date_text {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--cprtdb-text-primary);
+}
+
+.cpep_webhook_logs_wrapper .cpep_date_ago {
+    font-size: 11px;
+    color: var(--cprtdb-text-muted);
+}
+
+/* ── Pagination Bar — Server-Side with Jumper & Go-to ───────── */
+.cpep_webhook_logs_wrapper .cpep_pagination_bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: var(--cprtdb-surface-secondary);
+    border-top: 1px solid var(--cprtdb-border);
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_pagination_info {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--cprtdb-text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_pagination_pages {
+    color: var(--cprtdb-text-muted);
+    font-size: 12px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_pagination_controls {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.cpep_webhook_logs_wrapper .cpep_pagination_goto {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+/* ── Detail Drawer ──────────────────────────────────────────── */
+.cpep_webhook_logs_wrapper .cpep_drawer_loading,
+.cpep_webhook_logs_wrapper .cpep_drawer_error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 250px;
+    text-align: center;
+    color: var(--cprtdb-text-secondary);
+}
+
+.cpep_webhook_logs_wrapper .cpep_drawer_loading i,
+.cpep_webhook_logs_wrapper .cpep_drawer_error i {
+    font-size: 40px;
+    margin-bottom: 16px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_drawer_loading i {
+    color: var(--cprtdb-info);
+}
+
+.cpep_webhook_logs_wrapper .cpep_drawer_error i {
+    color: var(--cprtdb-danger);
+}
+
+.cpep_webhook_logs_wrapper .cpep_drawer_loading p,
+.cpep_webhook_logs_wrapper .cpep_drawer_error p {
+    font-size: 15px;
+    margin: 0;
+}
+
+/* ── Detail: Status Header ──────────────────────────────────── */
+.cpep_webhook_logs_wrapper .cpep_detail_status_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_detail_status_left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.cpep_webhook_logs_wrapper .cpep_detail_status_right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ── Detail: Event Banner ───────────────────────────────────── */
+.cpep_webhook_logs_wrapper .cpep_detail_event_banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: linear-gradient(135deg, var(--cprtdb-info-light) 0%, var(--cprtdb-surface) 100%);
+    border: 1px solid var(--cprtdb-info);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 22px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_detail_event_banner > i {
+    font-size: 28px;
+    flex-shrink: 0;
+}
+
+.cpep_webhook_logs_wrapper .cpep_detail_event_banner_text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_detail_event_type_name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--cprtdb-text-primary);
+    font-family: 'Courier New', 'Fira Code', monospace;
+}
+
+.cpep_webhook_logs_wrapper .cpep_detail_event_category {
+    font-size: 12px;
+    color: var(--cprtdb-text-secondary);
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.cpep_webhook_logs_wrapper .cpep_detail_event_category i {
+    margin-right: 4px;
+}
+
+/* ── Detail: Info Grid ──────────────────────────────────────── */
+.cpep_webhook_logs_wrapper .cpep_detail_grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_detail_card {
+    background: var(--cprtdb-surface);
+    border: 1px solid var(--cprtdb-border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.cpep_webhook_logs_wrapper .cpep_detail_card_title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cprtdb-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 12px 16px;
+    background: var(--cprtdb-surface-secondary);
+    border-bottom: 1px solid var(--cprtdb-border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_detail_card_title i {
+    color: var(--cprtdb-info);
+    font-size: 13px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_detail_card_body {
+    padding: 12px 16px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_detail_row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--cprtdb-border-light);
+    gap: 12px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_detail_row:last-child {
+    border-bottom: none;
+}
+
+.cpep_webhook_logs_wrapper .cpep_detail_label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--cprtdb-text-secondary);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.cpep_webhook_logs_wrapper .cpep_detail_value {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--cprtdb-text-primary);
+    text-align: right;
+    word-break: break-all;
+}
+
+.cpep_webhook_logs_wrapper .cpep_hash_value {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: var(--cprtdb-text-secondary);
+}
+
+.cpep_webhook_logs_wrapper .cpep_text_success {
+    color: var(--cprtdb-success);
+    font-weight: 600;
+}
+
+/* ── Detail: Error Box ──────────────────────────────────────── */
+.cpep_webhook_logs_wrapper .cpep_detail_error_box {
+    background: var(--cprtdb-danger-light);
+    border: 1px solid var(--cprtdb-danger);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 22px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_detail_error_header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--cprtdb-danger-light);
+    border-bottom: 1px solid var(--cprtdb-danger);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cprtdb-danger);
+}
+
+.cpep_webhook_logs_wrapper .cpep_detail_error_header i {
+    font-size: 14px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_detail_error_body {
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--cprtdb-danger);
+    line-height: 1.6;
+    font-family: 'Courier New', monospace;
+    word-break: break-word;
+    white-space: pre-wrap;
+}
+
+/* ── Detail: Payload Section ────────────────────────────────── */
+.cpep_webhook_logs_wrapper .cpep_detail_payload_section {
+    background: var(--cprtdb-surface);
+    border: 1px solid var(--cprtdb-border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 22px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_detail_section_header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--cprtdb-surface-secondary);
+    border-bottom: 1px solid var(--cprtdb-border);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cprtdb-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_detail_section_header i {
+    color: var(--cprtdb-info);
+    font-size: 14px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_detail_payload_body {
+    padding: 0;
+    max-height: 350px;
+    overflow: auto;
+}
+
+.cpep_webhook_logs_wrapper .cpep_detail_payload_body pre {
+    margin: 0;
+    padding: 16px;
+    font-family: 'Fira Code', 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--cprtdb-text-primary);
+    background: var(--cprtdb-surface-hover);
+    white-space: pre-wrap;
+    word-break: break-word;
+    tab-size: 2;
+}
+
+/* ── Detail: Timeline ───────────────────────────────────────── */
+.cpep_webhook_logs_wrapper .cpep_detail_timeline_section {
+    background: var(--cprtdb-surface);
+    border: 1px solid var(--cprtdb-border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 22px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_timeline {
+    padding: 20px 16px;
+    position: relative;
+}
+
+.cpep_webhook_logs_wrapper .cpep_timeline_item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    position: relative;
+    padding-bottom: 20px;
+    padding-left: 4px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_timeline_item:last-child {
+    padding-bottom: 0;
+}
+
+.cpep_webhook_logs_wrapper .cpep_timeline_item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 20px;
+    bottom: 0;
+    width: 2px;
+    background: var(--cprtdb-border);
+}
+
+.cpep_webhook_logs_wrapper .cpep_timeline_dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    border: 3px solid var(--cprtdb-surface);
+    box-shadow: 0 0 0 2px var(--cprtdb-border);
+}
+
+.cpep_webhook_logs_wrapper .cpep_timeline_dot--received { background: var(--cprtdb-info); box-shadow: 0 0 0 2px var(--cprtdb-info); }
+.cpep_webhook_logs_wrapper .cpep_timeline_dot--available { background: var(--cprtdb-warning); box-shadow: 0 0 0 2px var(--cprtdb-warning); }
+.cpep_webhook_logs_wrapper .cpep_timeline_dot--reserved { background: var(--cprtdb-primary); box-shadow: 0 0 0 2px var(--cprtdb-primary); }
+.cpep_webhook_logs_wrapper .cpep_timeline_dot--processed { background: var(--cprtdb-success); box-shadow: 0 0 0 2px var(--cprtdb-success); }
+.cpep_webhook_logs_wrapper .cpep_timeline_dot--error { background: var(--cprtdb-danger); box-shadow: 0 0 0 2px var(--cprtdb-danger); }
+
+.cpep_webhook_logs_wrapper .cpep_timeline_content {
+    flex: 1;
+    padding-top: 0;
+}
+
+.cpep_webhook_logs_wrapper .cpep_timeline_label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cprtdb-text-primary);
+}
+
+.cpep_webhook_logs_wrapper .cpep_timeline_time {
+    font-size: 12px;
+    color: var(--cprtdb-text-muted);
+    margin-top: 2px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1200px) {
+    .cpep_webhook_logs_wrapper .cpep_detail_grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cpep_webhook_logs_wrapper .cpep_pagination_bar {
+        justify-content: center;
+    }
+
+    .cpep_webhook_logs_wrapper .cpep_pagination_info {
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 8px;
+    }
+
+    .cpep_webhook_logs_wrapper .cpep_pagination_goto {
+        width: 100%;
+        justify-content: center;
+        margin-top: 8px;
+    }
+}
+
+@media (max-width: 992px) {
+    .cpep_webhook_logs_wrapper .cpep_toolbar_left {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .cpep_webhook_logs_wrapper .cpep_toolbar_left .el-select,
+    .cpep_webhook_logs_wrapper .cpep_toolbar_left .el-input,
+    .cpep_webhook_logs_wrapper .cpep_toolbar_left .el-date-editor {
+        width: 100% !important;
+        margin-left: 0 !important;
+        margin-bottom: 8px;
+    }
+
+    .cpep_webhook_logs_wrapper .cpep_toolbar_right {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .cpep_webhook_logs_wrapper .cpep_detail_grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .cpep_webhook_logs_wrapper {
+        padding: 12px;
+    }
+
+    .cpep_webhook_logs_wrapper .cpep_page_title {
+        font-size: 20px;
+    }
+
+    .cpep_webhook_logs_wrapper .cpep_stat_value {
+        font-size: 22px;
+    }
+
+    .cpep_webhook_logs_wrapper .cpep_header_right {
+        width: 100%;
+        justify-content: stretch;
+    }
+
+    .cpep_webhook_logs_wrapper .cpep_header_right .el-button {
+        flex: 1;
+    }
+
+    .cpep_webhook_logs_wrapper .cpep_bulk_actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cpep_webhook_logs_wrapper .cpep_bulk_buttons {
+        width: 100%;
+    }
+
+    .cpep_webhook_logs_wrapper .cpep_pagination_bar {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .cpep_webhook_logs_wrapper .cpep_pagination_controls {
+        width: 100%;
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 576px) {
+    .cpep_webhook_logs_wrapper .cpep_stat_icon {
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+    }
+
+    .cpep_webhook_logs_wrapper .cpep_stat_value {
+        font-size: 20px;
+    }
+
+    .cpep_webhook_logs_wrapper .cpep_detail_event_banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cpep_webhook_logs_wrapper .cpep_detail_status_header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cpep_webhook_logs_wrapper .cpep_autorefresh_toggle {
+        flex-wrap: wrap;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ELEMENT PLUS OVERRIDES
+   ═══════════════════════════════════════════════════════════════ */
+
+.cpep_webhook_logs_wrapper .el-table {
+    --el-table-border-color: var(--cprtdb-border);
+    --el-table-header-bg-color: var(--cprtdb-surface-secondary);
+    --el-table-row-hover-bg-color: var(--cprtdb-surface-hover);
+    background-color: transparent !important;
+    color: var(--cprtdb-text-primary);
+}
+
+.cpep_webhook_logs_wrapper .el-table th.el-table__cell {
+    background: var(--cprtdb-surface-secondary) !important;
+    color: var(--cprtdb-text-secondary) !important;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-bottom: 1px solid var(--cprtdb-border) !important;
+}
+
+.cpep_webhook_logs_wrapper .el-table td.el-table__cell {
+    font-size: 13px;
+    border-bottom: 1px solid var(--cprtdb-border) !important;
+}
+
+.cpep_webhook_logs_wrapper .el-table__body tr:hover > td {
+    background-color: var(--cprtdb-surface-hover) !important;
+}
+
+.cpep_webhook_logs_wrapper .el-table .caret-wrapper {
+    color: var(--cprtdb-text-muted);
+}
+
+.cpep_webhook_logs_wrapper .el-table .sort-caret.ascending {
+    border-bottom-color: var(--cprtdb-info);
+}
+
+.cpep_webhook_logs_wrapper .el-table .sort-caret.descending {
+    border-top-color: var(--cprtdb-info);
+}
+
+.cpep_webhook_logs_wrapper .el-card {
+    --el-card-border-radius: 12px;
+    background-color: var(--cprtdb-surface) !important;
+    border: 1px solid var(--cprtdb-border) !important;
+    color: var(--cprtdb-text-primary) !important;
+}
+
+.cpep_webhook_logs_wrapper .el-drawer {
+    background-color: var(--cprtdb-surface) !important;
+    color: var(--cprtdb-text-primary) !important;
+}
+
+.cpep_webhook_logs_wrapper .el-drawer__header {
+    border-bottom: 1px solid var(--cprtdb-border);
+    padding-bottom: 16px;
+    margin-bottom: 0;
+    color: var(--cprtdb-text-primary) !important;
+}
+
+.cpep_webhook_logs_wrapper .el-drawer__body {
+    padding: 1rem !important;
+    background: var(--cprtdb-surface-secondary);
+}
+
+.cpep_webhook_logs_wrapper .el-drawer__body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.cpep_webhook_logs_wrapper .el-drawer__body::-webkit-scrollbar-track {
+    background: var(--cprtdb-surface-secondary);
+}
+
+.cpep_webhook_logs_wrapper .el-drawer__body::-webkit-scrollbar-thumb {
+    background: var(--cprtdb-border);
+    border-radius: 3px;
+}
+
+.cpep_webhook_logs_wrapper .el-drawer__body::-webkit-scrollbar-thumb:hover {
+    background: var(--cprtdb-text-muted);
+}
+
+.cpep_webhook_logs_wrapper .cpep_detail_payload_body::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_detail_payload_body::-webkit-scrollbar-track {
+    background: var(--cprtdb-surface-secondary);
+}
+
+.cpep_webhook_logs_wrapper .cpep_detail_payload_body::-webkit-scrollbar-thumb {
+    background: var(--cprtdb-border);
+    border-radius: 3px;
+}
+
+.cpep_webhook_logs_wrapper .el-button--small {
+    font-size: 12px;
+}
+
+.cpep_webhook_logs_wrapper .el-button-group .el-button {
+    border-radius: 0;
+}
+
+.cpep_webhook_logs_wrapper .el-button-group .el-button:first-child {
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
+}
+
+.cpep_webhook_logs_wrapper .el-button-group .el-button:last-child {
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+.cpep_webhook_logs_wrapper .el-select .el-input__wrapper,
+.cpep_webhook_logs_wrapper .el-input .el-input__wrapper {
+    border-radius: 8px;
+    background-color: var(--cprtdb-surface) !important;
+    box-shadow: 0 0 0 1px var(--cprtdb-border) inset !important;
+}
+
+.cpep_webhook_logs_wrapper .el-select .el-input__wrapper:hover,
+.cpep_webhook_logs_wrapper .el-input .el-input__wrapper:hover {
+    box-shadow: 0 0 0 1px var(--cprtdb-info) inset !important;
+}
+
+.cpep_webhook_logs_wrapper .el-select .el-input.is-focus .el-input__wrapper,
+.cpep_webhook_logs_wrapper .el-input.is-focus .el-input__wrapper {
+    box-shadow: 0 0 0 1px var(--cprtdb-info) inset !important;
+}
+
+.cpep_webhook_logs_wrapper .el-input__inner {
+    color: var(--cprtdb-text-primary) !important;
+}
+
+.cpep_webhook_logs_wrapper .el-input__inner::placeholder {
+    color: var(--cprtdb-text-muted);
+}
+
+/* Pagination overrides */
+.cpep_webhook_logs_wrapper .el-pagination .el-pager li {
+    border-radius: 6px;
+    min-width: 32px;
+    background: transparent !important;
+    color: var(--cprtdb-text-secondary) !important;
+}
+
+.cpep_webhook_logs_wrapper .el-pagination .el-pager li.is-active {
+    background: var(--cprtdb-info) !important;
+    color: var(--cprtdb-text-inverse) !important;
+}
+
+.cpep_webhook_logs_wrapper .el-pagination .btn-prev,
+.cpep_webhook_logs_wrapper .el-pagination .btn-next {
+    border-radius: 6px;
+    background: transparent !important;
+    color: var(--cprtdb-text-secondary) !important;
+}
+
+.cpep_webhook_logs_wrapper .el-pagination button:disabled {
+    background: transparent !important;
+    color: var(--cprtdb-text-muted) !important;
+}
+
+.cpep_webhook_logs_wrapper .el-pagination .el-pagination__total {
+    color: var(--cprtdb-text-secondary) !important;
+}
+
+.cpep_webhook_logs_wrapper .el-pagination .el-pagination__jump {
+    color: var(--cprtdb-text-secondary) !important;
+}
+
+.cpep_webhook_logs_wrapper .el-pagination .el-pagination__editor .el-input__wrapper {
+    background-color: var(--cprtdb-surface) !important;
+    box-shadow: 0 0 0 1px var(--cprtdb-border) inset !important;
+    border-radius: 6px;
+}
+
+.cpep_webhook_logs_wrapper .el-pagination .el-pagination__editor .el-input__wrapper:hover {
+    box-shadow: 0 0 0 1px var(--cprtdb-info) inset !important;
+}
+
+/* Skeleton & Loading */
+.cpep_webhook_logs_wrapper .cpep_stat_card .el-skeleton {
+    padding: 8px 0;
+}
+
+.cpep_webhook_logs_wrapper .cpep_table_card .el-skeleton {
+    padding: 20px;
+}
+
+.cpep_webhook_logs_wrapper .el-loading-mask {
+    border-radius: 12px;
+    z-index: 10;
+    background-color: rgba(15, 17, 23, 0.7) !important;
+}
+
+.cpep_webhook_logs_wrapper .el-loading-spinner .el-loading-text,
+.cpep_webhook_logs_wrapper .el-loading-spinner i {
+    color: var(--cprtdb-info) !important;
+}
+
+.cpep_webhook_logs_wrapper .cpep_empty_state .el-button {
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 10px 20px;
+    height: auto;
+}
+
+.cpep_webhook_logs_wrapper .cpep_drawer_loading .el-skeleton {
+    padding: 8px;
+}
+
+.cpep_webhook_logs_wrapper .cpep_stat_content .el-skeleton__item {
+    border-radius: 14px;
+}
+
+[data-theme="dark"] .cpep_webhook_logs_wrapper .el-skeleton__item {
+    background-color: #222538 !important;
+}
+
+/* Tooltip overrides */
+.cpep_webhook_logs_wrapper .el-tooltip__popper {
+    font-size: 12px;
+    max-width: 350px;
+    line-height: 1.5;
+}
+
+/* Dropdown menu */
+.cpep_webhook_logs_wrapper .el-dropdown-menu {
+    background-color: var(--cprtdb-surface) !important;
+    border: 1px solid var(--cprtdb-border) !important;
+}
+
+.cpep_webhook_logs_wrapper .el-dropdown-menu__item {
+    color: var(--cprtdb-text-primary) !important;
+}
+
+.cpep_webhook_logs_wrapper .el-dropdown-menu__item:hover {
+    background-color: var(--cprtdb-surface-hover) !important;
+    color: var(--cprtdb-info) !important;
+}
+
+/* Input number */
+.cpep_webhook_logs_wrapper .el-input-number .el-input__wrapper {
+    background-color: var(--cprtdb-surface) !important;
+    box-shadow: 0 0 0 1px var(--cprtdb-border) inset !important;
+    border-radius: 6px;
+}
